@@ -25,3 +25,7 @@ import AxiomGeo.L2.LinearIdentifiability
 import AxiomGeo.L3.ExactRational
 import AxiomGeo.L3.Bisection
 import AxiomGeo.L2.CalibrationBounds
+import AxiomGeo.Physics.Potential
+import AxiomGeo.Physics.SeismicRays
+import AxiomGeo.Physics.EMWaves
+import AxiomGeo.Physics.DecayProbability

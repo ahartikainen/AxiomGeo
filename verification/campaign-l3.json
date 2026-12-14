@@ -1,7 +1,7 @@
 {
   "campaign": "006-l3-exact-reference-pilot",
   "scope": "L3 candidate scope: executable exact rational reference algorithms with checked algebraic correctness and applicable finite-iteration error bounds; not native or floating-point correspondence",
-  "requires_l2_campaign": "003-005-l2-foundations",
+  "requires_l2_campaign": "008-011-l2-physics",
   "groups": {
     "ExactRational": {
       "scope": "Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection",

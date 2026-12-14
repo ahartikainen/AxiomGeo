@@ -32,18 +32,24 @@ campaign receipts if the build and preceding checks succeed.
 
 ## Verification boundaries
 
-Campaigns 001 and 002 passed the Lean 4.36.0 audit; run 49211153123
-verified 131 theorems across nine conditional analytical L2 groups.
-Campaigns 003-005 extend mathematical foundations by 85 L2 statements and
-introduce a narrow exact-rational reference L3 pilot of 35 statements.
-All 120 new theorems await their kernel build and axiom audit; there are
-45 independent scalar/rational benchmark fixtures. The mathematical models
-are definitions over real numbers and exact rationals, not verified native
-implementations. Algebraic theorems about an analytical formula do not
-by themselves establish that the formula solves a governing PDE. Numerical
-fixture checks use independent scalar calculations; they do not prove Rust
-correspondence or sampling correctness. No L4 or full-physics certification is
-claimed.
+Run 49259077913 on commit `f767743bb4ebefa135e9d902c55f4f71f5650554`
+passed all 251 theorem axiom records, 45 independent scalar/rational cases,
+six gate self-tests, 216 L2 statements and 35 L3 exact-reference statements.
+This is the verified baseline, not evidence for the current unbuilt changes.
+
+Campaigns 008-011 add 68 L2 statements (319 total, 284 L2 and 35 L3)
+in radial potential physics, two-layer seismic rays, lossless one-dimensional
+Maxwell waves and radioactive decay/Poisson statistics. The new proofs await
+CI. The 61 benchmark fixtures include independent derivative, conservation,
+physical-domain and moment checks. The new physical claims are restricted to
+explicitly stated symmetry reductions and assumptions. The radial fields
+are not general three-dimensional distributional PDE solutions, the ray
+minimum is over the specified planar-interface broken paths, and the plane
+wave proof is not a general Maxwell boundary-value solver. The Poisson mass
+normalization and first-moment proof targets are infinite-series identities,
+not a formal measure-theoretic detector model. The exact-rational L3 pilot
+remains unchanged. No native correspondence, floating-point L4 or full-physics
+certification is claimed.
 
 See `docs/roadmap.md` for the campaign sequence and `docs/research/` for
 scientific provenance. The source files use independent definitions and proofs

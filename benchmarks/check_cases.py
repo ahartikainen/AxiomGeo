@@ -244,6 +244,127 @@ def verify(case):
             ratio=math.exp(-(loss(p["probe"])-loss(x))/2)
             check(ratio,case["expected_ratio"])
             check(ratio,math.exp(-c*(p["probe"]-x)**2/2))
+        case "POT-001":
+            k,r=p["k"],p["r"]
+            potential=lambda r:k/r
+            step=1e-5*r
+            field=-(potential(r+step)-potential(r-step))/(2*step)
+            assert math.isclose(field,case["expected_field"],rel_tol=1e-8)
+            check(r*r*(k/r**2),case["expected_flux"])
+        case "POT-002":
+            rho,I,r,x=(p[k] for k in ("rho","current","radius","offset"))
+            k=rho*I/(2*math.pi)
+            phi=lambda z:k/math.hypot(x,z)
+            check(2*math.pi*r*r/rho*(k/r**2),case["expected_flux"])
+            check((phi(1e-5)-phi(-1e-5))/(2e-5),case["expected_normal_derivative"])
+        case "POT-003":
+            k,R=p["k"],p["radius"]
+            inside=lambda r:k*(r*r-3*R*R)/(2*R**3)
+            outside=lambda r:-k/r
+            check(inside(R),case["expected_potential"])
+            check(outside(R),case["expected_potential"])
+            step=1e-6*R
+            for derivative in ((inside(R)-inside(R-step))/step,
+                               (outside(R+step)-outside(R))/step):
+                assert math.isclose(derivative,case["expected_gradient"],rel_tol=2e-6)
+        case "POT-004":
+            k,R,r=p["k"],p["radius"],p["r"]
+            grad=lambda r:k*r/R**3
+            flux=lambda r:r*r*grad(r)
+            step=1e-5*r
+            source=(flux(r+step)-flux(r-step))/(2*step*r*r)
+            assert math.isclose(source,case["expected_source"],rel_tol=1e-8)
+            check(grad(0),0)
+        case "POT-005":
+            k,x,z=p["k"],p["x"],p["depth"]
+            phi=lambda z:-k/math.hypot(x,z)
+            step=1e-5*z
+            derivative=(phi(z+step)-phi(z-step))/(2*step)
+            assert math.isclose(derivative,case["expected_anomaly"],rel_tol=1e-8)
+        case "RAY-001" | "RAY-002" | "RAY-003":
+            su,sl,h=p["p"],p["q"],p["depth"]
+            angle=math.asin(sl/su)
+            leg=h*math.tan(angle)
+            onset=2*leg
+            intercept=2*su*h*math.cos(angle)
+            if case["id"]=="RAY-003":
+                cross=intercept/(su-sl)
+                check(cross,case["expected_crossover"])
+                check(onset,case["expected_onset"])
+                assert p["short_offset"]<onset<cross
+                check(su*cross,sl*cross+intercept)
+            else:
+                x=p["offset"]
+                assert x>=onset
+                travel=lambda a,b:su*math.hypot(h,a)+sl*(x-a-b)+su*math.hypot(h,b)
+                check(travel(leg,leg),case["expected_time"])
+                check(travel(leg,leg),sl*x+intercept)
+                if case["id"]=="RAY-001":
+                    check(onset,case["expected_onset"])
+                else:
+                    for i in range(101):
+                        for j in range(101-i):
+                            assert travel(x*i/100,x*j/100)>=travel(leg,leg)-1e-14
+        case "EM-001" | "EM-002":
+            mu,eps=p["mu"],p["eps"]
+            v=1/math.sqrt(mu*eps)
+            Z=math.sqrt(mu/eps)
+            check(mu*eps*v*v,1)
+            check(mu*v,Z)
+            if case["id"]=="EM-001":
+                check(v,case["expected_speed"])
+                check(Z,case["expected_impedance"])
+            else:
+                z,t,w=p["z"],p["t"],p["omega"]
+                E=lambda z,t:math.sin(w*(t-z/v))
+                H=lambda z,t:E(z,t)/Z
+                d=1e-5
+                dz=lambda F:(F(z+d,t)-F(z-d,t))/(2*d)
+                dt=lambda F:(F(z,t+d)-F(z,t-d))/(2*d)
+                for residual in (dz(E)+mu*dt(H),dz(H)+eps*dt(E)):
+                    assert abs(residual-case["expected_residual"])<1e-8
+        case "EM-003" | "EM-004":
+            Z1,Z2=p["Z1"],p["Z2"]
+            # Independently solve the continuity equations using admittances.
+            Y1,Y2=1/Z1,1/Z2
+            t=2*Y1/(Y1+Y2)
+            r=t-1
+            check(r,case["expected_reflection"])
+            check(t,case["expected_transmission"])
+            check((1-r)*Y1,t*Y2)
+            check(r*r+t*t*Y2/Y1,1)
+        case "EM-005":
+            mu,m,r=p["mu"],p["moment"],p["r"]
+            phi=lambda r:mu*m/(4*math.pi*r*r)
+            step=1e-5*r
+            derivative=-(phi(r+step)-phi(r-step))/(2*step)
+            assert math.isclose(derivative,case["expected_field"],rel_tol=1e-8)
+        case "DEC-001":
+            n,k,t=p["initial"],p["rate"],p["t"]
+            f=lambda t:n*math.exp(-k*t)
+            removed=lambda t:n-f(t)
+            step=1e-5
+            check(f(t),case["expected_population"])
+            assert math.isclose((f(t+step)-f(t-step))/(2*step),-k*f(t),rel_tol=1e-8)
+            assert math.isclose((removed(t+step)-removed(t-step))/(2*step),k*f(t),rel_tol=1e-8)
+            check(f(t)+removed(t),n)
+        case "DEC-002":
+            n,a,b,x,y=(p[k] for k in ("incident","a","b","x","y"))
+            first=n*math.exp(-a*x)
+            second=first*math.exp(-b*y)
+            check(second,case["expected_transmitted"])
+            check(second,n*math.exp(-(a*x+b*y)))
+            assert 0<=second<=first<=n
+        case "DEC-003":
+            for mean in p["means"]:
+                prob=math.exp(-mean)
+                probs=[prob]
+                for k in range(1,501):
+                    prob*=mean/k
+                    probs.append(prob)
+                assert all(x>=0 for x in probs)
+                check(math.fsum(probs),case["expected_mass"])
+                check(math.fsum(k*x for k,x in enumerate(probs)),mean)
         case _:
             raise ValueError(f"unrecognized case {case['id']}")
 

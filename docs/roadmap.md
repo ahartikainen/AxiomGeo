@@ -132,3 +132,68 @@ field theory, derive seismic ray geometry and layered reflection laws, verify
 decay ODE and Poisson normalization, then extend to quadrature, discretizations,
 linear solvers and interval error bounds. Do not equate exact-rational L3 with
 floating-point L4 or continuum-physics completeness.
+
+
+## Campaigns 008-011: reduced governing-equation derivations
+
+The successful audit of patch 0007 (run 49259077913, commit
+`f767743bb4ebefa135e9d902c55f4f71f5650554`) verified all 251 statements
+and the two existing L2/L3 campaign receipts. All 45 benchmark cases and
+six gate self-tests passed. The previous calibration elaboration timeout
+was resolved without changing the theorem or permitted axioms.
+
+New L2 obligations (not yet kernel-verified):
+
+| Campaign | Group | Statements | Physical target |
+|---|---|---:|---|
+| 008 | Potential | 17 | Inverse-distance derivative, radial flux conservation, prescribed DC hemispherical flux, normal derivative at insulating plane, sphere interior Poisson radial reduction and exterior gradient |
+| 009 | SeismicRays | 18 | Critical ray direction, Snell horizontal slowness, leg lengths and attained minimum, onset/crossover and original head-wave correspondence |
+| 010 | EMWaves | 18 | Positive lossless speed and impedance, reduced plane-wave Faraday/Ampere derivatives, interface continuity, uniqueness and power, axial dipole potential gradient |
+| 011 | DecayProbability | 15 | Decay IVP and integrating-factor uniqueness, population balance, attenuation, Poisson normalization and first raw moment |
+
+Conventions and limits:
+
+- Potential: radial outward field is minus the potential derivative; the
+  gravity vertical anomaly uses positive depth separation and down-positive
+  acceleration. Hemisphere area is assumed; the source normalization fixes
+  the coefficient within the radial inverse-distance family, not uniqueness
+  among arbitrary 3D fields. The uniform sphere interior potential has the
+  radial Poisson source and matches the exterior value and derivative at
+  positive radius. Full 3D distributional derivatives, arbitrary density
+  integration, continuum boundary-value uniqueness and discretizations remain
+  open.
+- Seismic: positive upper and lower slownesses p > q, critical sine q/p,
+  positive cosine, nonnegative depth and admissible horizontal legs. A
+  projection inequality gives a global minimum for the specified broken
+  path family when the critical path is admissible. It is not a general
+  eikonal or all-wave first-arrival theorem. The previously implemented
+  head-wave branch is now linked to the derived slowness factor.
+- EM: transverse forward plane waves in homogeneous isotropic lossless media
+  with positive permeability/permittivity; H = E/Z and B = mu H are distinct.
+  The actual first derivatives satisfy the two reduced Maxwell equations.
+  Interface coefficients are electric-field amplitudes, with the reflected
+  magnetic-field sign reversed in the continuity equations. The power
+  relation is for lossless normal incidence. Full vector Maxwell PDEs,
+  backward-wave derivative proofs, dispersion, finite conductivity, arbitrary
+  antennas and source derivation of the vector dipole remain open.
+- Radioactivity: constant-rate decay is posed globally over differentiable
+  real functions for uniqueness, with physical populations/rates/time
+  restricted to nonnegative values. Cumulative removed population is not
+  a random detected count. Narrow-beam attenuation omits scattering and
+  build-up. Poisson normalization and first moment are over the entire
+  infinite real series; nonnegativity requires a nonnegative mean. Formal
+  probability measures, variance, independence, detector response and
+  Gaussian normalization remain open.
+
+The manifest now partitions 319 statements: 284 L2 and 35 existing L3.
+The L3 prerequisites point to the expanded L2 campaign; the L3 theorem
+statements and mathematical scopes are unchanged. Sixteen new independent
+numerical cases bring the fixture count to 61. Finite-difference checks
+use explicit tolerances; the Poisson numerical check is a truncated
+recurrence only, distinct from the proposed infinite-series proof. None of
+these numerical cases establishes kernel verification by itself.
+
+Next: layered-earth and material-interface models (012), discrete signals
+and convolution (013), certified quadrature (014), exact/reference linear
+solvers and residual bounds (015). Subsequently build verified discrete
+operators, stability and convergence results before native implementation.

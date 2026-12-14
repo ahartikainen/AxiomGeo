@@ -740,6 +740,196 @@
         "probe": 3
       },
       "expected_ratio": 0.049787068367863944
+    },
+    {
+      "id": "POT-001",
+      "description": "Inverse radial potential derivative and conservative flux",
+      "parameters": {
+        "k": 6,
+        "r": 3
+      },
+      "expected_field": 0.6666666666666666,
+      "expected_flux": 6,
+      "class": "analytical"
+    },
+    {
+      "id": "POT-002",
+      "description": "Hemispherical DC current normalization and planar insulating condition",
+      "parameters": {
+        "rho": 100,
+        "current": 2.5,
+        "radius": 4,
+        "offset": 3
+      },
+      "expected_flux": 2.5,
+      "expected_normal_derivative": 0,
+      "class": "analytical"
+    },
+    {
+      "id": "POT-003",
+      "description": "Uniform ball potential and gradient continuity at surface",
+      "parameters": {
+        "k": 12,
+        "radius": 3
+      },
+      "expected_potential": -4,
+      "expected_gradient": 1.3333333333333333,
+      "class": "analytical"
+    },
+    {
+      "id": "POT-004",
+      "description": "Uniform ball radial Poisson source and regular centre",
+      "parameters": {
+        "k": 12,
+        "radius": 3,
+        "r": 1.5
+      },
+      "expected_source": 1.3333333333333333,
+      "class": "analytical"
+    },
+    {
+      "id": "POT-005",
+      "description": "Down-positive exterior gravity anomaly as a separation derivative",
+      "parameters": {
+        "k": 10,
+        "x": 3,
+        "depth": 4
+      },
+      "expected_anomaly": 0.32,
+      "class": "analytical"
+    },
+    {
+      "id": "RAY-001",
+      "description": "Critical two-layer ray and head-wave travel time",
+      "parameters": {
+        "p": 0.002,
+        "q": 0.0012,
+        "depth": 10,
+        "offset": 50
+      },
+      "expected_onset": 15,
+      "expected_time": 0.092,
+      "class": "analytical"
+    },
+    {
+      "id": "RAY-002",
+      "description": "Attained minimum among admissible broken paths",
+      "parameters": {
+        "p": 0.002,
+        "q": 0.0012,
+        "depth": 10,
+        "offset": 50
+      },
+      "expected_time": 0.092,
+      "class": "analytical"
+    },
+    {
+      "id": "RAY-003",
+      "description": "Head-wave crossover is after physical onset",
+      "parameters": {
+        "p": 0.002,
+        "q": 0.0012,
+        "depth": 10,
+        "short_offset": 12
+      },
+      "expected_crossover": 40,
+      "expected_onset": 15,
+      "class": "domain-boundary"
+    },
+    {
+      "id": "EM-001",
+      "description": "Transverse wave dispersion and impedance",
+      "parameters": {
+        "mu": 2,
+        "eps": 0.5
+      },
+      "expected_speed": 1,
+      "expected_impedance": 2,
+      "class": "analytical"
+    },
+    {
+      "id": "EM-002",
+      "description": "Reduced Maxwell equations with a differentiable sinusoidal pulse",
+      "parameters": {
+        "mu": 2,
+        "eps": 0.5,
+        "z": 0.7,
+        "t": 1.4,
+        "omega": 2.3
+      },
+      "expected_residual": 0,
+      "class": "analytical"
+    },
+    {
+      "id": "EM-003",
+      "description": "Lossless normal-incidence reflection, transmission and energy conservation",
+      "parameters": {
+        "Z1": 2,
+        "Z2": 8
+      },
+      "expected_reflection": 0.6,
+      "expected_transmission": 1.6,
+      "class": "analytical"
+    },
+    {
+      "id": "EM-004",
+      "description": "Matched interface has no reflected electric amplitude",
+      "parameters": {
+        "Z1": 5,
+        "Z2": 5
+      },
+      "expected_reflection": 0,
+      "expected_transmission": 1,
+      "class": "analytical"
+    },
+    {
+      "id": "EM-005",
+      "description": "Axial dipole field from magnetic scalar potential gradient",
+      "parameters": {
+        "mu": 1.5,
+        "moment": 8,
+        "r": 2
+      },
+      "expected_field": 0.238732414637843,
+      "class": "analytical"
+    },
+    {
+      "id": "DEC-001",
+      "description": "Decay ODE, cumulative activity derivative and population balance",
+      "parameters": {
+        "initial": 100,
+        "rate": 0.2,
+        "t": 4
+      },
+      "expected_population": 44.932896411722155,
+      "class": "analytical"
+    },
+    {
+      "id": "DEC-002",
+      "description": "Layered narrow-beam attenuation",
+      "parameters": {
+        "incident": 50,
+        "a": 0.2,
+        "b": 0.5,
+        "x": 2,
+        "y": 1.2
+      },
+      "expected_transmitted": 18.393972058572118,
+      "class": "analytical"
+    },
+    {
+      "id": "DEC-003",
+      "description": "Normalized Poisson mass and first raw moment, independent recurrence",
+      "parameters": {
+        "means": [
+          0,
+          0.2,
+          5,
+          50
+        ]
+      },
+      "expected_mass": 1,
+      "class": "analytical"
     }
   ]
 }

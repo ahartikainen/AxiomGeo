@@ -1,6 +1,6 @@
 {
-  "campaign": "003-005-l2-foundations",
-  "scope": "L2 of specified ideal analytical algorithms and mathematical foundations, conditional on the explicit physical and statistical model assumptions",
+  "campaign": "008-011-l2-physics",
+  "scope": "L2 of specified analytical, mathematical and reduced physical models, conditional on explicit model assumptions and physical domains",
   "groups": {
     "Quantities": {
       "scope": "dimension algebra, linear and affine conversions, semantic tags and dimension identities",
@@ -312,6 +312,98 @@
       "theorems": [
         "AxiomGeo.CalibrationBounds.correction_error_identity",
         "AxiomGeo.CalibrationBounds.correction_error_envelope"
+      ]
+    },
+    "Potential": {
+      "scope": "Radial inverse-distance potential derivative and source-free conservative flux, hemispherical DC source normalization and uniqueness of its coefficient, insulating-plane normal derivative, uniform-ball interior Poisson radial source, surface matching and exterior vertical gravity gradient",
+      "outside_scope": "Full 3D differential-operator correspondence, distributional source and boundary-value uniqueness, integration of arbitrary density, terrain and anisotropy",
+      "theorems": [
+        "AxiomGeo.Potential.radial_potential_derivative",
+        "AxiomGeo.Potential.radial_flux_constant",
+        "AxiomGeo.Potential.radial_flux_derivative",
+        "AxiomGeo.Potential.hemisphere_flux",
+        "AxiomGeo.Potential.dc_source_flux",
+        "AxiomGeo.Potential.dc_coefficient_unique",
+        "AxiomGeo.Potential.dc_matches_point_potential",
+        "AxiomGeo.Potential.offset_potential_derivative",
+        "AxiomGeo.Potential.dc_normal_derivative_zero",
+        "AxiomGeo.Potential.sphere_exterior_vertical_derivative",
+        "AxiomGeo.Potential.interior_potential_derivative",
+        "AxiomGeo.Potential.interior_matches_exterior",
+        "AxiomGeo.Potential.interior_gradient_matches_exterior",
+        "AxiomGeo.Potential.interior_flux_derivative",
+        "AxiomGeo.Potential.uniform_sphere_poisson_source",
+        "AxiomGeo.Potential.sphere_regular_centre",
+        "AxiomGeo.Potential.radial_field_superposition"
+      ]
+    },
+    "SeismicRays": {
+      "scope": "Positive critical direction, Snell horizontal slowness, upper-leg geometry, projection inequality and attained global minimum among broken paths along a planar interface, admissible head-wave offset and crossover, correspondence to existing ideal head-wave branch",
+      "outside_scope": "General eikonal derivation, rays not in this broken-path family, multilayer/dipping interfaces, full wave equations and mode conversion",
+      "theorems": [
+        "AxiomGeo.SeismicRays.critical_sin_positive",
+        "AxiomGeo.SeismicRays.critical_sin_lt_one",
+        "AxiomGeo.SeismicRays.critical_cos_positive",
+        "AxiomGeo.SeismicRays.critical_unit_circle",
+        "AxiomGeo.SeismicRays.snell_horizontal_slowness",
+        "AxiomGeo.SeismicRays.critical_leg_offset_nonnegative",
+        "AxiomGeo.SeismicRays.critical_leg_length",
+        "AxiomGeo.SeismicRays.unit_projection_bound",
+        "AxiomGeo.SeismicRays.critical_leg_minimum",
+        "AxiomGeo.SeismicRays.critical_leg_attains",
+        "AxiomGeo.SeismicRays.broken_time_lower_bound",
+        "AxiomGeo.SeismicRays.critical_path_admissible",
+        "AxiomGeo.SeismicRays.critical_path_attains",
+        "AxiomGeo.SeismicRays.critical_path_is_minimum",
+        "AxiomGeo.SeismicRays.crossover_after_onset",
+        "AxiomGeo.SeismicRays.slowness_factor_from_direction",
+        "AxiomGeo.SeismicRays.existing_critical_factor",
+        "AxiomGeo.SeismicRays.existing_head_time"
+      ]
+    },
+    "EMWaves": {
+      "scope": "Actual first derivatives of arbitrary differentiable forward transverse plane waves satisfying the reduced lossless Faraday and Ampere-Maxwell equations, dispersion/impedance, unique normal-incidence electric coefficients, power conservation, GPR timing and axial dipole potential derivative",
+      "outside_scope": "Unrestricted vector Maxwell PDEs, source distributions, reflected wave derivative proof, conductive/dispersive media, full vector dipole field, antenna response and numerical solvers",
+      "theorems": [
+        "AxiomGeo.EMWaves.wave_speed_positive",
+        "AxiomGeo.EMWaves.impedance_positive",
+        "AxiomGeo.EMWaves.dispersion_relation",
+        "AxiomGeo.EMWaves.impedance_relation",
+        "AxiomGeo.EMWaves.electric_time_derivative",
+        "AxiomGeo.EMWaves.electric_space_derivative",
+        "AxiomGeo.EMWaves.magnetic_time_derivative",
+        "AxiomGeo.EMWaves.magnetic_space_derivative",
+        "AxiomGeo.EMWaves.faraday_plane_wave",
+        "AxiomGeo.EMWaves.ampere_plane_wave",
+        "AxiomGeo.EMWaves.electric_continuity",
+        "AxiomGeo.EMWaves.magnetic_continuity",
+        "AxiomGeo.EMWaves.interface_coefficients_unique",
+        "AxiomGeo.EMWaves.power_conservation",
+        "AxiomGeo.EMWaves.matched_interface",
+        "AxiomGeo.EMWaves.propagation_delay",
+        "AxiomGeo.EMWaves.gpr_round_trip",
+        "AxiomGeo.EMWaves.axial_dipole_gradient"
+      ]
+    },
+    "DecayProbability": {
+      "scope": "Constant-rate decay differential equation and global differentiable solution uniqueness, cumulative population balance, narrow-beam attenuation ODE and layer composition, Poisson real mass normalization and first raw moment via infinite series",
+      "outside_scope": "Decay chains, detector transport, dead time and pile-up, formal probability measure and independence model, variance and general moments, Gaussian normalization",
+      "theorems": [
+        "AxiomGeo.DecayProbability.decay_derivative",
+        "AxiomGeo.DecayProbability.decay_ode",
+        "AxiomGeo.DecayProbability.integrating_factor_derivative",
+        "AxiomGeo.DecayProbability.decay_solution_unique",
+        "AxiomGeo.DecayProbability.removed_at_zero",
+        "AxiomGeo.DecayProbability.removed_derivative",
+        "AxiomGeo.DecayProbability.population_balance",
+        "AxiomGeo.DecayProbability.attenuation_ode",
+        "AxiomGeo.DecayProbability.attenuation_layers",
+        "AxiomGeo.DecayProbability.attenuation_passive",
+        "AxiomGeo.DecayProbability.poisson_has_sum_one",
+        "AxiomGeo.DecayProbability.poisson_normalized",
+        "AxiomGeo.DecayProbability.poisson_valid_mass",
+        "AxiomGeo.DecayProbability.poisson_first_moment_has_sum",
+        "AxiomGeo.DecayProbability.poisson_first_moment"
       ]
     }
   }
