@@ -1,0 +1,69 @@
+name: Lean audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lean/**'
+      - 'verification/**'
+      - 'benchmarks/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record environment
+        run: |
+          mkdir -p verification-output
+          git rev-parse HEAD > verification-output/commit.txt
+          cp lean-toolchain lakefile.toml verification/theorems.json benchmarks/cases.json verification-output/
+          uname -a > verification-output/environment.txt
+          python3 --version >> verification-output/environment.txt
+      - name: Check scalar benchmark fixtures
+        run: |
+          set -o pipefail
+          python3 benchmarks/check_cases.py | tee verification-output/benchmark-receipt.json
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none 2>&1 | tee verification-output/elan.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned mathlib and obtain cache
+        run: |
+          set -euo pipefail
+          lean --version 2>&1 | tee verification-output/lean-version.txt
+          lake --version 2>&1 | tee verification-output/lake-version.txt
+          if [ ! -f lake-manifest.json ]; then lake update 2>&1 | tee verification-output/lake-update.log; fi
+          cp lake-manifest.json verification-output/
+          lake exe cache get 2>&1 | tee verification-output/mathlib-cache.log
+      - name: Build all modules
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee verification-output/build.log
+      - name: Audit theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean verification/Audit.lean 2>&1 | tee verification-output/axioms.log
+          python3 verification/check_audit.py verification-output/axioms.log verification-output/axiom-receipt.json
+      - name: Record final status
+        if: always()
+        env:
+          AUDIT_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p verification-output
+          printf '%s\n' "$AUDIT_STATUS" > verification-output/job-status.txt
+          if [ -f lake-manifest.json ]; then cp lake-manifest.json verification-output/; fi
+      - name: Consolidated audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zip-axiomgeo-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: verification-output/
+          if-no-files-found: error
