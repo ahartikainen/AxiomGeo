@@ -7,3 +7,12 @@ import AxiomGeo.Methods.Radiometrics
 import AxiomGeo.Methods.GPR
 import AxiomGeo.Methods.Seismic
 import AxiomGeo.Methods.Magnetics
+import AxiomGeo.L2.Quantities
+import AxiomGeo.L2.Calibration
+import AxiomGeo.L2.Inverse
+import AxiomGeo.L2.DC
+import AxiomGeo.L2.Gravity
+import AxiomGeo.L2.GPR
+import AxiomGeo.L2.Magnetics
+import AxiomGeo.L2.Seismic
+import AxiomGeo.L2.Radiometrics

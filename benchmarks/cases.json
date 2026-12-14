@@ -1,14 +1,294 @@
 {
   "schema_version": 1,
   "cases": [
-    {"id":"UNITS-001","class":"analytical","description":"Velocity in metre per nanosecond converted to SI","parameters":{"value":0.1,"scale_to_si":1000000000},"expected_si":100000000,"unit":"m/s"},
-    {"id":"CAL-001","class":"analytical","description":"Affine sensor round trip","parameters":{"input":4,"gain":2.5,"offset":-1},"expected_observation":9,"expected_recovery":4},
-    {"id":"DC-001","class":"analytical","description":"Homogeneous Wenner half-space","parameters":{"resistivity_ohm_m":100,"spacing_m":5},"expected_resistivity_ohm_m":100},
-    {"id":"GRAV-001","class":"non_identifiable","description":"Uniform spheres of equal excess mass at fixed depth","parameters":{"depth_m":3,"radius_a_m":1,"contrast_a_kg_m3":8,"radius_b_m":2,"contrast_b_kg_m3":1,"offsets_m":[-10,-2,0,1,6]},"expected":"equal_profiles_distinct_models"},
-    {"id":"GPR-001","class":"non_identifiable","description":"Depth and time-zero ambiguity at one zero-offset observation","parameters":{"speed_m_s":100000000,"depth_a_m":1,"time_zero_a_s":2e-8,"depth_b_m":2,"time_zero_b_s":0},"expected_arrival_s":4e-8,"expected":"equal_arrivals_distinct_models"},
-    {"id":"RAD-001","class":"analytical","description":"Constant-rate exponential decay across one half-life","parameters":{"initial_bq":100,"half_life_s":10},"expected_bq":50},
-    {"id":"RAD-002","class":"analytical","description":"Ideal detector count mean, not a random count draw","parameters":{"live_time_s":8,"signal_count_rate_s":4,"background_count_rate_s":1},"expected_count_mean":40},
-    {"id":"SEIS-001","class":"analytical","description":"Horizontal two-layer refracted branch intercept-depth relation","parameters":{"upper_speed_m_s":500,"lower_speed_m_s":1500,"depth_m":10},"expected_depth_m":10},
-    {"id":"MAG-001","class":"non_identifiable","description":"Single axial dipole measurement has moment-distance ambiguity","parameters":{"moment_a_A_m2":1,"distance_a_m":1,"moment_b_A_m2":8,"distance_b_m":2},"expected":"equal_axial_fields_distinct_models"}
+    {
+      "id": "UNITS-001",
+      "class": "analytical",
+      "description": "Velocity in metre per nanosecond converted to SI",
+      "parameters": {
+        "value": 0.1,
+        "scale_to_si": 1000000000
+      },
+      "expected_si": 100000000,
+      "unit": "m/s"
+    },
+    {
+      "id": "CAL-001",
+      "class": "analytical",
+      "description": "Affine sensor round trip",
+      "parameters": {
+        "input": 4,
+        "gain": 2.5,
+        "offset": -1
+      },
+      "expected_observation": 9,
+      "expected_recovery": 4
+    },
+    {
+      "id": "DC-001",
+      "class": "analytical",
+      "description": "Homogeneous Wenner half-space",
+      "parameters": {
+        "resistivity_ohm_m": 100,
+        "spacing_m": 5
+      },
+      "expected_resistivity_ohm_m": 100
+    },
+    {
+      "id": "GRAV-001",
+      "class": "non_identifiable",
+      "description": "Uniform spheres of equal excess mass at fixed depth",
+      "parameters": {
+        "depth_m": 3,
+        "radius_a_m": 1,
+        "contrast_a_kg_m3": 8,
+        "radius_b_m": 2,
+        "contrast_b_kg_m3": 1,
+        "offsets_m": [
+          -10,
+          -2,
+          0,
+          1,
+          6
+        ]
+      },
+      "expected": "equal_profiles_distinct_models"
+    },
+    {
+      "id": "GPR-001",
+      "class": "non_identifiable",
+      "description": "Depth and time-zero ambiguity at one zero-offset observation",
+      "parameters": {
+        "speed_m_s": 100000000,
+        "depth_a_m": 1,
+        "time_zero_a_s": 2e-08,
+        "depth_b_m": 2,
+        "time_zero_b_s": 0
+      },
+      "expected_arrival_s": 4e-08,
+      "expected": "equal_arrivals_distinct_models"
+    },
+    {
+      "id": "RAD-001",
+      "class": "analytical",
+      "description": "Constant-rate exponential decay across one half-life",
+      "parameters": {
+        "initial_bq": 100,
+        "half_life_s": 10
+      },
+      "expected_bq": 50
+    },
+    {
+      "id": "RAD-002",
+      "class": "analytical",
+      "description": "Ideal detector count mean, not a random count draw",
+      "parameters": {
+        "live_time_s": 8,
+        "signal_count_rate_s": 4,
+        "background_count_rate_s": 1
+      },
+      "expected_count_mean": 40
+    },
+    {
+      "id": "SEIS-001",
+      "class": "analytical",
+      "description": "Horizontal two-layer refracted branch intercept-depth relation",
+      "parameters": {
+        "upper_speed_m_s": 500,
+        "lower_speed_m_s": 1500,
+        "depth_m": 10
+      },
+      "expected_depth_m": 10
+    },
+    {
+      "id": "MAG-001",
+      "class": "non_identifiable",
+      "description": "Single axial dipole measurement has moment-distance ambiguity",
+      "parameters": {
+        "moment_a_A_m2": 1,
+        "distance_a_m": 1,
+        "moment_b_A_m2": 8,
+        "distance_b_m": 2
+      },
+      "expected": "equal_axial_fields_distinct_models"
+    },
+    {
+      "id": "UNITS-002",
+      "class": "analytical",
+      "description": "Affine temperature conversion and offset-free difference",
+      "parameters": {
+        "celsius_a": 20,
+        "celsius_b": -10
+      },
+      "expected_kelvin": 293.15,
+      "expected_difference_kelvin": 30
+    },
+    {
+      "id": "CAL-002",
+      "class": "analytical",
+      "description": "Two standards determine signed gain and offset",
+      "parameters": {
+        "x1": -2,
+        "x2": 4,
+        "y1": 7,
+        "y2": -5,
+        "noise": 0.5
+      },
+      "expected_gain": -2,
+      "expected_offset": 3,
+      "expected_input_error": -0.25
+    },
+    {
+      "id": "CAL-003",
+      "class": "non_identifiable",
+      "description": "One calibration standard cannot identify gain and offset",
+      "parameters": {
+        "x": 4,
+        "gain_a": 2,
+        "offset_a": 1,
+        "gain_b": 3,
+        "offset_b": -3
+      },
+      "expected": 9
+    },
+    {
+      "id": "DC-002",
+      "class": "analytical",
+      "description": "Non-Wenner collinear four-electrode survey, reciprocity and sign",
+      "parameters": {
+        "A": 0,
+        "B": 9,
+        "M": 2,
+        "N": 6,
+        "rho": 150,
+        "current": 0.25
+      },
+      "expected_rho": 150
+    },
+    {
+      "id": "DC-003",
+      "class": "non_identifiable",
+      "description": "Symmetric electrodes with zero geometric coefficient",
+      "parameters": {
+        "A": [
+          -2,
+          0
+        ],
+        "B": [
+          2,
+          0
+        ],
+        "M": [
+          0,
+          1
+        ],
+        "N": [
+          0,
+          -1
+        ],
+        "rho_a": 100,
+        "rho_b": 500
+      }
+    },
+    {
+      "id": "GRAV-002",
+      "class": "analytical",
+      "description": "Recover signed excess mass and known-radius density from centre anomaly",
+      "parameters": {
+        "radius": 2,
+        "depth": 10,
+        "rho": -300,
+        "G": 6.6743e-11
+      },
+      "expected_density": -300
+    },
+    {
+      "id": "GPR-002",
+      "class": "analytical",
+      "description": "Known timing and speed recover depth; differences cancel shared timing",
+      "parameters": {
+        "speed": 100000000.0,
+        "depth_a": 2,
+        "depth_b": 5,
+        "time_zero": 2e-08,
+        "noise": 2e-09
+      },
+      "expected_depth_difference": 3,
+      "expected_depth_error": 0.1
+    },
+    {
+      "id": "MAG-002",
+      "class": "analytical",
+      "description": "Known-distance inversion and scaled moment invariance",
+      "parameters": {
+        "mu": 1.25663706127e-06,
+        "moment": -5,
+        "distance": 4,
+        "scale": 2
+      },
+      "expected_moment": -5
+    },
+    {
+      "id": "SEIS-002",
+      "class": "analytical",
+      "description": "Intersect ideal travel-time branches with physically ordered speeds",
+      "parameters": {
+        "upper": 500,
+        "lower": 1500,
+        "depth": 10
+      },
+      "expected_cross_offset": 28.2842712474619
+    },
+    {
+      "id": "RAD-003",
+      "class": "analytical",
+      "description": "Recover decay rate from nonzero elapsed time",
+      "parameters": {
+        "initial": 250,
+        "rate": 0.1,
+        "time": 7
+      },
+      "expected_rate": 0.1
+    },
+    {
+      "id": "RAD-004",
+      "class": "non_identifiable",
+      "description": "Signal and background count-rate decomposition is ambiguous",
+      "parameters": {
+        "time": 8,
+        "signal_a": 4,
+        "background_a": 1,
+        "signal_b": 3,
+        "background_b": 2
+      },
+      "expected_total_rate": 5,
+      "expected_mean": 40
+    },
+    {
+      "id": "INV-001",
+      "class": "non_identifiable",
+      "description": "Distinct models share prediction; tolerance enlarges compatible set",
+      "parameters": {
+        "models": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "target": 1,
+        "tol_a": 0,
+        "tol_b": 1
+      },
+      "expected_exact": [
+        -1,
+        1
+      ],
+      "expected_b": [
+        -1,
+        0,
+        1
+      ]
+    }
   ]
 }

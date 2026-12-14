@@ -1,0 +1,191 @@
+{
+  "campaign": "002-l2-analytical-core",
+  "scope": "L2 of specified ideal analytical algorithms, conditional on listed model assumptions",
+  "groups": {
+    "Quantities": {
+      "scope": "dimension algebra, linear and affine conversions, semantic tags and dimension identities",
+      "outside_scope": "affine point/vector type separation, general dimensioned calculus and typed method execution",
+      "theorems": [
+        "AxiomGeo.Dimension.add_comm",
+        "AxiomGeo.Dimension.add_assoc",
+        "AxiomGeo.Dimension.add_one",
+        "AxiomGeo.Dimension.sub_self",
+        "AxiomGeo.Dimension.velocity_dimension",
+        "AxiomGeo.Dimension.conductivity_resistivity_dimension",
+        "AxiomGeo.Quantity.mul_value",
+        "AxiomGeo.LinearUnit.fromSI_toSI",
+        "AxiomGeo.LinearUnit.toSI_fromSI_value",
+        "AxiomGeo.LinearUnit.convert_preserves_si",
+        "AxiomGeo.activity_frequency_same_dimension",
+        "AxiomGeo.activity_frequency_distinct",
+        "AxiomGeo.Dimension.one_add",
+        "AxiomGeo.Dimension.add_sub_cancel",
+        "AxiomGeo.Dimension.sub_add_cancel",
+        "AxiomGeo.Dimension.gpr_depth_dimension",
+        "AxiomGeo.Dimension.dc_resistance_dimension",
+        "AxiomGeo.Dimension.sphere_mass_dimension",
+        "AxiomGeo.Dimension.gravity_dimension",
+        "AxiomGeo.Dimension.dipole_field_dimension",
+        "AxiomGeo.Dimension.decay_argument_dimension",
+        "AxiomGeo.Quantity.add_sub_value",
+        "AxiomGeo.Quantity.mul_div_value",
+        "AxiomGeo.Quantity.si_injective",
+        "AxiomGeo.LinearUnit.convert_self",
+        "AxiomGeo.LinearUnit.convert_compose",
+        "AxiomGeo.LinearUnit.convert_inverse",
+        "AxiomGeo.AffineUnit.from_to",
+        "AxiomGeo.AffineUnit.to_from",
+        "AxiomGeo.AffineUnit.convert_compose",
+        "AxiomGeo.AffineUnit.difference_correct"
+      ]
+    },
+    "Calibration": {
+      "scope": "invertible affine sensors, two-standard fitting and exact error propagation",
+      "outside_scope": "nonlinear sensors, uncertain calibration distributions and instrument-specific models",
+      "theorems": [
+        "AxiomGeo.AffineCalibration.correct_predict_value",
+        "AxiomGeo.AffineCalibration.predict_correct_value",
+        "AxiomGeo.AffineCalibration.correct_predict",
+        "AxiomGeo.AffineCalibration.predict_correct",
+        "AxiomGeo.AffineCalibration.predict_injective",
+        "AxiomGeo.AffineCalibration.fit_gain_exact",
+        "AxiomGeo.AffineCalibration.fit_offset_exact",
+        "AxiomGeo.AffineCalibration.fit_predict_first",
+        "AxiomGeo.AffineCalibration.fit_predict_second",
+        "AxiomGeo.AffineCalibration.fit_gain_nonzero",
+        "AxiomGeo.AffineCalibration.one_standard_ambiguity",
+        "AxiomGeo.AffineCalibration.correction_error"
+      ]
+    },
+    "Inverse": {
+      "scope": "observation equivalence, feature identifiability and scalar tolerance sets",
+      "outside_scope": "statistical likelihood, posterior inference, quantitative resolution and general inverse algorithms",
+      "theorems": [
+        "AxiomGeo.Inverse.equivalent_refl",
+        "AxiomGeo.Inverse.equivalent_symm",
+        "AxiomGeo.Inverse.equivalent_trans",
+        "AxiomGeo.Inverse.same_compatible",
+        "AxiomGeo.Inverse.not_injective_of_equivalent",
+        "AxiomGeo.Inverse.no_exact_recovery",
+        "AxiomGeo.Inverse.identifiable_of_recovery",
+        "AxiomGeo.Inverse.not_identifiable_of_witness",
+        "AxiomGeo.Inverse.identifiable_identity_iff",
+        "AxiomGeo.Inverse.compatible_eq_of_prediction_eq",
+        "AxiomGeo.Inverse.exact_recovery_unique",
+        "AxiomGeo.Inverse.equivalent_joint_iff",
+        "AxiomGeo.Inverse.exact_is_compatible_within",
+        "AxiomGeo.Inverse.compatible_within_zero",
+        "AxiomGeo.Inverse.compatible_within_mono"
+      ]
+    },
+    "DC": {
+      "scope": "homogeneous surface point-source law, superposition, reciprocal transfer and algebraic inverse",
+      "outside_scope": "continuum PDE and point-source boundary derivation, realizability of distance geometry, layered media",
+      "theorems": [
+        "AxiomGeo.DC.wenner_from_four_electrodes",
+        "AxiomGeo.DC.wenner_exact_inverse",
+        "AxiomGeo.DC.voltage_superposition",
+        "AxiomGeo.DC.reciprocal",
+        "AxiomGeo.DC.reverse_current",
+        "AxiomGeo.DC.transfer_factor",
+        "AxiomGeo.DC.recover_resistivity",
+        "AxiomGeo.DC.zero_geometry_no_signal",
+        "AxiomGeo.DC.wenner_positive",
+        "AxiomGeo.DC.wenner_injective",
+        "AxiomGeo.DC.survey_recover"
+      ]
+    },
+    "Gravity": {
+      "scope": "assumed uniform exterior sphere law, mass and known-radius density recovery, ambiguity",
+      "outside_scope": "Newton potential integral derivation, general spatial density models and depth inference",
+      "theorems": [
+        "AxiomGeo.Gravity.anomaly_same_excess_mass",
+        "AxiomGeo.Gravity.witness_mass_equal",
+        "AxiomGeo.Gravity.witnesses_distinct",
+        "AxiomGeo.Gravity.witnesses_equivalent",
+        "AxiomGeo.Gravity.profile_not_injective",
+        "AxiomGeo.Gravity.no_exact_sphere_recovery",
+        "AxiomGeo.Gravity.centre_anomaly",
+        "AxiomGeo.Gravity.recover_mass",
+        "AxiomGeo.Gravity.exterior_mass_recovery",
+        "AxiomGeo.Gravity.exterior_mass_identifiable",
+        "AxiomGeo.Gravity.profile_equivalence_iff_mass",
+        "AxiomGeo.Gravity.recover_density",
+        "AxiomGeo.Gravity.radius_not_identifiable",
+        "AxiomGeo.Gravity.density_not_identifiable"
+      ]
+    },
+    "GPR": {
+      "scope": "assumed zero-offset travel-time law, calibrated inverse, timing ambiguity and differential depth",
+      "outside_scope": "Maxwell wave derivation, finite offsets, dispersion and antenna response",
+      "theorems": [
+        "AxiomGeo.GPR.exact_depth",
+        "AxiomGeo.GPR.timing_depth_tradeoff",
+        "AxiomGeo.GPR.timing_witness",
+        "AxiomGeo.GPR.arrival_injective",
+        "AxiomGeo.GPR.arrival_admissible",
+        "AxiomGeo.GPR.recovered_depth_nonnegative",
+        "AxiomGeo.GPR.arrival_of_recovered_depth",
+        "AxiomGeo.GPR.depth_error",
+        "AxiomGeo.GPR.timed_depth_not_identifiable",
+        "AxiomGeo.GPR.calibrated_depth_identifiable",
+        "AxiomGeo.GPR.shared_time_zero_cancels"
+      ]
+    },
+    "Magnetics": {
+      "scope": "assumed ideal axial dipole law, moment recovery at known distance and scaled-moment identifiability",
+      "outside_scope": "vector dipole derivation, spatial surveys, distributed magnetization",
+      "theorems": [
+        "AxiomGeo.Magnetics.axial_same_scaled_moment",
+        "AxiomGeo.Magnetics.axial_witness",
+        "AxiomGeo.Magnetics.recover_moment",
+        "AxiomGeo.Magnetics.axial_of_recovered_moment",
+        "AxiomGeo.Magnetics.axial_linear",
+        "AxiomGeo.Magnetics.axial_scaling",
+        "AxiomGeo.Magnetics.scaled_moment_recovered",
+        "AxiomGeo.Magnetics.scaled_moment_identifiable",
+        "AxiomGeo.Magnetics.axial_distance_not_identifiable",
+        "AxiomGeo.Magnetics.axial_moment_not_identifiable"
+      ]
+    },
+    "Seismic": {
+      "scope": "assumed two-layer head-wave branch, positive critical factor, algebraic depth and branch intersection",
+      "outside_scope": "Snell-law ray derivation, minimum admissible head-wave offset, multilayer first-arrival selection",
+      "theorems": [
+        "AxiomGeo.Seismic.exact_intercept_depth",
+        "AxiomGeo.Seismic.head_wave_intercept",
+        "AxiomGeo.Seismic.critical_factor_positive",
+        "AxiomGeo.Seismic.intercept_nonnegative",
+        "AxiomGeo.Seismic.depth_from_intercept_nonnegative",
+        "AxiomGeo.Seismic.intercept_from_recovered_depth",
+        "AxiomGeo.Seismic.recover_depth_from_head_wave",
+        "AxiomGeo.Seismic.two_layer_exact_depth",
+        "AxiomGeo.Seismic.crossover_positive",
+        "AxiomGeo.Seismic.crossover_equal_branches",
+        "AxiomGeo.Seismic.branch_order"
+      ]
+    },
+    "Radiometrics": {
+      "scope": "constant-rate decay formula, half-life, rate recovery and ideal count-mean identifiability",
+      "outside_scope": "decay ODE derivation and uniqueness, Poisson distribution, detector transport, dead time",
+      "theorems": [
+        "AxiomGeo.Radiometrics.decay_at_zero",
+        "AxiomGeo.Radiometrics.decay_nonnegative",
+        "AxiomGeo.Radiometrics.decay_composition",
+        "AxiomGeo.Radiometrics.count_mean_nonnegative",
+        "AxiomGeo.Radiometrics.count_mean_additive_time",
+        "AxiomGeo.Radiometrics.decay_monotone_time",
+        "AxiomGeo.Radiometrics.decay_positive",
+        "AxiomGeo.Radiometrics.decay_at_most_initial",
+        "AxiomGeo.Radiometrics.recover_rate",
+        "AxiomGeo.Radiometrics.decay_at_half_life",
+        "AxiomGeo.Radiometrics.recover_signal_rate",
+        "AxiomGeo.Radiometrics.mean_of_recovered_signal",
+        "AxiomGeo.Radiometrics.zero_exposure_no_signal",
+        "AxiomGeo.Radiometrics.total_rate_identifiable",
+        "AxiomGeo.Radiometrics.count_rates_equivalent",
+        "AxiomGeo.Radiometrics.count_signal_not_identifiable"
+      ]
+    }
+  }
+}

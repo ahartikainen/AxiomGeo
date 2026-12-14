@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p verification-output
           git rev-parse HEAD > verification-output/commit.txt
-          cp lean-toolchain lakefile.toml verification/theorems.json benchmarks/cases.json verification-output/
+          cp lean-toolchain lakefile.toml verification/theorems.json verification/campaign-l2.json benchmarks/cases.json verification-output/
           uname -a > verification-output/environment.txt
           python3 --version >> verification-output/environment.txt
       - name: Check scalar benchmark fixtures
@@ -52,6 +52,9 @@ jobs:
           set -o pipefail
           lake env lean verification/Audit.lean 2>&1 | tee verification-output/axioms.log
           python3 verification/check_audit.py verification-output/axioms.log verification-output/axiom-receipt.json
+      - name: Verify L2 analytical campaign coverage
+        run: |
+          python3 verification/check_campaign.py verification-output
       - name: Record final status
         if: always()
         env:
