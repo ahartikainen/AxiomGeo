@@ -181,9 +181,16 @@ theorem ridge_unique (rows : List Reading) (p m x z : ℚ) (h : ridge rows p m =
   exact sub_eq_zero.mp ((mul_eq_zero.mp hs).elim id id)
 
 /-- Regression examples evaluated by Lean itself, with exact arithmetic. -/
-theorem exact_calibration_fixture : correct (5/2) (-1) 9 = some 4 := by decide
+theorem exact_calibration_fixture : correct (5/2) (-1) 9 = some 4 := by
+  unfold correct
+  apply solve_linear_complete
+  · norm_num
+  · norm_num
 
-theorem exact_ridge_fixture : ridge [⟨1,1,2⟩,⟨2,1,5⟩] 1 0 = some 2 := by decide
+theorem exact_ridge_fixture : ridge [⟨1,1,2⟩,⟨2,1,5⟩] 1 0 = some 2 := by
+  first
+  | decide +kernel
+  | norm_num [ridge, validWeights, accumulate, solveLinear]
 
 theorem invalid_ridge_fixture : ridge [⟨1,-1,2⟩] 2 0 = none := by decide
 

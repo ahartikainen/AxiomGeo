@@ -118,8 +118,13 @@ theorem solve_error (f : ℚ → ℚ) (hf : StrictMono f) (n : ℕ) (b out : Bra
   rw [he, ← iterate_width f n b]
   exact midpoint_error _ r (iterate_contains_root f hf n b r hr hz)
 
-theorem bisection_linear_fixture : solve (fun x : ℚ => 2*x-3) 2 ⟨0,4⟩ = some ⟨1,2⟩ := by decide
+theorem bisection_linear_fixture : solve (fun x : ℚ => 2*x-3) 2 ⟨0,4⟩ = some ⟨1,2⟩ := by
+  first
+  | decide +kernel
+  | norm_num [solve, iterate, step, midpoint]
 
-theorem bisection_reject_fixture : solve (fun x : ℚ => x-3) 2 ⟨0,1⟩ = none := by decide
+theorem bisection_reject_fixture : solve (fun x : ℚ => x-3) 2 ⟨0,1⟩ = none := by
+  apply solve_reject_invalid
+  norm_num [Valid]
 
 end AxiomGeo.Bisection

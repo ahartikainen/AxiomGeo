@@ -54,7 +54,9 @@ theorem background_equivalence (a : I → J → ℝ) (b : I → ℝ) (x v : J �
     change forward a x i + b i = forward a v i + b i at he
     linarith only [he]
   · intro h
-    simp [shifted, h]
+    funext i
+    change forward a x i + b i = forward a v i + b i
+    rw [congrFun h i]
 
 theorem null_direction_ambiguity (a : I → J → ℝ) (x v : J → ℝ)
     (hv : forward a v = fun _ => 0) :
