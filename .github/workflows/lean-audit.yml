@@ -17,18 +17,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Record environment
         run: |
           mkdir -p verification-output
           git rev-parse HEAD > verification-output/commit.txt
-          cp lean-toolchain lakefile.toml verification/theorems.json verification/campaign-l2.json benchmarks/cases.json verification-output/
+          cp lean-toolchain lakefile.toml verification/theorems.json verification/campaign-l2.json verification/campaign-l3.json benchmarks/cases.json verification-output/
           uname -a > verification-output/environment.txt
           python3 --version >> verification-output/environment.txt
       - name: Check scalar benchmark fixtures
         run: |
           set -o pipefail
           python3 benchmarks/check_cases.py | tee verification-output/benchmark-receipt.json
+      - name: Test proof gate rejection rules
+        run: |
+          set -o pipefail
+          python3 verification/test_campaign.py 2>&1 | tee verification-output/gate-self-test.log
       - name: Install Lean
         run: |
           set -euo pipefail
@@ -52,7 +56,7 @@ jobs:
           set -o pipefail
           lake env lean verification/Audit.lean 2>&1 | tee verification-output/axioms.log
           python3 verification/check_audit.py verification-output/axioms.log verification-output/axiom-receipt.json
-      - name: Verify L2 analytical campaign coverage
+      - name: Verify L2 coverage and gated L3 reference coverage
         run: |
           python3 verification/check_campaign.py verification-output
       - name: Record final status
@@ -65,7 +69,7 @@ jobs:
           if [ -f lake-manifest.json ]; then cp lake-manifest.json verification-output/; fi
       - name: Consolidated audit evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: zip-axiomgeo-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: verification-output/

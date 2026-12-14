@@ -25,17 +25,21 @@ python3 benchmarks/check_cases.py
 The `Lean audit` GitHub Actions workflow can also be started manually, with no
 inputs. It produces one consolidated `zip-axiomgeo-audit-*` evidence artifact.
 The complete dependency graph is pinned by `lake-manifest.json`. CI checks
-the complete theorem manifest, the scalar cases and the analytical L2 scope
-manifest (`verification/campaign-l2.json`); the consolidated archive includes
-`campaign-l2-receipt.json` if the preceding checks succeed.
+all theorem axiom dependencies, scalar/rational cases, audit-gate self-tests,
+and the L2 and L3 scope manifests (`verification/campaign-l2.json` and
+`verification/campaign-l3.json`). The consolidated archive includes both
+campaign receipts if the build and preceding checks succeed.
 
 ## Verification boundaries
 
-Campaign 001 has a successful uploaded Lean 4.36.0 audit for its 40
-theorems and nine scalar cases. Campaign 002 adds 91 theorem candidates and
-12 scalar cases. The new proofs remain candidates until their Lean build and
-axiom audit pass. The mathematical models are definitions over real numbers, not verified
-native implementations. Algebraic theorems about an analytical formula do not
+Campaigns 001 and 002 passed the Lean 4.36.0 audit; run 49211153123
+verified 131 theorems across nine conditional analytical L2 groups.
+Campaigns 003-005 extend mathematical foundations by 85 L2 statements and
+introduce a narrow exact-rational reference L3 pilot of 35 statements.
+All 120 new theorems await their kernel build and axiom audit; there are
+45 independent scalar/rational benchmark fixtures. The mathematical models
+are definitions over real numbers and exact rationals, not verified native
+implementations. Algebraic theorems about an analytical formula do not
 by themselves establish that the formula solves a governing PDE. Numerical
 fixture checks use independent scalar calculations; they do not prove Rust
 correspondence or sampling correctness. No L4 or full-physics certification is

@@ -1,6 +1,6 @@
 {
-  "campaign": "002-l2-analytical-core",
-  "scope": "L2 of specified ideal analytical algorithms, conditional on listed model assumptions",
+  "campaign": "003-005-l2-foundations",
+  "scope": "L2 of specified ideal analytical algorithms and mathematical foundations, conditional on the explicit physical and statistical model assumptions",
   "groups": {
     "Quantities": {
       "scope": "dimension algebra, linear and affine conversions, semantic tags and dimension identities",
@@ -185,6 +185,133 @@
         "AxiomGeo.Radiometrics.total_rate_identifiable",
         "AxiomGeo.Radiometrics.count_rates_equivalent",
         "AxiomGeo.Radiometrics.count_signal_not_identifiable"
+      ]
+    },
+    "Geometry": {
+      "scope": "Typed 3D points/vectors, dot products, Euclidean distance, tensor transpose and adjoint, inverse and composition of certified rigid frames; concrete checked z-axis quarter-turn",
+      "outside_scope": "general rotation construction, geodetic CRS, uncertainty in frames, dimensional tensor calculus",
+      "theorems": [
+        "AxiomGeo.Geometry.displacement_translate",
+        "AxiomGeo.Geometry.translate_displacement",
+        "AxiomGeo.Geometry.displacement_reverse",
+        "AxiomGeo.Geometry.displacement_chain",
+        "AxiomGeo.Geometry.dot_comm",
+        "AxiomGeo.Geometry.dot_add",
+        "AxiomGeo.Geometry.dot_scale",
+        "AxiomGeo.Geometry.normSq_nonnegative",
+        "AxiomGeo.Geometry.distanceSq_nonnegative",
+        "AxiomGeo.Geometry.distanceSq_comm",
+        "AxiomGeo.Geometry.distance_comm",
+        "AxiomGeo.Geometry.distanceSq_self",
+        "AxiomGeo.Geometry.distance_self",
+        "AxiomGeo.Geometry.distanceSq_eq_zero",
+        "AxiomGeo.Geometry.distance_positive",
+        "AxiomGeo.Geometry.distanceSq_translate",
+        "AxiomGeo.Geometry.transpose_transpose",
+        "AxiomGeo.Geometry.tensor_adjoint",
+        "AxiomGeo.Geometry.frame_roundtrip",
+        "AxiomGeo.Geometry.frame_injective",
+        "AxiomGeo.Geometry.frame_distance",
+        "AxiomGeo.Geometry.compose_forward",
+        "AxiomGeo.Geometry.quarter_turn_inverse",
+        "AxiomGeo.Geometry.quarter_turn_right_inverse",
+        "AxiomGeo.Geometry.quarter_turn_distanceSq"
+      ]
+    },
+    "Survey": {
+      "scope": "Independent indexed sources and receivers, realizable separated four-electrode geometry, ideal DC invariance and reciprocal layouts, difference channels",
+      "outside_scope": "topography and non-planar DC boundaries, nonzero geometric coefficients, borehole trajectories, arbitrary sensor response",
+      "theorems": [
+        "AxiomGeo.Survey.offset_invariant",
+        "AxiomGeo.Survey.separated_preserved",
+        "AxiomGeo.Survey.electrode_distances_positive",
+        "AxiomGeo.Survey.resistance_frame_invariant",
+        "AxiomGeo.Survey.reciprocal_twice",
+        "AxiomGeo.Survey.resistance_reciprocal",
+        "AxiomGeo.Survey.difference_common_offset",
+        "AxiomGeo.Survey.difference_common_gain"
+      ]
+    },
+    "AffineQuantities": {
+      "scope": "Separate absolute coordinates and increments, reversible affine units and offset-free differences",
+      "outside_scope": "rational dimensions, logarithmic units and dimensioned differential operators",
+      "theorems": [
+        "AxiomGeo.QuantityPoint.shift_difference",
+        "AxiomGeo.QuantityPoint.difference_shift",
+        "AxiomGeo.QuantityPoint.difference_unit_offset_free",
+        "AxiomGeo.QuantityPoint.unit_roundtrip",
+        "AxiomGeo.QuantityPoint.point_roundtrip"
+      ]
+    },
+    "Noise": {
+      "scope": "Scalar Gaussian mean-dependent objective, scaling and shared covariance algebra, Poisson point probabilities, recurrence, zero-mean boundary and pooled exposure objective",
+      "outside_scope": "Gaussian and Poisson distribution normalization and moments, covariance matrices and full correlated likelihood, uncertain calibration probability model",
+      "theorems": [
+        "AxiomGeo.Noise.gaussian_nonnegative",
+        "AxiomGeo.Noise.gaussian_at_mean",
+        "AxiomGeo.Noise.gaussian_minimum",
+        "AxiomGeo.Noise.gaussian_unique_minimum",
+        "AxiomGeo.Noise.gaussian_scale_invariant",
+        "AxiomGeo.Noise.gaussian_affine_invariant",
+        "AxiomGeo.Noise.difference_variance_shared",
+        "AxiomGeo.Noise.difference_variance_independent",
+        "AxiomGeo.Noise.scaled_variance_nonnegative",
+        "AxiomGeo.Noise.variance_correction_roundtrip",
+        "AxiomGeo.Noise.poisson_mass_nonnegative",
+        "AxiomGeo.Noise.poisson_mass_zero_count",
+        "AxiomGeo.Noise.poisson_mass_zero_mean_zero",
+        "AxiomGeo.Noise.poisson_mass_zero_mean_succ",
+        "AxiomGeo.Noise.poisson_mass_recurrence",
+        "AxiomGeo.Noise.poisson_mean_identifiable",
+        "AxiomGeo.Noise.poisson_zero_count_loss",
+        "AxiomGeo.Noise.poisson_loss_sum",
+        "AxiomGeo.Noise.poisson_exposure_pool"
+      ]
+    },
+    "LinearInverse": {
+      "scope": "Finite scalar weighted quadratic and centred ridge minimizer, exact loss gap and squared error certificate, positive-definite two-parameter quadratic minimizer; uniqueness of two-variable minimizer and scalar Gaussian kernel factorization",
+      "outside_scope": "arbitrary-dimensional solvers, rank deficiency, constrained minimizers, Gaussian posterior normalization and covariance",
+      "theorems": [
+        "AxiomGeo.LinearInverse.curvature_nonnegative",
+        "AxiomGeo.LinearInverse.curvature_positive",
+        "AxiomGeo.LinearInverse.loss_nonnegative",
+        "AxiomGeo.LinearInverse.solution_normal_equation",
+        "AxiomGeo.LinearInverse.loss_expansion",
+        "AxiomGeo.LinearInverse.solution_gap",
+        "AxiomGeo.LinearInverse.solution_minimizes",
+        "AxiomGeo.LinearInverse.solution_unique",
+        "AxiomGeo.LinearInverse.squared_error_certificate",
+        "AxiomGeo.LinearInverse.normal_x",
+        "AxiomGeo.LinearInverse.normal_y",
+        "AxiomGeo.LinearInverse.quadratic_gap",
+        "AxiomGeo.LinearInverse.positive_quadratic",
+        "AxiomGeo.LinearInverse.quadratic_solution_minimum",
+        "AxiomGeo.LinearInverse.positive_quadratic_zero",
+        "AxiomGeo.LinearInverse.quadratic_solution_unique",
+        "AxiomGeo.LinearInverse.gaussian_kernel_ratio"
+      ]
+    },
+    "LinearIdentifiability": {
+      "scope": "Finite linear forward operators, null-space equivalence, affine background invariance and identifiable measured features",
+      "outside_scope": "quantitative singular values, approximate identifiability, nonlinear and spatial resolution",
+      "theorems": [
+        "AxiomGeo.LinearIdentifiability.forward_add",
+        "AxiomGeo.LinearIdentifiability.forward_sub",
+        "AxiomGeo.LinearIdentifiability.forward_zero",
+        "AxiomGeo.LinearIdentifiability.equivalent_iff_kernel",
+        "AxiomGeo.LinearIdentifiability.background_equivalence",
+        "AxiomGeo.LinearIdentifiability.null_direction_ambiguity",
+        "AxiomGeo.LinearIdentifiability.nonzero_null_precludes_injectivity",
+        "AxiomGeo.LinearIdentifiability.injective_of_trivial_kernel",
+        "AxiomGeo.LinearIdentifiability.measured_feature_identifiable"
+      ]
+    },
+    "CalibrationBounds": {
+      "scope": "Exact correction error and deterministic absolute error envelope with uncertain gain and bias",
+      "outside_scope": "probability distributions of calibration parameters, lower bounds on estimated gain, correlated random calibration uncertainty",
+      "theorems": [
+        "AxiomGeo.CalibrationBounds.correction_error_identity",
+        "AxiomGeo.CalibrationBounds.correction_error_envelope"
       ]
     }
   }

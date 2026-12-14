@@ -1,6 +1,7 @@
 """Independent scalar checks of the initial benchmark fixtures; not Lean/native certification."""
 import json
 import math
+from fractions import Fraction
 from pathlib import Path
 import sys
 
@@ -121,6 +122,128 @@ def verify(case):
         case "INV-001":
             a, b = ([x for x in p["models"] if abs(x*x-p["target"]) <= p[k]] for k in ("tol_a", "tol_b"))
             assert a == case["expected_exact"] and b == case["expected_b"] and set(a) <= set(b)
+        case "GEO-001":
+            a, b = p["points"]
+            shift = p["shift"]
+            transform = lambda v: [-v[1]+shift[0], v[0]+shift[1], v[2]+shift[2]]
+            check(math.dist(a,b)**2, case["expected_distance_squared"])
+            check(math.dist(transform(a),transform(b)), math.dist(a,b))
+        case "GEO-002":
+            A,v,w = p["matrix"],p["v"],p["w"]
+            matvec = lambda a,x: [sum(z*t for z,t in zip(row,x)) for row in a]
+            check(sum(a*b for a,b in zip(matvec(A,v),w)), case["expected_dot"])
+            check(sum(a*b for a,b in zip(v,matvec(list(zip(*A)),w))), case["expected_dot"])
+        case "SURV-001":
+            A,B,M,N = (p[k] for k in "ABMN")
+            def response(a,b,m,n):
+                phi = lambda x: p["rho"]/(2*math.pi)*(1/math.dist(a,x)-1/math.dist(b,x))
+                return phi(m)-phi(n)
+            assert len({tuple(a) for a in (A,B,M,N)}) == 4
+            assert len({a[2] for a in (A,B,M,N)}) == 1
+            check(response(A,B,M,N), response(M,N,A,B))
+            shift = lambda x: [x[0]+4,x[1]-2,x[2]+9]
+            check(response(A,B,M,N), response(*map(shift,(A,B,M,N))))
+        case "SURV-002":
+            y = p["values"]
+            d = lambda x: [b-a for a,b in zip(x,x[1:])]
+            assert d(y) == case["expected_differences"] == d([a+p["offset"] for a in y])
+            assert p["offset"] != 0
+        case "NOISE-001":
+            y,m,w,s,b = (p[k] for k in ("y","m","precision","scale","offset"))
+            check(w*(y-m)**2/2, case["expected_loss"])
+            check((w/s**2)*((s*y+b)-(s*m+b))**2/2, case["expected_loss"])
+        case "NOISE-002":
+            check(p["va"]+p["vb"]-2*p["cov"], case["expected_variance"])
+        case "NOISE-003":
+            mean,k = p["mean"],p["count"]
+            pmf = lambda k: math.exp(-mean)*mean**k/math.factorial(k)
+            check(pmf(0),case["expected_zero_probability"])
+            check(pmf(k+1)*(k+1), pmf(k)*mean)
+            check(sum(pmf(k) for k in range(60)),1)
+        case "NOISE-004":
+            mean=p["mean"]
+            for k, expected in zip(p["counts"],case["expected_probabilities"]):
+                check(math.exp(-mean)*mean**k/math.factorial(k),expected)
+        case "NOISE-005":
+            t,s,a,b = (p[k] for k in ("time_a","time_b","count_a","count_b"))
+            full=lambda r:t*r-a*math.log(t*r)+s*r-b*math.log(s*r)
+            pooled=lambda r:(t+s)*r-(a+b)*math.log(r)
+            check(full(p["rate_a"])-full(p["rate_b"]), pooled(p["rate_a"])-pooled(p["rate_b"]))
+        case "LIN-001":
+            rows=list(zip(p["coefficients"],p["weights"],p["observations"]))
+            c=sum(w*a*a for a,w,y in rows)+p["penalty"]
+            d=sum(w*a*y for a,w,y in rows)+p["penalty"]*p["prior"]
+            x=d/c
+            loss=lambda x: sum(w*(a*x-y)**2 for a,w,y in rows)+p["penalty"]*(x-p["prior"])**2
+            check(x,case["expected_solution"])
+            check(loss(p["probe"])-loss(x),case["expected_gap"])
+        case "LIN-002":
+            a,b,c,d,e=(p[k] for k in "abcde")
+            det=a*c-b*b
+            assert a>0 and det>0
+            x,y=(c*d-b*e)/det,(a*e-b*d)/det
+            check(x,case["expected_solution"][0]);check(y,case["expected_solution"][1])
+            loss=lambda x,y:a*x*x+2*b*x*y+c*y*y-2*d*x-2*e*y
+            check(loss(*p["probe"])-loss(x,y),case["expected_gap"])
+        case "LIN-003":
+            v,n=p["model"],p["null"]
+            assert any(n)
+            matvec=lambda v:[sum(x*y for x,y in zip(row,v)) for row in p["matrix"]]
+            assert matvec(v)==case["expected_observation"]==matvec([a+b for a,b in zip(v,n)])
+        case "LIN-004":
+            rows=p["rows"]
+            t=lambda rows:(sum(a*a*w for a,w,y in rows),sum(a*y*w for a,w,y in rows))
+            assert t(rows)==(case["expected_curvature"],case["expected_rhs"])
+            assert t(rows)==tuple(a+b for a,b in zip(t(rows[:p["split"]]),t(rows[p["split"]:])))
+        case "EXACT-001" | "EXACT-002":
+            g,b,y=map(Fraction,(p["gain"],p["offset"],p["observation"]))
+            got=(y-b)/g if g else None
+            assert got==(None if case["expected"] is None else Fraction(case["expected"]))
+            if got is not None:
+                assert g*got+b==y
+        case "EXACT-003" | "EXACT-004" | "EXACT-005":
+            rows=[tuple(map(Fraction,row)) for row in p["rows"]]
+            penalty,prior=map(Fraction,(p["penalty"],p["prior"]))
+            c=sum(w*a*a for a,w,y in rows)+penalty
+            d=sum(w*a*y for a,w,y in rows)+penalty*prior
+            got=d/c if penalty>=0 and all(w>=0 for a,w,y in rows) and c>0 else None
+            assert got==(None if case["expected"] is None else Fraction(case["expected"]))
+            if got is not None:
+                loss=lambda x:sum(w*(a*x-y)**2 for a,w,y in rows)+penalty*(x-prior)**2
+                for dx in (Fraction(-1,7),Fraction(3,5)):
+                    assert loss(got+dx)-loss(got)==c*dx*dx
+        case "BIS-001" | "BIS-002" | "BIS-003" | "BIS-004":
+            lo,hi,a,b=map(Fraction,(p["lo"],p["hi"],p["slope"],p["intercept"]))
+            f=lambda x:a*x+b
+            width=hi-lo
+            if lo>hi or f(lo)>0 or f(hi)<0:
+                assert case["expected"] is None
+            else:
+                for _ in range(p["steps"]):
+                    m=(lo+hi)/2
+                    if f(m)<=0: lo=m
+                    else: hi=m
+                    assert f(lo)<=0<=f(hi)
+                assert (lo,hi)==tuple(map(Fraction,case["expected"]))
+                assert hi-lo==width/2**p["steps"]
+                root=-b/a
+                assert lo<=root<=hi and abs((lo+hi)/2-root)<=(hi-lo)/2
+        case "CAL-004":
+            g,b,gh,bh,x,e=(p[k] for k in ("true_gain","true_bias","estimated_gain","estimated_bias","x","noise"))
+            error=(g*x+b+e-bh)/gh-x
+            bound=(abs(g-gh)*abs(x)+abs(b-bh)+abs(e))/abs(gh)
+            check(error,case["expected_error"])
+            check(bound,case["expected_bound"])
+            assert abs(error)<=bound
+        case "LIN-005":
+            rows=list(zip(p["coefficients"],p["weights"],p["observations"]))
+            c=sum(w*a*a for a,w,y in rows)+p["penalty"]
+            d=sum(w*a*y for a,w,y in rows)+p["penalty"]*p["prior"]
+            x=d/c
+            loss=lambda x:sum(w*(a*x-y)**2 for a,w,y in rows)+p["penalty"]*(x-p["prior"])**2
+            ratio=math.exp(-(loss(p["probe"])-loss(x))/2)
+            check(ratio,case["expected_ratio"])
+            check(ratio,math.exp(-c*(p["probe"]-x)**2/2))
         case _:
             raise ValueError(f"unrecognized case {case['id']}")
 
@@ -136,7 +259,7 @@ def main():
         else:
             results.append({"id": case["id"], "status": "pass"})
     passed = all(r["status"] == "pass" for r in results)
-    print(json.dumps({"status": "pass" if passed else "fail", "scope": "scalar_fixture_check", "results": results}, indent=2))
+    print(json.dumps({"status": "pass" if passed else "fail", "scope": "scalar_and_exact_rational_fixture_check", "results": results}, indent=2))
     return int(not passed)
 
 

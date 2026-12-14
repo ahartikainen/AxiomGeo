@@ -289,6 +289,457 @@
         0,
         1
       ]
+    },
+    {
+      "id": "GEO-001",
+      "class": "analytical",
+      "description": "Irregular 3D source-receiver offsets preserved by a rigid quarter turn and translation",
+      "parameters": {
+        "points": [
+          [
+            1,
+            2,
+            -3
+          ],
+          [
+            4,
+            -1,
+            2
+          ]
+        ],
+        "shift": [
+          9,
+          -7,
+          4
+        ]
+      },
+      "expected_distance_squared": 43
+    },
+    {
+      "id": "GEO-002",
+      "class": "analytical",
+      "description": "Tensor transpose adjoint with a nonsymmetric matrix",
+      "parameters": {
+        "matrix": [
+          [
+            2,
+            1,
+            -1
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            4,
+            -2,
+            1
+          ]
+        ],
+        "v": [
+          1,
+          -2,
+          3
+        ],
+        "w": [
+          3,
+          1,
+          -1
+        ]
+      },
+      "expected_dot": -20
+    },
+    {
+      "id": "SURV-001",
+      "class": "analytical",
+      "description": "Reciprocal DC readings at separated irregular coplanar electrodes",
+      "parameters": {
+        "A": [
+          0,
+          0,
+          0
+        ],
+        "B": [
+          5,
+          1,
+          0
+        ],
+        "M": [
+          1,
+          1,
+          0
+        ],
+        "N": [
+          3,
+          -1,
+          0
+        ],
+        "rho": 120
+      }
+    },
+    {
+      "id": "SURV-002",
+      "class": "non_identifiable",
+      "description": "Difference-channel readouts cannot recover a shared absolute offset",
+      "parameters": {
+        "values": [
+          2,
+          4,
+          9
+        ],
+        "offset": 11
+      },
+      "expected_differences": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "NOISE-001",
+      "class": "analytical",
+      "description": "Gaussian weighted residual is invariant to affine unit scaling",
+      "parameters": {
+        "y": 12,
+        "m": 10,
+        "precision": 0.5,
+        "scale": 4,
+        "offset": 100
+      },
+      "expected_loss": 1
+    },
+    {
+      "id": "NOISE-002",
+      "class": "analytical",
+      "description": "Shared covariance cancels in a difference",
+      "parameters": {
+        "va": 4,
+        "vb": 4,
+        "cov": 4
+      },
+      "expected_variance": 0
+    },
+    {
+      "id": "NOISE-003",
+      "class": "analytical",
+      "description": "Poisson probability recurrence",
+      "parameters": {
+        "mean": 2.5,
+        "count": 4
+      },
+      "expected_zero_probability": 0.0820849986238988
+    },
+    {
+      "id": "NOISE-004",
+      "class": "analytical",
+      "description": "Zero Poisson mean has all mass at zero",
+      "parameters": {
+        "mean": 0,
+        "counts": [
+          0,
+          1,
+          2,
+          7
+        ]
+      },
+      "expected_probabilities": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "NOISE-005",
+      "class": "analytical",
+      "description": "Independent exposures pool for a constant total count rate",
+      "parameters": {
+        "time_a": 2,
+        "time_b": 5,
+        "count_a": 3,
+        "count_b": 12,
+        "rate_a": 1.5,
+        "rate_b": 2.5
+      }
+    },
+    {
+      "id": "LIN-001",
+      "class": "analytical",
+      "description": "Weighted one-parameter ridge with centred prior and exact objective gap",
+      "parameters": {
+        "coefficients": [
+          1,
+          2
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "observations": [
+          2,
+          5
+        ],
+        "penalty": 1,
+        "prior": 0,
+        "probe": 3
+      },
+      "expected_solution": 2,
+      "expected_gap": 6
+    },
+    {
+      "id": "LIN-002",
+      "class": "analytical",
+      "description": "Positive definite two-variable normal equations",
+      "parameters": {
+        "a": 4,
+        "b": 1,
+        "c": 3,
+        "d": 9,
+        "e": 5,
+        "probe": [
+          3,
+          2
+        ]
+      },
+      "expected_solution": [
+        2,
+        1
+      ],
+      "expected_gap": 9
+    },
+    {
+      "id": "LIN-003",
+      "class": "non_identifiable",
+      "description": "Rank-deficient design with a nonzero null direction",
+      "parameters": {
+        "matrix": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        "model": [
+          2,
+          1,
+          3
+        ],
+        "null": [
+          2,
+          -1,
+          0
+        ]
+      },
+      "expected_observation": [
+        13,
+        26
+      ]
+    },
+    {
+      "id": "LIN-004",
+      "class": "analytical",
+      "description": "Sufficient statistics can be merged across independent chunks",
+      "parameters": {
+        "rows": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            4,
+            5
+          ],
+          [
+            -3,
+            1,
+            6
+          ]
+        ],
+        "split": 1
+      },
+      "expected_curvature": 27,
+      "expected_rhs": 28
+    },
+    {
+      "id": "EXACT-001",
+      "class": "analytical",
+      "description": "Exact rational affine calibration round trip",
+      "parameters": {
+        "gain": "5/2",
+        "offset": "-1",
+        "observation": "9"
+      },
+      "expected": "4"
+    },
+    {
+      "id": "EXACT-002",
+      "class": "invalid_input",
+      "description": "Zero gain is rejected, not a fabricated zero-valued correction",
+      "parameters": {
+        "gain": "0",
+        "offset": "1",
+        "observation": "4"
+      },
+      "expected": null
+    },
+    {
+      "id": "EXACT-003",
+      "class": "invalid_input",
+      "description": "Negative observation weight is rejected",
+      "parameters": {
+        "rows": [
+          [
+            "1",
+            "-1",
+            "2"
+          ]
+        ],
+        "penalty": "2",
+        "prior": "0"
+      },
+      "expected": null
+    },
+    {
+      "id": "EXACT-004",
+      "class": "invalid_input",
+      "description": "Zero scalar curvature is rejected",
+      "parameters": {
+        "rows": [
+          [
+            "0",
+            "2",
+            "7"
+          ]
+        ],
+        "penalty": "0",
+        "prior": "0"
+      },
+      "expected": null
+    },
+    {
+      "id": "EXACT-005",
+      "class": "analytical",
+      "description": "Exact scalar ridge with nonzero prior",
+      "parameters": {
+        "rows": [
+          [
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "1",
+            "5"
+          ]
+        ],
+        "penalty": "1",
+        "prior": "3"
+      },
+      "expected": "5/2"
+    },
+    {
+      "id": "BIS-001",
+      "class": "analytical",
+      "description": "Exact rational bisection returns bracket and guaranteed midpoint error",
+      "parameters": {
+        "lo": "0",
+        "hi": "4",
+        "slope": "2",
+        "intercept": "-3",
+        "steps": 2
+      },
+      "expected": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "BIS-002",
+      "class": "invalid_input",
+      "description": "Bracket not containing a sign change is rejected",
+      "parameters": {
+        "lo": "0",
+        "hi": "1",
+        "slope": "1",
+        "intercept": "-3",
+        "steps": 2
+      },
+      "expected": null
+    },
+    {
+      "id": "BIS-003",
+      "class": "analytical",
+      "description": "Bisection preserves an endpoint root",
+      "parameters": {
+        "lo": "0",
+        "hi": "1",
+        "slope": "1",
+        "intercept": "0",
+        "steps": 8
+      },
+      "expected": [
+        "0",
+        "1/256"
+      ]
+    },
+    {
+      "id": "BIS-004",
+      "class": "invalid_input",
+      "description": "Reversed interval is rejected",
+      "parameters": {
+        "lo": "4",
+        "hi": "0",
+        "slope": "2",
+        "intercept": "-3",
+        "steps": 2
+      },
+      "expected": null
+    },
+    {
+      "id": "CAL-004",
+      "class": "analytical",
+      "description": "Error envelope for miscalibrated gain, bias and additive noise",
+      "parameters": {
+        "true_gain": 2,
+        "true_bias": 3,
+        "estimated_gain": 2.5,
+        "estimated_bias": 2,
+        "x": 4,
+        "noise": -0.5
+      },
+      "expected_error": -0.6,
+      "expected_bound": 1.4
+    },
+    {
+      "id": "LIN-005",
+      "class": "analytical",
+      "description": "Relative Gaussian kernel factorizes around a scalar ridge solution",
+      "parameters": {
+        "coefficients": [
+          1,
+          2
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "observations": [
+          2,
+          5
+        ],
+        "penalty": 1,
+        "prior": 0,
+        "probe": 3
+      },
+      "expected_ratio": 0.049787068367863944
     }
   ]
 }

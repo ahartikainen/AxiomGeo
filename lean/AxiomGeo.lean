@@ -16,3 +16,12 @@ import AxiomGeo.L2.GPR
 import AxiomGeo.L2.Magnetics
 import AxiomGeo.L2.Seismic
 import AxiomGeo.L2.Radiometrics
+import AxiomGeo.L2.Geometry
+import AxiomGeo.L2.Survey
+import AxiomGeo.L2.AffineQuantities
+import AxiomGeo.L2.Noise
+import AxiomGeo.L2.LinearInverse
+import AxiomGeo.L2.LinearIdentifiability
+import AxiomGeo.L3.ExactRational
+import AxiomGeo.L3.Bisection
+import AxiomGeo.L2.CalibrationBounds

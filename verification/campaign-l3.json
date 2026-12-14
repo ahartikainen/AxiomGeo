@@ -1,0 +1,63 @@
+{
+  "campaign": "006-l3-exact-reference-pilot",
+  "scope": "L3 candidate scope: executable exact rational reference algorithms with checked algebraic correctness and applicable finite-iteration error bounds; not native or floating-point correspondence",
+  "requires_l2_campaign": "003-005-l2-foundations",
+  "groups": {
+    "ExactRational": {
+      "scope": "Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection",
+      "outside_scope": "binary floating-point error, native correspondence, resource complexity, full mapping of list ridge to the real finite-index model, general matrix inversion",
+      "theorems": [
+        "AxiomGeo.ExactRational.solve_linear_zero",
+        "AxiomGeo.ExactRational.solve_linear_valid",
+        "AxiomGeo.ExactRational.solve_linear_correct",
+        "AxiomGeo.ExactRational.solve_linear_complete",
+        "AxiomGeo.ExactRational.solve_linear_real_correspondence",
+        "AxiomGeo.ExactRational.correct_predict",
+        "AxiomGeo.ExactRational.correction_sound",
+        "AxiomGeo.ExactRational.correction_error_bound",
+        "AxiomGeo.ExactRational.accumulate_append",
+        "AxiomGeo.ExactRational.valid_weights_iff",
+        "AxiomGeo.ExactRational.accumulate_nonnegative",
+        "AxiomGeo.ExactRational.ridge_reject_zero_curvature",
+        "AxiomGeo.ExactRational.ridge_normal",
+        "AxiomGeo.ExactRational.ridge_complete",
+        "AxiomGeo.ExactRational.row_loss_expansion",
+        "AxiomGeo.ExactRational.ridge_gap",
+        "AxiomGeo.ExactRational.ridge_minimum",
+        "AxiomGeo.ExactRational.ridge_unique",
+        "AxiomGeo.ExactRational.exact_calibration_fixture",
+        "AxiomGeo.ExactRational.exact_ridge_fixture",
+        "AxiomGeo.ExactRational.invalid_ridge_fixture"
+      ],
+      "requires_l2_groups": [
+        "Quantities",
+        "Calibration",
+        "LinearInverse"
+      ]
+    },
+    "Bisection": {
+      "scope": "Executable rational sign-bracket bisection with validity, width contraction, retention and midpoint error for an existing rational root of a strictly increasing exact oracle",
+      "outside_scope": "existence of rational or real roots from sign brackets alone, interval-certified transcendental evaluation, finite precision, native execution",
+      "theorems": [
+        "AxiomGeo.Bisection.midpoint_bounds",
+        "AxiomGeo.Bisection.step_valid",
+        "AxiomGeo.Bisection.step_subset",
+        "AxiomGeo.Bisection.step_width",
+        "AxiomGeo.Bisection.step_contains_root",
+        "AxiomGeo.Bisection.iterate_valid",
+        "AxiomGeo.Bisection.iterate_width",
+        "AxiomGeo.Bisection.iterate_contains_root",
+        "AxiomGeo.Bisection.solve_valid",
+        "AxiomGeo.Bisection.solve_reject_invalid",
+        "AxiomGeo.Bisection.midpoint_error",
+        "AxiomGeo.Bisection.solve_error",
+        "AxiomGeo.Bisection.bisection_linear_fixture",
+        "AxiomGeo.Bisection.bisection_reject_fixture"
+      ],
+      "requires_l2_groups": [
+        "Inverse",
+        "LinearInverse"
+      ]
+    }
+  }
+}
