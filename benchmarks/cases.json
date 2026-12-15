@@ -2932,6 +2932,509 @@
         "mass": 14,
         "transmission": 0.2465969639416065
       }
+    },
+    {
+      "id": "OFF19-FLUX-001",
+      "class": "analytical",
+      "description": "Variable conductivity resistance primitive, both endpoints and conserved flux",
+      "parameters": {
+        "a": 0,
+        "b": 3,
+        "ua": 2,
+        "ub": 26,
+        "x": 1
+      },
+      "expected": {
+        "flux": 2,
+        "value": "14/3"
+      }
+    },
+    {
+      "id": "OFF19-FIELD-001",
+      "class": "analytical",
+      "description": "Cartesian harmonic quadratic with mixed derivatives",
+      "parameters": {
+        "coef": [
+          1,
+          2,
+          -3,
+          4,
+          -1,
+          2,
+          3,
+          -2,
+          1,
+          5
+        ],
+        "xyz": [
+          2,
+          -1,
+          3
+        ]
+      },
+      "expected": {
+        "gradient": [
+          9,
+          -1,
+          -12
+        ],
+        "laplacian": 0,
+        "mixed_xy": 4
+      }
+    },
+    {
+      "id": "OFF19-FEM-001",
+      "class": "analytical",
+      "description": "Actual affine element stiffness, nodal interpolation and energy",
+      "parameters": {
+        "a": 2,
+        "b": 5,
+        "k": 6,
+        "u": 4,
+        "v": 10,
+        "p": 3,
+        "q": 0,
+        "x": 3
+      },
+      "expected": {
+        "value": 6,
+        "stiffness": -36,
+        "energy": 72
+      }
+    },
+    {
+      "id": "OFF19-RES-001",
+      "class": "analytical",
+      "description": "Coercive 2 by 2 matrix residual and squared solution error",
+      "parameters": {
+        "A": [
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "solution": [
+          2,
+          3
+        ],
+        "candidate": [
+          3,
+          1
+        ],
+        "alpha": 2
+      },
+      "expected": {
+        "residual": [
+          2,
+          -5
+        ],
+        "error_sq": 5,
+        "residual_sq": 29
+      }
+    },
+    {
+      "id": "OFF19-REG-001",
+      "class": "non_identifiable",
+      "description": "Separate rectangular regularizer removes a data null direction",
+      "parameters": {
+        "A": [
+          [
+            1,
+            1
+          ]
+        ],
+        "R": [
+          [
+            1,
+            -1
+          ]
+        ],
+        "w": [
+          2
+        ],
+        "v": [
+          3
+        ],
+        "y": [
+          6
+        ],
+        "z": [
+          2
+        ],
+        "x": [
+          4,
+          2
+        ],
+        "u": [
+          5,
+          0
+        ]
+      },
+      "expected": {
+        "gap": 29
+      }
+    },
+    {
+      "id": "OFF19-NONLINEAR-001",
+      "class": "analytical",
+      "description": "Weighted objective mismatch with certified residual remainder",
+      "parameters": {
+        "w": [
+          1,
+          2
+        ],
+        "current": [
+          3,
+          2
+        ],
+        "actual": [
+          "5/4",
+          "1/2"
+        ],
+        "model": [
+          1,
+          1
+        ],
+        "remainder": [
+          "1/4",
+          "1/2"
+        ]
+      },
+      "expected": {
+        "current": 17,
+        "actual": "33/16",
+        "model": 3,
+        "bound": "49/16"
+      }
+    },
+    {
+      "id": "OFF19-INTERVAL-001",
+      "class": "analytical",
+      "description": "Positive denominator separated from zero",
+      "parameters": {
+        "centre": 3,
+        "radius": 1,
+        "x": 2,
+        "num_centre": 4,
+        "num_radius": 1,
+        "numerator": 5
+      },
+      "expected": {
+        "reciprocal_centre": "1/3",
+        "reciprocal_radius": "1/6",
+        "division_centre": "4/3",
+        "division_radius": "7/6"
+      }
+    },
+    {
+      "id": "OFF19-INTERVAL-002",
+      "class": "analytical",
+      "description": "Negative denominator separated from zero",
+      "parameters": {
+        "centre": -3,
+        "radius": 1,
+        "x": -4,
+        "num_centre": 4,
+        "num_radius": 1,
+        "numerator": 3
+      },
+      "expected": {
+        "reciprocal_centre": "-1/3",
+        "reciprocal_radius": "1/6",
+        "division_centre": "-4/3",
+        "division_radius": "7/6"
+      }
+    },
+    {
+      "id": "OFF19-MOMENT-001",
+      "class": "analytical",
+      "description": "Unequal finite mixtures, within and between component variance",
+      "parameters": {
+        "w": [
+          "1/4",
+          "3/4"
+        ],
+        "P": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ],
+        "X": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "expected": {
+        "conditional_mean": [
+          1,
+          5
+        ],
+        "mean": 4,
+        "within": "5/2",
+        "between": 3,
+        "total": "11/2"
+      }
+    },
+    {
+      "id": "OFF19-COMPLEX-001",
+      "class": "analytical",
+      "description": "Circular complex Gaussian residual and orthogonal phase rotation",
+      "parameters": {
+        "b": 0.5,
+        "x": 3,
+        "y": 4,
+        "c": 0.6,
+        "s": 0.8
+      },
+      "expected": {
+        "rotated": [
+          -1.4,
+          4.8
+        ],
+        "energy": 25
+      }
+    },
+    {
+      "id": "OFF19-REFLECT-001",
+      "class": "analytical",
+      "description": "Two interface passive real reflection stack with cancellation",
+      "parameters": {
+        "impedances": [
+          2,
+          6
+        ],
+        "load": "1/2",
+        "layers": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "-1/4",
+            "1/2"
+          ]
+        ]
+      },
+      "expected": {
+        "interface": "1/2",
+        "stack": "1/2"
+      }
+    },
+    {
+      "id": "OFF19-DISP-001",
+      "class": "analytical",
+      "description": "Complex dispersion with nonzero conductivity",
+      "parameters": {
+        "A": 3,
+        "B": 4,
+        "z": 2
+      },
+      "expected": {
+        "phase": 2,
+        "attenuation": 1
+      }
+    },
+    {
+      "id": "OFF19-DISP-002",
+      "class": "analytical",
+      "description": "Lossless positive phase branch",
+      "parameters": {
+        "A": 9,
+        "B": 0,
+        "z": 2
+      },
+      "expected": {
+        "phase": 3,
+        "attenuation": 0
+      }
+    },
+    {
+      "id": "OFF19-DARCY-001",
+      "class": "analytical",
+      "description": "Confined homogeneous radial head, conserved discharge and recovery",
+      "parameters": {
+        "T": 2,
+        "Q_over_pi": 8,
+        "r0": 1,
+        "h0": 10,
+        "log_r": 2
+      },
+      "expected": {
+        "head": 14
+      }
+    },
+    {
+      "id": "OFF19-DECAY-001",
+      "class": "analytical",
+      "description": "Equal-rate population ODE and nonnegative daughter",
+      "parameters": {
+        "parent": 8,
+        "daughter": 2,
+        "rate_ln2": 1,
+        "time": 2
+      },
+      "expected": {
+        "parent": 2,
+        "daughter": 3.272588722239781
+      }
+    },
+    {
+      "id": "OFF19-SPECTRAL-001",
+      "class": "analytical",
+      "description": "Tikhonov diagonal filter optimum and gain bound",
+      "parameters": {
+        "h": 2,
+        "y": 10,
+        "lambda": 1,
+        "trial": 3
+      },
+      "expected": {
+        "recovered": 4,
+        "loss": 20,
+        "gap": 5
+      }
+    },
+    {
+      "id": "OFF19-TEMPLATE-001",
+      "class": "analytical",
+      "description": "Known finite template optimal amplitude and orthogonal residual",
+      "parameters": {
+        "template": [
+          1,
+          2,
+          -1
+        ],
+        "data": [
+          3,
+          5,
+          1
+        ]
+      },
+      "expected": {
+        "amplitude": 2,
+        "residual": [
+          1,
+          1,
+          3
+        ],
+        "error": 11
+      }
+    },
+    {
+      "id": "OFF19-DERIV-001",
+      "class": "analytical",
+      "description": "Nonlinear parameter path, observation composition and adjoint derivative",
+      "parameters": {
+        "A": [
+          [
+            1,
+            2
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "w": [
+          1,
+          2
+        ],
+        "y": [
+          16,
+          0
+        ],
+        "t": 2
+      },
+      "expected": {
+        "predicted": [
+          18,
+          3
+        ],
+        "adjoint": [
+          -8,
+          20
+        ],
+        "derivative": 28
+      }
+    },
+    {
+      "id": "OFF19-BORE-001",
+      "class": "analytical",
+      "description": "Three-dimensional affine borehole segment reversal and distance",
+      "parameters": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "b": [
+          5,
+          4,
+          -1
+        ],
+        "s": "1/4",
+        "t": "3/4"
+      },
+      "expected": {
+        "point_s": [
+          2,
+          "5/2",
+          2
+        ],
+        "point_t": [
+          4,
+          "7/2",
+          0
+        ],
+        "dist_sq": 9
+      }
+    },
+    {
+      "id": "OFF19-DIPOLE-001",
+      "class": "analytical",
+      "description": "Arbitrary-axis ideal magnetic dipole receiver and reciprocity",
+      "parameters": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "moment": [
+          2,
+          3,
+          4
+        ],
+        "receiver": [
+          1,
+          -1,
+          2
+        ],
+        "k": 4,
+        "r": 2
+      },
+      "expected": {
+        "field": [
+          2,
+          "-3/2",
+          -2
+        ],
+        "coupling": "-1/2"
+      }
     }
   ]
 }

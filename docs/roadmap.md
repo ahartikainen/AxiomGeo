@@ -360,3 +360,20 @@ mixing, layered DC spectral transfer, elastic energy, finite ray and count
 models, Markov prediction, graph boundary-value uniqueness and anisotropic
 constitutive tensors. All require kernel verification. The broad parents
 remain visible. See `l2-offline-campaign.md` for detailed mappings and limits.
+
+
+## Offline campaign 019: continuum, inverse and observation contracts
+
+Continue from local batch 018 without an Actions dispatch. Add 138 L2
+candidates in 18 groups and 20 independent fixtures. The 819 L2 and 59
+existing L3 statements are a candidate inventory; retain the historical
+319-theorem verified snapshot. The new contracts include actual real
+coordinate derivatives of polynomial potentials, variable-coefficient 1D
+constant-flux uniqueness, exact integrated P1 element stiffness, general
+finite-dimensional residual and regularization bounds, nonlinear objective
+remainder certificates, exact reciprocal enclosures, conditional moments,
+complex density, layered passive reflection, conducting dispersion, radial
+Darcy flow, equal-rate decay, diagonal inverse filtering, matched templates,
+directional objective derivatives, trajectory segments and dipole geometry.
+The manifest and ledger record the precise assumptions and remaining parent
+obligations. No L3 extension or new verification promotion.

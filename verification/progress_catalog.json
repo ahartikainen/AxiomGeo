@@ -68,6 +68,11 @@
           "id": "foundations.orthogonal-affine-frames",
           "title": "General orthogonal affine frames",
           "audit_group": "OrthogonalFrames"
+        },
+        {
+          "id": "foundations.borehole-segments",
+          "title": "Affine borehole trajectory segment geometry",
+          "audit_group": "BoreholeSegments"
         }
       ]
     },
@@ -182,6 +187,16 @@
           "id": "probability.censored-robust-loss",
           "title": "Censored interval residual and Huber loss",
           "audit_group": "CensoredRobust"
+        },
+        {
+          "id": "probability.finite-mixture-moments",
+          "title": "Finite conditional moments and total variance",
+          "audit_group": "ConditionalMoments"
+        },
+        {
+          "id": "probability.circular-complex-density",
+          "title": "Circular complex Gaussian residual model",
+          "audit_group": "ComplexLikelihood"
         }
       ]
     },
@@ -271,6 +286,16 @@
           "id": "inverse.joint-nullspaces",
           "title": "Joint modality common-kernel identifiability",
           "audit_group": "JointResolution"
+        },
+        {
+          "id": "inverse.rectangular-regularizer",
+          "title": "General rectangular regularization and common-nullspace uniqueness",
+          "audit_group": "GeneralRegularization"
+        },
+        {
+          "id": "inverse.nonlinear-model-bound",
+          "title": "Nonlinear residual-model mismatch and decrease certificate",
+          "audit_group": "NonlinearModelBounds"
         }
       ]
     },
@@ -351,6 +376,16 @@
           "id": "fields.anisotropic-principal-flux",
           "title": "Orthogonal anisotropic constitutive response",
           "audit_group": "AnisotropicFlux"
+        },
+        {
+          "id": "fields.continuum-flux",
+          "title": "Variable-conductivity 1D continuum boundary-value solution",
+          "audit_group": "ContinuumFlux"
+        },
+        {
+          "id": "fields.quadratic-field",
+          "title": "Cartesian quadratic potential, actual gradient and Laplacian",
+          "audit_group": "PolynomialField"
         }
       ]
     },
@@ -498,6 +533,11 @@
           "id": "magnetics.demag-axis",
           "title": "Linear principal-axis demagnetization",
           "audit_group": "Demagnetization"
+        },
+        {
+          "id": "magnetics.dipole-receiver",
+          "title": "Finite-coordinate dipole receiver coupling and reciprocity",
+          "audit_group": "DipoleCoupling"
         }
       ]
     },
@@ -652,6 +692,16 @@
           "id": "em.backward-plane-wave",
           "title": "Reflected transverse Maxwell wave",
           "audit_group": "BackwardEM"
+        },
+        {
+          "id": "em.passive-reflection-stack",
+          "title": "Passive real normal-incidence reflection stacks",
+          "audit_group": "LayerReflection"
+        },
+        {
+          "id": "em.conductive-dispersion",
+          "title": "Passive conductive homogeneous dispersion branch",
+          "audit_group": "ConductingDispersion"
         }
       ]
     },
@@ -715,6 +765,11 @@
           "id": "radiometry.finite-column-attenuation",
           "title": "Finite path attenuation and column-mass ambiguity",
           "audit_group": "PathAttenuation"
+        },
+        {
+          "id": "radiometry.equal-rate-decay",
+          "title": "Equal-rate parent-daughter population ODE",
+          "audit_group": "EqualRateDecay"
         }
       ]
     },
@@ -779,6 +834,11 @@
           "id": "other.two-cell-exchange",
           "title": "Two-cell conservative heat/scalar exchange",
           "audit_group": "ConservativeExchange"
+        },
+        {
+          "id": "other.radial-darcy",
+          "title": "Confined homogeneous radial Darcy flow",
+          "audit_group": "RadialDarcy"
         }
       ]
     },
@@ -858,6 +918,16 @@
           "id": "signals.recursive-filter-stability",
           "title": "First-order recursive filter error propagation",
           "audit_group": "StableFilter"
+        },
+        {
+          "id": "signals.diagonal-tikhonov",
+          "title": "Real diagonal spectral Tikhonov inverse",
+          "audit_group": "SpectralInverse"
+        },
+        {
+          "id": "signals.matched-template",
+          "title": "Known-template least-squares amplitude and orthogonal residual",
+          "audit_group": "MatchedTemplates"
         }
       ]
     },
@@ -997,6 +1067,21 @@
           "id": "numerical.graph-dirichlet-uniqueness",
           "title": "Anchored graph Dirichlet uniqueness",
           "audit_group": "GraphDirichlet"
+        },
+        {
+          "id": "numerical.p1-stiffness",
+          "title": "Integrated one-dimensional P1 finite-element stiffness",
+          "audit_group": "LinearElements"
+        },
+        {
+          "id": "numerical.finite-residual-certificate",
+          "title": "General finite-dimensional coercivity and residual certificate",
+          "audit_group": "FiniteResidualBounds"
+        },
+        {
+          "id": "numerical.interval-division",
+          "title": "Exact-real reciprocal and division enclosures",
+          "audit_group": "ReciprocalEnclosures"
         }
       ]
     },
@@ -1053,6 +1138,11 @@
           "id": "bayes.finite-state-filter",
           "title": "Finite-state Markov prediction and Bayesian update",
           "audit_group": "FiniteStateFilter"
+        },
+        {
+          "id": "bayes.directional-objective",
+          "title": "Actual directional derivatives and finite observation adjoints",
+          "audit_group": "DirectionalCalculus"
         }
       ]
     },

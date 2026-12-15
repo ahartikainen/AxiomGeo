@@ -92,8 +92,14 @@ fixed-ray tomography, quasi-static MT impedance, planar gravity, backward
 transverse Maxwell waves, conservative two-cell transport, and a distinct-rate
 parent/daughter decay ODE. These are candidates pending the full Lean audit.
 Audit #12 failed at three modules; offline campaign 018 addresses those
-reported failures and adds 155 L2 proof candidates. The library now contains
-740 theorem statements (681 L2 and 59 existing L3) and 137 independent
+reported failures and adds 155 L2 proof candidates. Offline batch 019 adds
+138 more L2 candidates: continuum flux and polynomial derivatives, actual
+P1 element stiffness, finite-dimensional residual certificates, general
+regularization, nonlinear remainder bounds, reciprocal enclosures, conditional
+moments, complex observation density, conductive dispersion, passive reflection
+stacks, radial flow, decay, spectral inversion, template fitting, directional
+derivatives, borehole segments and dipole coupling. The library now contains
+878 theorem statements (819 L2 and 59 existing L3) and 157 independent
 fixtures. The historical verified baseline is still 319. New proof terms
 have not been elaborated or kernel-checked. No further L3 groups are added.
 

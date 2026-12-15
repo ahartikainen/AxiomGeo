@@ -1,5 +1,5 @@
 {
-  "campaign": "018-offline-l2-contracts",
+  "campaign": "019-offline-l2-continuum-inverse",
   "scope": "L2 of specified analytical, mathematical, discrete and reduced physical models conditional on their documented assumptions; broad scientific methods and implementation remain separate until their correctness obligations are covered",
   "groups": {
     "Quantities": {
@@ -1107,6 +1107,252 @@
         "AxiomGeo.PathAttenuation.density_monotone",
         "AxiomGeo.PathAttenuation.mass_recovered",
         "AxiomGeo.PathAttenuation.equivalent_mass_iff"
+      ]
+    },
+    "ContinuumFlux": {
+      "scope": "Actual real derivative and conserved flux for a supplied differentiable resistance primitive with derivative 1/k; two-boundary construction and uniqueness among differentiable constant-flux solutions with nonzero resistance difference.",
+      "outside_scope": "Existence of a resistance primitive for arbitrary coefficients, weak interfaces and discontinuities, multidimensional elliptic PDEs, source distributions and boundary conditions beyond the stated one-dimensional problem.",
+      "theorems": [
+        "AxiomGeo.ContinuumFlux.potential_derivative",
+        "AxiomGeo.ContinuumFlux.constitutive_flux",
+        "AxiomGeo.ContinuumFlux.source_free",
+        "AxiomGeo.ContinuumFlux.prescribed_flux_unique",
+        "AxiomGeo.ContinuumFlux.left_boundary",
+        "AxiomGeo.ContinuumFlux.right_boundary",
+        "AxiomGeo.ContinuumFlux.boundary_solution_flux",
+        "AxiomGeo.ContinuumFlux.boundary_flux_unique",
+        "AxiomGeo.ContinuumFlux.boundary_value_unique"
+      ]
+    },
+    "PolynomialField": {
+      "scope": "Actual coordinate derivatives and second coordinate derivatives for an arbitrary real Cartesian quadratic potential including mixed terms; constant Laplacian, harmonic iff condition and mixed xy derivative equality.",
+      "outside_scope": "General smooth vector/tensor fields, curl identities in generality, integral identities, arbitrary boundary solutions, distributions and non-polynomial fundamental solutions.",
+      "theorems": [
+        "AxiomGeo.PolynomialField.affine_derivative",
+        "AxiomGeo.PolynomialField.quadratic_derivative",
+        "AxiomGeo.PolynomialField.dx",
+        "AxiomGeo.PolynomialField.dy",
+        "AxiomGeo.PolynomialField.dz",
+        "AxiomGeo.PolynomialField.laplacian_quadratic",
+        "AxiomGeo.PolynomialField.harmonic_iff",
+        "AxiomGeo.PolynomialField.mixed_xy"
+      ]
+    },
+    "LinearElements": {
+      "scope": "P1 affine shape functions, nodal values and affine reproduction, actual element derivative and real interval-integrated constant-coefficient stiffness, symmetry, nonnegative energy and constant nullspace.",
+      "outside_scope": "General element mappings, multidimensional or higher-order finite elements, assembly existence, boundary loads, variational convergence and mesh-to-continuum error.",
+      "theorems": [
+        "AxiomGeo.LinearElements.partition_unity",
+        "AxiomGeo.LinearElements.nodal_values",
+        "AxiomGeo.LinearElements.linear_reproduction",
+        "AxiomGeo.LinearElements.element_derivative",
+        "AxiomGeo.LinearElements.stiffness_exact",
+        "AxiomGeo.LinearElements.stiffness_symmetric",
+        "AxiomGeo.LinearElements.energy_nonnegative",
+        "AxiomGeo.LinearElements.energy_zero_iff_constant"
+      ]
+    },
+    "FiniteResidualBounds": {
+      "scope": "Finite Euclidean inner-product Cauchy-Schwarz, squared norm zero iff zero, injectivity under supplied positive quadratic-form lower bound, exact residual action and squared a posteriori error bound for an existing solution.",
+      "outside_scope": "Existence and constructive solve, computation of coercivity or singular values, indefinite/rank-deficient conditioning, Krylov iteration and floating-point errors.",
+      "theorems": [
+        "AxiomGeo.FiniteResidualBounds.normSq_nonnegative",
+        "AxiomGeo.FiniteResidualBounds.normSq_zero_iff",
+        "AxiomGeo.FiniteResidualBounds.cauchy_schwarz_squared",
+        "AxiomGeo.FiniteResidualBounds.residual_error_action",
+        "AxiomGeo.FiniteResidualBounds.coercive_injective",
+        "AxiomGeo.FiniteResidualBounds.residual_bound",
+        "AxiomGeo.FiniteResidualBounds.zero_residual_unique"
+      ]
+    },
+    "GeneralRegularization": {
+      "scope": "Arbitrary finite rectangular data and regularizer matrices with nonnegative row weights; exact quadratic expansion, stationary optimum, common-kernel energy zero iff for positive weights and uniqueness under trivial common kernel.",
+      "outside_scope": "Existence, nonsmooth TV and sparsity, inequality feasibility and KKT conditions, nonlinear coupling, automatic regularization selection and solver convergence.",
+      "theorems": [
+        "AxiomGeo.GeneralRegularization.energy_nonnegative",
+        "AxiomGeo.GeneralRegularization.weighted_zero_iff",
+        "AxiomGeo.GeneralRegularization.energy_zero_iff_common_kernel",
+        "AxiomGeo.GeneralRegularization.weighted_expansion",
+        "AxiomGeo.GeneralRegularization.loss_expansion",
+        "AxiomGeo.GeneralRegularization.stationary_gap",
+        "AxiomGeo.GeneralRegularization.stationary_global_minimum",
+        "AxiomGeo.GeneralRegularization.unique_of_trivial_common_kernel",
+        "AxiomGeo.GeneralRegularization.common_null_preserves_loss"
+      ]
+    },
+    "NonlinearModelBounds": {
+      "scope": "Finite weighted squared objective mismatch bound from supplied channelwise absolute remainder radii, guaranteed decrease, actual reduction bound and lower bound on positive predicted-reduction acceptance ratio.",
+      "outside_scope": "Deriving remainders for arbitrary forward maps, actual Gauss-Newton or LM step construction, trust-region update/convergence, nonsmooth and constrained nonlinear problems.",
+      "theorems": [
+        "AxiomGeo.NonlinearModelBounds.scalar_square_error",
+        "AxiomGeo.NonlinearModelBounds.objective_error",
+        "AxiomGeo.NonlinearModelBounds.guaranteed_decrease",
+        "AxiomGeo.NonlinearModelBounds.actual_reduction_bound",
+        "AxiomGeo.NonlinearModelBounds.acceptance_ratio_lower"
+      ]
+    },
+    "ReciprocalEnclosures": {
+      "scope": "Exact-real centre-radius separation from zero, reciprocal difference identity, sound reciprocal radius and product-based division for a denominator ball with positive separation.",
+      "outside_scope": "Validated input rejection wrapper, outward rounded machine arithmetic, transcendental enclosures and native interval implementation; no soundness claim when the denominator ball includes zero.",
+      "theorems": [
+        "AxiomGeo.ReciprocalEnclosures.lower_abs",
+        "AxiomGeo.ReciprocalEnclosures.separated_nonzero",
+        "AxiomGeo.ReciprocalEnclosures.centre_nonzero",
+        "AxiomGeo.ReciprocalEnclosures.inverse_difference",
+        "AxiomGeo.ReciprocalEnclosures.reciprocal_sound",
+        "AxiomGeo.ReciprocalEnclosures.division_sound"
+      ]
+    },
+    "ConditionalMoments": {
+      "scope": "Finite normalized conditional laws, mean and centered variance properties, squared-loss decomposition, joint normalization, law of total expectation and law of total variance under the stated normalization.",
+      "outside_scope": "Measure-theoretic conditional expectation, continuous mixtures and full covariance tensor, hierarchical inference algorithms, stochastic calibration and empirical coverage.",
+      "theorems": [
+        "AxiomGeo.ConditionalMoments.mean_constant",
+        "AxiomGeo.ConditionalMoments.centered_mean_zero",
+        "AxiomGeo.ConditionalMoments.variance_nonnegative",
+        "AxiomGeo.ConditionalMoments.mean_shift",
+        "AxiomGeo.ConditionalMoments.variance_shift",
+        "AxiomGeo.ConditionalMoments.variance_shift_decomposition",
+        "AxiomGeo.ConditionalMoments.joint_mean",
+        "AxiomGeo.ConditionalMoments.joint_normalized",
+        "AxiomGeo.ConditionalMoments.total_variance"
+      ]
+    },
+    "ComplexLikelihood": {
+      "scope": "Equal-precision independent real and imaginary residual density, rotation-invariant squared residual and density, positivity, conditional and iterated real Lebesgue integral normalization.",
+      "outside_scope": "Fubini/product-measure correspondence as a separate formal result, noncircular and correlated complex Gaussian laws, complex covariance and uncertain instrument phase.",
+      "theorems": [
+        "AxiomGeo.ComplexLikelihood.energy_nonnegative",
+        "AxiomGeo.ComplexLikelihood.energy_zero_iff",
+        "AxiomGeo.ComplexLikelihood.rotation_invariance",
+        "AxiomGeo.ComplexLikelihood.positive_density",
+        "AxiomGeo.ComplexLikelihood.density_radial",
+        "AxiomGeo.ComplexLikelihood.density_rotation",
+        "AxiomGeo.ComplexLikelihood.normalized_inner",
+        "AxiomGeo.ComplexLikelihood.normalized_iterated"
+      ]
+    },
+    "LayerReflection": {
+      "scope": "Positive-impedance real interface reflection, reverse sign and matched limit, passive real fractional-linear recursion with supplied nonnegative return factor at most one, finite stack bounded in magnitude below one.",
+      "outside_scope": "Complex phase and lossy transfer matrices, derivation of the propagation factor and recursion from full field matching, oblique incidence and mode conversion, general waveforms and inverse layered solver.",
+      "theorems": [
+        "AxiomGeo.LayerReflection.interface_passive",
+        "AxiomGeo.LayerReflection.interface_equal",
+        "AxiomGeo.LayerReflection.interface_reverse",
+        "AxiomGeo.LayerReflection.compose_denominator_positive",
+        "AxiomGeo.LayerReflection.compose_passive",
+        "AxiomGeo.LayerReflection.compose_zero",
+        "AxiomGeo.LayerReflection.matched_interface",
+        "AxiomGeo.LayerReflection.returned_passive",
+        "AxiomGeo.LayerReflection.stack_passive",
+        "AxiomGeo.LayerReflection.power_nonnegative"
+      ]
+    },
+    "ConductingDispersion": {
+      "scope": "Nonnegative real and imaginary parts of the square-root dispersion branch for A+iB with B nonnegative; exact real and imaginary relations, phase at least attenuation for A nonnegative, lossless limit and passive exponential decay.",
+      "outside_scope": "Derivation of the dispersion relation from conductive Maxwell PDEs, complex field differentiation, dispersion across frequency and layers, full source and boundary problems.",
+      "theorems": [
+        "AxiomGeo.ConductingDispersion.magnitude_square",
+        "AxiomGeo.ConductingDispersion.magnitude_ge_abs",
+        "AxiomGeo.ConductingDispersion.branch_nonnegative",
+        "AxiomGeo.ConductingDispersion.phase_square",
+        "AxiomGeo.ConductingDispersion.attenuation_square",
+        "AxiomGeo.ConductingDispersion.real_dispersion",
+        "AxiomGeo.ConductingDispersion.imaginary_dispersion",
+        "AxiomGeo.ConductingDispersion.phase_at_least_attenuation",
+        "AxiomGeo.ConductingDispersion.lossless_limit",
+        "AxiomGeo.ConductingDispersion.propagation_passive"
+      ]
+    },
+    "RadialDarcy": {
+      "scope": "Logarithmic head in a homogeneous confined aquifer, actual derivative away from zero radius, conservation of signed radial discharge, monotonicity on positive radii, transmissivity recovery and flow/transmissivity scale ambiguity.",
+      "outside_scope": "Transient well response, heterogeneous or unsaturated flow, source distribution, finite well geometry, groundwater transport PDEs and realistic uncertainty.",
+      "theorems": [
+        "AxiomGeo.RadialDarcy.reference_head",
+        "AxiomGeo.RadialDarcy.head_derivative",
+        "AxiomGeo.RadialDarcy.discharge_conserved",
+        "AxiomGeo.RadialDarcy.head_difference",
+        "AxiomGeo.RadialDarcy.monotone_head",
+        "AxiomGeo.RadialDarcy.recover_transmissivity",
+        "AxiomGeo.RadialDarcy.ratio_ambiguity"
+      ]
+    },
+    "EqualRateDecay": {
+      "scope": "Analytic equal-rate daughter population, initial value, actual product-rule differential equation, nonnegative populations on physical domains, derivative of total population and degenerate zero-rate/parent limits.",
+      "outside_scope": "General branching decay networks, uniqueness of the coupled equal-rate system as a whole, long-chain equilibrium, stochastic decay counts and detector transport.",
+      "theorems": [
+        "AxiomGeo.EqualRateDecay.daughter_initial",
+        "AxiomGeo.EqualRateDecay.daughter_equation",
+        "AxiomGeo.EqualRateDecay.daughter_nonnegative",
+        "AxiomGeo.EqualRateDecay.total_equation",
+        "AxiomGeo.EqualRateDecay.no_decay_limit",
+        "AxiomGeo.EqualRateDecay.zero_parent"
+      ]
+    },
+    "SpectralInverse": {
+      "scope": "Real diagonal spectral filter with positive ridge; normal equation, exact loss gap and unique scalar optimum, zero modes, exact unregularized inverse when nonzero, filter gain bound and resolution fraction; finite separable optimum.",
+      "outside_scope": "Constructing an SVD or FFT basis, complex spectral adjoints and convolution correspondence, non-diagonal penalties, sparse/blind inverse, algorithm and finite-precision convergence.",
+      "theorems": [
+        "AxiomGeo.SpectralInverse.denominator_positive",
+        "AxiomGeo.SpectralInverse.normal_equation",
+        "AxiomGeo.SpectralInverse.loss_gap",
+        "AxiomGeo.SpectralInverse.unique_minimum",
+        "AxiomGeo.SpectralInverse.null_mode_recovered_zero",
+        "AxiomGeo.SpectralInverse.exact_inverse_unregularized",
+        "AxiomGeo.SpectralInverse.filter_gain_bound",
+        "AxiomGeo.SpectralInverse.resolution_between_zero_one",
+        "AxiomGeo.SpectralInverse.diagonal_global_minimum"
+      ]
+    },
+    "MatchedTemplates": {
+      "scope": "Finite real template amplitude with nonzero squared norm, exact normal equation and loss gap, optimal amplitude, orthogonal residual, exact scaled-template recovery and Cauchy-Schwarz score bound.",
+      "outside_scope": "Unknown shift/phase or template family search, noise distribution and detection thresholds, multiple templates, blind deconvolution and probabilistic picking.",
+      "theorems": [
+        "AxiomGeo.MatchedTemplates.error_expansion",
+        "AxiomGeo.MatchedTemplates.amplitude_normal",
+        "AxiomGeo.MatchedTemplates.error_gap",
+        "AxiomGeo.MatchedTemplates.optimal_amplitude",
+        "AxiomGeo.MatchedTemplates.orthogonal_residual",
+        "AxiomGeo.MatchedTemplates.exact_amplitude",
+        "AxiomGeo.MatchedTemplates.score_bounded"
+      ]
+    },
+    "DirectionalCalculus": {
+      "scope": "Actual HasDerivAt weighted residual derivative, finite sum derivative, linear observation-channel derivative and scalar composition chain rule; adjoint form of a transformed finite weighted squared objective along a differentiable parameter path.",
+      "outside_scope": "Full Frechet differentiability in arbitrary spaces, implicit/state-equation sensitivities, dimensional calculus and implementation correspondence to AxiomAD, native JVP/VJP or AD tapes.",
+      "theorems": [
+        "AxiomGeo.DirectionalCalculus.weighted_residual_derivative",
+        "AxiomGeo.DirectionalCalculus.finite_sum_derivative",
+        "AxiomGeo.DirectionalCalculus.objective_derivative",
+        "AxiomGeo.DirectionalCalculus.linear_channel_derivative",
+        "AxiomGeo.DirectionalCalculus.scalar_composition",
+        "AxiomGeo.DirectionalCalculus.adjoint_objective_derivative"
+      ]
+    },
+    "BoreholeSegments": {
+      "scope": "Arbitrary finite Cartesian affine segment, start/end/reversal, coordinate interval bounds, exact squared displacement, consistent subsegment interpolation and injective nondegenerate parameterization.",
+      "outside_scope": "Measured-depth construction, curved and surveyed trajectories, orientation/deviation uncertainty, coordinate reference systems and logging tool response.",
+      "theorems": [
+        "AxiomGeo.BoreholeSegments.start",
+        "AxiomGeo.BoreholeSegments.finish",
+        "AxiomGeo.BoreholeSegments.reverse",
+        "AxiomGeo.BoreholeSegments.coordinate_bounds",
+        "AxiomGeo.BoreholeSegments.squared_displacement",
+        "AxiomGeo.BoreholeSegments.subsegment",
+        "AxiomGeo.BoreholeSegments.injective_parameter"
+      ]
+    },
+    "DipoleCoupling": {
+      "scope": "Ideal prescribed-axis point-dipole vector kernel, projected receiver coupling, reciprocity, axis reversal, axial and transverse limits, receiver null directions and inverse-cube scaling.",
+      "outside_scope": "Derivation from magnetostatic PDE and source distributions, finite coils and complex conductive secondary field, gradient tensor, distributed magnetization and inverse surveys.",
+      "theorems": [
+        "AxiomGeo.DipoleCoupling.coupling_formula",
+        "AxiomGeo.DipoleCoupling.reciprocal",
+        "AxiomGeo.DipoleCoupling.reverse_axis",
+        "AxiomGeo.DipoleCoupling.axial",
+        "AxiomGeo.DipoleCoupling.transverse",
+        "AxiomGeo.DipoleCoupling.receiver_null",
+        "AxiomGeo.DipoleCoupling.inverse_cube"
       ]
     }
   }

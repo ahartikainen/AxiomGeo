@@ -8,6 +8,7 @@ Apply patches in numerical order, on a local branch based on the patch 0017 sour
 |---|---:|---:|---:|---|
 | Through 017 | — | 526 | 59 | Audit #12 failed; historical 319 audited |
 | 018 | 155 | 681 | 59 | Written, awaiting elaboration/kernel check |
+| 019 | 138 | 819 | 59 | Written, awaiting elaboration/kernel check |
 
 ## Batch 018: proof groups and broad parent tasks
 
@@ -151,8 +152,143 @@ Candidate scope: Finite cell column mass under constant effective attenuation co
 
 Still open: Actual muon energy-loss and transport, scattering/build-up, energy-dependent cross-sections, detector response and density tomography.
 
+## Batch 019: continuum, inverse and observation contracts
+
+18 scoped child groups with 138 L2 proof candidates. 20 independent fixtures cover every new group; no Lean invocation or CI run was performed. Historical evidence and all 173 broad catalogue items are retained. The group-to-parent mapping follows.
+
+| Group | Theorems | Related parent task IDs |
+|---|---:|---|
+| `ContinuumFlux` | 9 | fields.pde; fields.conserve; electrical.dc-anis; other.thermal; other.hydro |
+| `PolynomialField` | 8 | fields.vector; fields.pde; fields.green; gravity.gradient; numerical.diff |
+| `LinearElements` | 8 | numerical.fem; numerical.grid; numerical.diff; fields.pde; electrical.ert2 |
+| `FiniteResidualBounds` | 7 | numerical.linear; numerical.residual; numerical.krylov; inverse.partial; inverse.rank |
+| `GeneralRegularization` | 9 | inverse.regularize; inverse.rank; inverse.constraints; inverse.joint-inverse; numerical.linear |
+| `NonlinearModelBounds` | 5 | inverse.nonlinear; inverse.opt; inverse.initial; bayes.surrogate; bayes.ad |
+| `ReciprocalEnclosures` | 6 | numerical.interval; numerical.errors; numerical.special |
+| `ConditionalMoments` | 9 | probability.cov; probability.uncertain; probability.diagnostics; bayes.uq; bayes.hier; bayes.posterior |
+| `ComplexLikelihood` | 8 | probability.complex; probability.gauss; em.lossy; electrical.ip-spec |
+| `LayerReflection` | 10 | fields.layered; em.gpr-offset; em.em3; seismic.reflection; em.gpr-image |
+| `ConductingDispersion` | 10 | em.lossy; em.maxwell; em.mt; em.fdem; em.tem; fields.em-mix |
+| `RadialDarcy` | 7 | other.hydro; other.tracer; fields.conserve; inverse.partial |
+| `EqualRateDecay` | 6 | radiometry.chains; radiometry.transport |
+| `SpectralInverse` | 9 | signals.deconv; signals.svd; signals.filter; inverse.regularize; inverse.rank |
+| `MatchedTemplates` | 7 | signals.corr; signals.picking; inverse.fingerprints; seismic.pick; em.gpr-antenna |
+| `DirectionalCalculus` | 6 | bayes.ad; numerical.adjoint; inverse.nonlinear; inverse.design; foundations.dim-calculus |
+| `BoreholeSegments` | 7 | foundations.terrain; foundations.crs; seismic.borehole; other.borehole |
+| `DipoleCoupling` | 7 | magnetics.vector; magnetics.correct; em.fdem-geometry; em.fdem; magnetics.invert |
+
+## Batch 019 exact contracts and exclusions
+
+### ContinuumFlux (9)
+
+Candidate scope: Actual real derivative and conserved flux for a supplied differentiable resistance primitive with derivative 1/k; two-boundary construction and uniqueness among differentiable constant-flux solutions with nonzero resistance difference.
+
+Still open: Existence of a resistance primitive for arbitrary coefficients, weak interfaces and discontinuities, multidimensional elliptic PDEs, source distributions and boundary conditions beyond the stated one-dimensional problem.
+
+### PolynomialField (8)
+
+Candidate scope: Actual coordinate derivatives and second coordinate derivatives for an arbitrary real Cartesian quadratic potential including mixed terms; constant Laplacian, harmonic iff condition and mixed xy derivative equality.
+
+Still open: General smooth vector/tensor fields, curl identities in generality, integral identities, arbitrary boundary solutions, distributions and non-polynomial fundamental solutions.
+
+### LinearElements (8)
+
+Candidate scope: P1 affine shape functions, nodal values and affine reproduction, actual element derivative and real interval-integrated constant-coefficient stiffness, symmetry, nonnegative energy and constant nullspace.
+
+Still open: General element mappings, multidimensional or higher-order finite elements, assembly existence, boundary loads, variational convergence and mesh-to-continuum error.
+
+### FiniteResidualBounds (7)
+
+Candidate scope: Finite Euclidean inner-product Cauchy-Schwarz, squared norm zero iff zero, injectivity under supplied positive quadratic-form lower bound, exact residual action and squared a posteriori error bound for an existing solution.
+
+Still open: Existence and constructive solve, computation of coercivity or singular values, indefinite/rank-deficient conditioning, Krylov iteration and floating-point errors.
+
+### GeneralRegularization (9)
+
+Candidate scope: Arbitrary finite rectangular data and regularizer matrices with nonnegative row weights; exact quadratic expansion, stationary optimum, common-kernel energy zero iff for positive weights and uniqueness under trivial common kernel.
+
+Still open: Existence, nonsmooth TV and sparsity, inequality feasibility and KKT conditions, nonlinear coupling, automatic regularization selection and solver convergence.
+
+### NonlinearModelBounds (5)
+
+Candidate scope: Finite weighted squared objective mismatch bound from supplied channelwise absolute remainder radii, guaranteed decrease, actual reduction bound and lower bound on positive predicted-reduction acceptance ratio.
+
+Still open: Deriving remainders for arbitrary forward maps, actual Gauss-Newton or LM step construction, trust-region update/convergence, nonsmooth and constrained nonlinear problems.
+
+### ReciprocalEnclosures (6)
+
+Candidate scope: Exact-real centre-radius separation from zero, reciprocal difference identity, sound reciprocal radius and product-based division for a denominator ball with positive separation.
+
+Still open: Validated input rejection wrapper, outward rounded machine arithmetic, transcendental enclosures and native interval implementation; no soundness claim when the denominator ball includes zero.
+
+### ConditionalMoments (9)
+
+Candidate scope: Finite normalized conditional laws, mean and centered variance properties, squared-loss decomposition, joint normalization, law of total expectation and law of total variance under the stated normalization.
+
+Still open: Measure-theoretic conditional expectation, continuous mixtures and full covariance tensor, hierarchical inference algorithms, stochastic calibration and empirical coverage.
+
+### ComplexLikelihood (8)
+
+Candidate scope: Equal-precision independent real and imaginary residual density, rotation-invariant squared residual and density, positivity, conditional and iterated real Lebesgue integral normalization.
+
+Still open: Fubini/product-measure correspondence as a separate formal result, noncircular and correlated complex Gaussian laws, complex covariance and uncertain instrument phase.
+
+### LayerReflection (10)
+
+Candidate scope: Positive-impedance real interface reflection, reverse sign and matched limit, passive real fractional-linear recursion with supplied nonnegative return factor at most one, finite stack bounded in magnitude below one.
+
+Still open: Complex phase and lossy transfer matrices, derivation of the propagation factor and recursion from full field matching, oblique incidence and mode conversion, general waveforms and inverse layered solver.
+
+### ConductingDispersion (10)
+
+Candidate scope: Nonnegative real and imaginary parts of the square-root dispersion branch for A+iB with B nonnegative; exact real and imaginary relations, phase at least attenuation for A nonnegative, lossless limit and passive exponential decay.
+
+Still open: Derivation of the dispersion relation from conductive Maxwell PDEs, complex field differentiation, dispersion across frequency and layers, full source and boundary problems.
+
+### RadialDarcy (7)
+
+Candidate scope: Logarithmic head in a homogeneous confined aquifer, actual derivative away from zero radius, conservation of signed radial discharge, monotonicity on positive radii, transmissivity recovery and flow/transmissivity scale ambiguity.
+
+Still open: Transient well response, heterogeneous or unsaturated flow, source distribution, finite well geometry, groundwater transport PDEs and realistic uncertainty.
+
+### EqualRateDecay (6)
+
+Candidate scope: Analytic equal-rate daughter population, initial value, actual product-rule differential equation, nonnegative populations on physical domains, derivative of total population and degenerate zero-rate/parent limits.
+
+Still open: General branching decay networks, uniqueness of the coupled equal-rate system as a whole, long-chain equilibrium, stochastic decay counts and detector transport.
+
+### SpectralInverse (9)
+
+Candidate scope: Real diagonal spectral filter with positive ridge; normal equation, exact loss gap and unique scalar optimum, zero modes, exact unregularized inverse when nonzero, filter gain bound and resolution fraction; finite separable optimum.
+
+Still open: Constructing an SVD or FFT basis, complex spectral adjoints and convolution correspondence, non-diagonal penalties, sparse/blind inverse, algorithm and finite-precision convergence.
+
+### MatchedTemplates (7)
+
+Candidate scope: Finite real template amplitude with nonzero squared norm, exact normal equation and loss gap, optimal amplitude, orthogonal residual, exact scaled-template recovery and Cauchy-Schwarz score bound.
+
+Still open: Unknown shift/phase or template family search, noise distribution and detection thresholds, multiple templates, blind deconvolution and probabilistic picking.
+
+### DirectionalCalculus (6)
+
+Candidate scope: Actual HasDerivAt weighted residual derivative, finite sum derivative, linear observation-channel derivative and scalar composition chain rule; adjoint form of a transformed finite weighted squared objective along a differentiable parameter path.
+
+Still open: Full Frechet differentiability in arbitrary spaces, implicit/state-equation sensitivities, dimensional calculus and implementation correspondence to AxiomAD, native JVP/VJP or AD tapes.
+
+### BoreholeSegments (7)
+
+Candidate scope: Arbitrary finite Cartesian affine segment, start/end/reversal, coordinate interval bounds, exact squared displacement, consistent subsegment interpolation and injective nondegenerate parameterization.
+
+Still open: Measured-depth construction, curved and surveyed trajectories, orientation/deviation uncertainty, coordinate reference systems and logging tool response.
+
+### DipoleCoupling (7)
+
+Candidate scope: Ideal prescribed-axis point-dipole vector kernel, projected receiver coupling, reciprocity, axis reversal, axial and transverse limits, receiver null directions and inverse-cube scaling.
+
+Still open: Derivation from magnetostatic PDE and source distributions, finite coils and complex conductive secondary field, gradient tensor, distributed magnetization and inverse surveys.
+
 ## Remaining work
 
-The next batches should prioritize the full continuum/differential and discretization contracts, normalized observation distributions, nonlinear and coupled constrained inversion, general layered electromagnetic forward models, and method-specific inverse problems and Axiom-family mathematical interface contracts. Use the complete broad task list in `l2-completion.md`; retain explicit mathematical blockers rather than assume a broad task is finished. No new L3/L4 claims.
+Next: complete continuum first-order field operators and their differential identities, boundary conditions and source/Green-function correspondence; conservative spatial discretization, general convex optimality/optimization, normalized and correlated observation models, multilayer EM/DC boundary and transform derivations, advanced method-specific inverse problems and Axiom-family mathematical interface contracts. Use the complete broad task list in `l2-completion.md`; retain explicit mathematical blockers rather than assume a broad task is finished. No new L3/L4 claims.
 
 Readiness to run a consolidated audit requires a reviewed inventory of applicable scope obligations, complete proof candidates for those obligations (or explicitly documented unresolved blockers), independent cases and intact audit gates. Successful certification additionally requires a matching kernel/axiom receipt and all relevant tests.
