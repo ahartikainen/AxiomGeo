@@ -14,9 +14,17 @@ theorem decay_derivative (initial rate t : ℝ) :
       (-rate * Radiometrics.decay initial rate t) t := by
   have hlin : HasDerivAt (fun x : ℝ => -(rate*x)) (-rate) t := by
     simpa only [neg_mul, mul_one] using (hasDerivAt_id' t).const_mul (-rate)
+  have houter : HasDerivAt Real.exp (Real.exp (-(rate*t))) (-(rate*t)) :=
+    Real.hasDerivAt_exp _
+  have hc := houter.comp t hlin
+  have hcompose : (fun x : ℝ => Real.exp (-(rate*x))) =
+      Real.exp ∘ (fun x : ℝ => -(rate*x)) := by
+    funext x
+    rfl
   have he : HasDerivAt (fun x : ℝ => Real.exp (-(rate*x)))
-      (Real.exp (-(rate*t)) * -rate) t :=
-    (Real.hasDerivAt_exp (-(rate*t))).comp t hlin
+      (Real.exp (-(rate*t)) * -rate) t := by
+    rw [hcompose]
+    exact hc
   have hfun : Radiometrics.decay initial rate =
       (fun x : ℝ => initial * Real.exp (-(rate*x))) := by
     funext x
