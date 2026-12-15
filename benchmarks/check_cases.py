@@ -1,6 +1,7 @@
 """Independent scalar checks of the initial benchmark fixtures; not Lean/native certification."""
 import json
 import math
+import cmath
 from fractions import Fraction
 from pathlib import Path
 import sys
@@ -474,6 +475,148 @@ def verify(case):
                 det = abs(a*d-b*c)
                 assert abs(x-u) <= (abs(d)*abs(r)+abs(b)*abs(s))/det
                 assert abs(y-v) <= (abs(c)*abs(r)+abs(a)*abs(s))/det
+        case "L2-ADJOINT-001":
+            A = [list(map(Fraction, r)) for r in p["A"]]
+            x, y = list(map(Fraction,p["x"])),list(map(Fraction,p["y"]))
+            ax = [sum(a*b for a,b in zip(row,x)) for row in A]
+            aty = [sum(a*b for a,b in zip(col,y)) for col in zip(*A)]
+            e = case["expected"]
+            assert ax == e["Ax"] and aty == e["ATy"]
+            assert sum(a*b for a,b in zip(ax,y)) == sum(a*b for a,b in zip(x,aty)) == e["pairing"]
+            assert sum(v*v for v in ax) == e["energy"]
+        case "L2-RIDGE-001":
+            A,w,y,lam,prior,u,v = (p[k] for k in ("A","w","y","lam","prior","solution","candidate"))
+            def loss(x):
+                return sum(wi*(sum(a*b for a,b in zip(row,x))-yi)**2 for row,wi,yi in zip(A,w,y))+lam*sum((a-b)**2 for a,b in zip(x,prior))
+            r = [sum(a*b for a,b in zip(row,u))-yi for row,yi in zip(A,y)]
+            assert [sum(a*wi*ri for a,wi,ri in zip(col,w,r))+lam*(uj-pj) for col,uj,pj in zip(zip(*A),u,prior)] == [0]*len(u)
+            assert loss(u) == case["expected"]["minimum"]
+            assert loss(v)-loss(u) == case["expected"]["gap"]
+        case "L2-GRAPH-001":
+            u = p["u"]; edges = p["edges"]
+            grad = [u[h]-u[t] for t,h in edges]
+            flux = [a*b for a,b in zip(p["weights"],grad)]
+            div = [0]*len(u)
+            for (t,h),f in zip(edges,flux):
+                div[t] -= f; div[h] += f
+            e = case["expected"]
+            assert grad == e["gradient"] and div == e["divergence"] and sum(div) == 0
+            assert sum(a*b for a,b in zip(u,div)) == sum(a*b for a,b in zip(grad,flux)) == e["energy"]
+        case "L2-BAYES-001":
+            prior = list(map(Fraction,p["prior"]))
+            weights = [a*b for a,b in zip(prior,p["likelihood"])]
+            evidence = sum(weights); posterior = [w/evidence for w in weights]
+            e = case["expected"]
+            assert evidence == Fraction(e["evidence"]) and posterior == list(map(Fraction,e["posterior"]))
+            assert sum(posterior) == 1 and sum(a*b for a,b in zip(posterior,p["feature"])) == e["mean"]
+        case "L2-POISSON-001":
+            mean = p["mean"]; mass = math.exp(-mean); vals = []
+            for n in range(p["terms"]):
+                vals.append(mass); mass *= mean/(n+1)
+            e = case["expected"]
+            check(math.fsum(vals),1)
+            check(math.fsum(n*v for n,v in enumerate(vals)),e["first"])
+            check(math.fsum(n*n*v for n,v in enumerate(vals)),e["second"])
+            check(math.fsum(n*(n-1)*v for n,v in enumerate(vals)),e["factorial_second"])
+            check(math.fsum((n-mean)**2*v for n,v in enumerate(vals)),e["variance"])
+        case "L2-BALL-001":
+            a,r,b,s = (Fraction(p[k]) for k in ("centre_a","radius_a","centre_b","radius_b"))
+            corners = [x*y for x in (a-r,a+r) for y in (b-s,b+s)]
+            e = case["expected"]; centre = Fraction(e["product_centre"]); radius = Fraction(e["radius"])
+            assert centre == a*b and radius == abs(a)*s+abs(b)*r+r*s
+            assert min(corners) == Fraction(e["exact_low"]) and max(corners) == Fraction(e["exact_high"])
+            assert all(centre-radius <= v <= centre+radius for v in corners)
+        case "L2-SERIES-001":
+            h,k = list(map(Fraction,p["thickness"])),list(map(Fraction,p["conductivity"]))
+            e = case["expected"]
+            # Prescribed independent layer drops must all give the same flux.
+            drops = list(map(Fraction,e["layer_drops"]))
+            currents = [ki*di/hi for ki,di,hi in zip(k,drops,h)]
+            assert sum(drops) == p["drop"] and all(j == e["flux"] for j in currents)
+            assert sum(hi/ki for hi,ki in zip(h,k)) == e["resistance"]
+            assert sum(j*d for j,d in zip(currents,drops)) == e["dissipation"]
+        case "L2-MOVEOUT-001" | "L2-MOVEOUT-002":
+            x1,x2 = p["offsets"]
+            t1,t2 = [2*p["p"]*math.hypot(p["depth"],x) for x in (x1,x2)]
+            e = case["expected"]
+            check(t1,e["times"][0]);check(t2,e["times"][1])
+            if x1*x1 == x2*x2:
+                assert not e["identifiable"] and t1 == t2
+            else:
+                m = (t2*t2-t1*t1)/(x2*x2-x1*x1)
+                check(m/4,e["p_squared"]);check((t1*t1-m*x1*x1)/m,e["z_squared"])
+        case "L2-DEADTIME-001":
+            tau=Fraction(p["tau"]);e=case["expected"];rs=list(map(Fraction,e["recorded"]))
+            assert all(r*(1+tau*v)==v for r,v in zip(rs,p["rates"]))
+            recovered=[r/(1-tau*r) for r in rs]
+            assert recovered==e["corrected"] and all(0<=tau*r<1 for r in rs)
+            assert abs(recovered[1]-recovered[0])>=abs(rs[1]-rs[0])
+        case "L2-NMR-001":
+            eq,initial,rate,t,s=(p[k] for k in ("equilibrium","initial","rate","t","s"))
+            f=lambda x,dt:eq+(x-eq)*math.exp(-rate*dt)
+            check(f(initial,math.log(2)/rate),case["expected"]["null"])
+            check(f(f(initial,t),s),case["expected"]["combined"])
+            check(f(initial,t+s),case["expected"]["combined"])
+        case "L2-ACOUSTIC-001":
+            z1,z2=Fraction(p["Z1"]),Fraction(p["Z2"]);e=case["expected"]
+            r,t=Fraction(e["reflection"]),Fraction(e["transmission"])
+            assert 1+r==t and (1-r)/z1==t/z2
+            assert r*r+z1*t*t/z2==e["power"]
+        case "L2-ARCHIE-001":
+            pairs=[list(map(Fraction,ps)) for ps in p["pairs"]]
+            assert pairs[0]!=pairs[1] and all(0<q<=1 for ps in pairs for q in ps)
+            assert all(p["a"]*p["water"]/(phi*sat)**2==case["expected"]["rho"] for phi,sat in pairs)
+        case "L2-DEBYE-001":
+            z=1/(1+1j*p["u"]);e=case["expected"]
+            check(z.real,float(Fraction(e["real"])));check(z.imag,float(Fraction(e["imag"])));check(abs(z)**2,float(Fraction(e["power"])))
+        case "L2-HEAT-001" | "L2-HEAT-002":
+            r=Fraction(p["r"]);e=case["expected"]
+            def step(x):return x[1]+r*(x[0]-2*x[1]+x[2])
+            value=step(p["samples"]);assert value==Fraction(e["update"])
+            if e.get("valid_cfl") is False:
+                assert 2*r>1 and value<min(p["samples"])
+            else:
+                assert 0<=2*r<=1 and min(p["samples"])<=value<=max(p["samples"])
+                other=step(p["perturbed"]);assert other==e["perturbed_update"]
+                assert abs(value-other)<=e["error_bound"]==max(abs(a-b) for a,b in zip(p["samples"],p["perturbed"]))
+        case "L2-EULER-001":
+            e=case["expected"]
+            for x,y in ((p["initial"],e["update"]),(p["perturbed"],e["perturbed_update"])):
+                assert y==x-p["q"]*y
+            assert abs(e["update"]-e["perturbed_update"])<=abs(p["initial"]-p["perturbed"])
+        case "L2-GAUSS-001":
+            b,R,n=p["b"],p["radius"],p["panels"]
+            f=lambda x:math.exp(-b*x*x)*math.sqrt(b/math.pi)
+            h=2*R/n; values=[f(-R+i*h) for i in range(n+1)]
+            estimate=h/3*(values[0]+values[-1]+4*math.fsum(values[1:-1:2])+2*math.fsum(values[2:-1:2]))
+            check(estimate,case["expected"]["integral"])
+        case "L2-CAL-001":
+            e=case["expected"]
+            vals=[p["b"]+p["g"]*x+Fraction(p["c"])*x*x for x in p["inputs"]]
+            assert vals==list(map(Fraction,e["response"])) and vals[0]<vals[1]
+            assert [min(x,p["limit"]) for x in p["clipped_inputs"]]==e["clipped"]
+            clk=[p["clock_gain"]*t+p["clock_offset"] for t in p["times"]]
+            assert Fraction(clk[0]-clk[1],p["clock_gain"])==e["time_difference"]
+        case "L2-SIGNAL-001":
+            w=list(map(Fraction,p["w"]));x=p["x"];e=case["expected"]
+            mean=lambda x:sum(a*b for a,b in zip(w,x))
+            assert sum(w)==1 and min(w)>=0 and mean(x)==e["average"]
+            corrected=[z-mean(x) for z in x];assert corrected==e["demeaned"] and mean(corrected)==0
+            assert abs(mean(x)-mean(p["perturbed"]))<=e["error_bound"]
+        case "L2-DFT-001":
+            x=p["x"];N=len(x);e=case["expected"]
+            spec=[sum(v*cmath.exp(-2j*math.pi*j*k/N) for j,v in enumerate(x)) for k in range(N)]
+            assert all(abs(z-complex(*v))<1e-10 for z,v in zip(spec,e["spectrum"]))
+            reconstructed=[sum(v*cmath.exp(2j*math.pi*j*k/N) for k,v in enumerate(spec))/N for j in range(N)]
+            assert all(abs(a-b)<1e-10 for a,b in zip(x,reconstructed))
+        case "L2-VECTOR-001":
+            pt=p["point"];e=case["expected"]
+            f=lambda x:p["k"]/math.sqrt(sum(t*t for t in x))
+            for i,expected in enumerate(e["gradient"]):
+                a=pt[:];b=pt[:];a[i]+=1e-5;b[i]-=1e-5
+                assert math.isclose((f(a)-f(b))/2e-5,float(Fraction(expected)),rel_tol=1e-8)
+            r,m=p["dipole_radius"],p["moment"]
+            assert Fraction(2*m,r**3)==Fraction(e["axial"]) and Fraction(-m,r**3)==Fraction(e["equatorial"])
         case _:
             raise ValueError(f"unrecognized case {case['id']}")
 

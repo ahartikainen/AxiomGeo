@@ -1,6 +1,6 @@
 {
-  "campaign": "012-015-l2-layered-numerical-foundations",
-  "scope": "L2 of specified analytical, mathematical and reduced physical models, including finite-window signals and numerical foundations, conditional on explicit assumptions and physical domains",
+  "campaign": "016-l2-breadth-foundations",
+  "scope": "L2 of specified analytical, mathematical, discrete and reduced physical models conditional on their documented assumptions; broad scientific methods and implementation remain separate until their correctness obligations are covered",
   "groups": {
     "Quantities": {
       "scope": "dimension algebra, linear and affine conversions, semantic tags and dimension identities",
@@ -470,6 +470,245 @@
         "AxiomGeo.Linear2.unique_solution",
         "AxiomGeo.Linear2.first_error_bound",
         "AxiomGeo.Linear2.second_error_bound"
+      ]
+    },
+    "FiniteOperators": {
+      "scope": "Arbitrary finite real rectangular linear operator transpose, Euclidean pairing, positive-semidefinite normal operator and null-space equivalence",
+      "outside_scope": "Complex adjoints, weighted metric operators, eigenvalues, SVD, linear solve and conditioning",
+      "theorems": [
+        "AxiomGeo.FiniteOperators.inner_comm",
+        "AxiomGeo.FiniteOperators.inner_self_nonnegative",
+        "AxiomGeo.FiniteOperators.inner_self_zero",
+        "AxiomGeo.FiniteOperators.transpose_adjoint",
+        "AxiomGeo.FiniteOperators.normal_energy",
+        "AxiomGeo.FiniteOperators.normal_positive_semidefinite",
+        "AxiomGeo.FiniteOperators.normal_null_implies_forward_null",
+        "AxiomGeo.FiniteOperators.forward_null_implies_normal_null"
+      ]
+    },
+    "FiniteQuadratic": {
+      "scope": "Arbitrary finite real weighted least-squares objective, nonnegative weights including masked rows, positive isotropic ridge, exact gap and conditional normal-equation optimality and uniqueness",
+      "outside_scope": "Existence and construction of solution for general matrices, constrained minimization, general regularizer, robust/nonlinear inversion",
+      "theorems": [
+        "AxiomGeo.FiniteQuadratic.loss_expansion",
+        "AxiomGeo.FiniteQuadratic.curvature_nonnegative",
+        "AxiomGeo.FiniteQuadratic.ridge_curvature_bound",
+        "AxiomGeo.FiniteQuadratic.cross_normal_form",
+        "AxiomGeo.FiniteQuadratic.normal_minimizes",
+        "AxiomGeo.FiniteQuadratic.positive_ridge_unique"
+      ]
+    },
+    "ConservativeGraph": {
+      "scope": "Finite oriented graph with head-positive incidence adjoint, zero net divergence, weighted graph Laplacian energy and edgewise equality for zero energy at positive weights",
+      "outside_scope": "Continuum PDE consistency, boundary treatment, grid/mesh geometry, global connectedness proof, convergence, full FEM/FVM",
+      "theorems": [
+        "AxiomGeo.ConservativeGraph.gradient_edge",
+        "AxiomGeo.ConservativeGraph.constant_gradient_zero",
+        "AxiomGeo.ConservativeGraph.discrete_adjoint",
+        "AxiomGeo.ConservativeGraph.total_divergence_zero",
+        "AxiomGeo.ConservativeGraph.laplacian_conservative",
+        "AxiomGeo.ConservativeGraph.laplacian_energy",
+        "AxiomGeo.ConservativeGraph.laplacian_nonnegative",
+        "AxiomGeo.ConservativeGraph.positive_weight_zero_energy"
+      ]
+    },
+    "FiniteProbability": {
+      "scope": "Real finite-state normalized posterior given nonzero evidence, positive evidence witness, support and likelihood scaling, bounded expectation, infinite Poisson second factorial/raw moment and central second moment",
+      "outside_scope": "Probability measure construction, conditional independence and Poisson joint/count process, continuous posterior normalization, MCMC and general covariance",
+      "theorems": [
+        "AxiomGeo.FiniteProbability.evidence_nonnegative",
+        "AxiomGeo.FiniteProbability.evidence_positive_of_witness",
+        "AxiomGeo.FiniteProbability.posterior_normalized",
+        "AxiomGeo.FiniteProbability.posterior_nonnegative",
+        "AxiomGeo.FiniteProbability.posterior_support",
+        "AxiomGeo.FiniteProbability.uniform_likelihood_no_information",
+        "AxiomGeo.FiniteProbability.posterior_scale_invariant",
+        "AxiomGeo.FiniteProbability.expectation_bounds",
+        "AxiomGeo.FiniteProbability.poisson_factorial_second_has_sum",
+        "AxiomGeo.FiniteProbability.poisson_second_has_sum",
+        "AxiomGeo.FiniteProbability.poisson_variance_has_sum"
+      ]
+    },
+    "IntervalEnclosures": {
+      "scope": "Real balls with nonnegative radii, addition, negation, multiplication enclosure and exclusion of zero",
+      "outside_scope": "Division enclosure and interval transcendental functions, outward rounding, executable reference and IEEE correspondence",
+      "theorems": [
+        "AxiomGeo.IntervalEnclosures.contains_centre",
+        "AxiomGeo.IntervalEnclosures.contains_iff_bounds",
+        "AxiomGeo.IntervalEnclosures.add_sound",
+        "AxiomGeo.IntervalEnclosures.neg_sound",
+        "AxiomGeo.IntervalEnclosures.mul_sound",
+        "AxiomGeo.IntervalEnclosures.zero_excluded"
+      ]
+    },
+    "LayeredFlux": {
+      "scope": "Arbitrary finite set of constant positive thickness and conductivity series layers of equal area, prescribed drop and unique common flux, nonnegative dissipation, resistance equivalence; conditional thermal/hydraulic/electrical interpretation",
+      "outside_scope": "Multidimensional PDE, nonlinear materials, surface VES, arbitrary area and transient coupled flow",
+      "theorems": [
+        "AxiomGeo.LayeredFlux.resistance_positive",
+        "AxiomGeo.LayeredFlux.drops_sum",
+        "AxiomGeo.LayeredFlux.layer_flux_recovered",
+        "AxiomGeo.LayeredFlux.prescribed_drop",
+        "AxiomGeo.LayeredFlux.common_flux_unique",
+        "AxiomGeo.LayeredFlux.equal_resistance_equivalence",
+        "AxiomGeo.LayeredFlux.flux_dissipation_nonnegative"
+      ]
+    },
+    "GPROffset": {
+      "scope": "Homogeneous point-reflector two-way travel-time hyperbola, squared moveout, nonnegative depth and positive slowness identifiable at two distinct squared offsets",
+      "outside_scope": "Unknown time zero, bistatic/CMP separation, layered and dispersive media, antenna, actual picking and migration",
+      "theorems": [
+        "AxiomGeo.GPROffset.arrival_squared",
+        "AxiomGeo.GPROffset.zero_offset",
+        "AxiomGeo.GPROffset.symmetric_offset",
+        "AxiomGeo.GPROffset.squared_moveout",
+        "AxiomGeo.GPROffset.recover_slowness",
+        "AxiomGeo.GPROffset.recover_depth",
+        "AxiomGeo.GPROffset.two_offset_identifiable"
+      ]
+    },
+    "DetectorResponse": {
+      "scope": "Ideal nonparalyzable rate model, physical domain and saturation, exact inverse/injectivity and correction error amplification",
+      "outside_scope": "Derivation from renewal process, recorded count distribution, paralyzable model, spectra, pile-up and real detector response",
+      "theorems": [
+        "AxiomGeo.DetectorResponse.denominator_positive",
+        "AxiomGeo.DetectorResponse.recorded_nonnegative",
+        "AxiomGeo.DetectorResponse.recorded_at_most_rate",
+        "AxiomGeo.DetectorResponse.below_saturation",
+        "AxiomGeo.DetectorResponse.corrected_roundtrip",
+        "AxiomGeo.DetectorResponse.recorded_injective",
+        "AxiomGeo.DetectorResponse.correction_difference",
+        "AxiomGeo.DetectorResponse.correction_amplifies_error"
+      ]
+    },
+    "Relaxation": {
+      "scope": "Constant equilibrium longitudinal relaxation ODE, global differentiable solution uniqueness, semigroup and ideal inversion recovery null",
+      "outside_scope": "Full vector Bloch precession and RF drive, transverse dephasing, instrument response and multiexponential inversion",
+      "theorems": [
+        "AxiomGeo.Relaxation.longitudinal_initial",
+        "AxiomGeo.Relaxation.longitudinal_derivative",
+        "AxiomGeo.Relaxation.longitudinal_unique",
+        "AxiomGeo.Relaxation.longitudinal_equilibrium",
+        "AxiomGeo.Relaxation.longitudinal_semigroup",
+        "AxiomGeo.Relaxation.inversion_recovery_null"
+      ]
+    },
+    "AcousticInterface": {
+      "scope": "Positive scalar acoustic impedances, pressure/particle velocity continuity, unique amplitudes, lossless power conservation",
+      "outside_scope": "Oblique incidence, elastic mode conversion, multiple layers and arbitrary wave equations",
+      "theorems": [
+        "AxiomGeo.AcousticInterface.pressure_continuity",
+        "AxiomGeo.AcousticInterface.velocity_continuity",
+        "AxiomGeo.AcousticInterface.coefficients_unique",
+        "AxiomGeo.AcousticInterface.power_conservation",
+        "AxiomGeo.AcousticInterface.matched_interface"
+      ]
+    },
+    "Petrophysics": {
+      "scope": "Assumed Archie exponents two with positive parameters, porosity-saturation ambiguity, product recovery, convex two-endmember linear mixture and fraction recovery",
+      "outside_scope": "General Archie exponents and mineral-fluid empirical validity, Waxman-Smits, complex mixing laws, multi-phase and anisotropy",
+      "theorems": [
+        "AxiomGeo.Petrophysics.archie_positive",
+        "AxiomGeo.Petrophysics.equal_product_equivalence",
+        "AxiomGeo.Petrophysics.product_recovery",
+        "AxiomGeo.Petrophysics.nonidentifiable_witness",
+        "AxiomGeo.Petrophysics.mix_bounds",
+        "AxiomGeo.Petrophysics.mix_recover_fraction",
+        "AxiomGeo.Petrophysics.equal_endmember_ambiguity"
+      ]
+    },
+    "DebyeResponse": {
+      "scope": "Algebraic in-phase and quadrature for 1/(1+i omega tau), inversion, positive real and passive modulus, product recovery and frequency-time tradeoff",
+      "outside_scope": "General complex resistivity/conductivity, relaxation ODE and causality derivation, distributed Cole-Cole, measured IP and instrument transfer",
+      "theorems": [
+        "AxiomGeo.DebyeResponse.den_positive",
+        "AxiomGeo.DebyeResponse.inverse_real_equation",
+        "AxiomGeo.DebyeResponse.inverse_imag_equation",
+        "AxiomGeo.DebyeResponse.positive_real",
+        "AxiomGeo.DebyeResponse.quadrature_sign",
+        "AxiomGeo.DebyeResponse.modulus_squared",
+        "AxiomGeo.DebyeResponse.passive_modulus",
+        "AxiomGeo.DebyeResponse.relaxation_product_recovered",
+        "AxiomGeo.DebyeResponse.frequency_time_tradeoff"
+      ]
+    },
+    "TimeStepping": {
+      "scope": "Exact real three-point explicit diffusion stencil, CFL-dependent maximum principle and max norm stability, unique implicit scalar decay update and contraction, explicit decay positivity",
+      "outside_scope": "Grid boundary closure, time integration global error, consistency/convergence to PDE, implicit sparse diffusion and general ODE solvers",
+      "theorems": [
+        "AxiomGeo.TimeStepping.heat_constant",
+        "AxiomGeo.TimeStepping.heat_monotone",
+        "AxiomGeo.TimeStepping.heat_maximum_principle",
+        "AxiomGeo.TimeStepping.heat_difference",
+        "AxiomGeo.TimeStepping.heat_maxnorm_stable",
+        "AxiomGeo.TimeStepping.implicit_equation",
+        "AxiomGeo.TimeStepping.implicit_unique",
+        "AxiomGeo.TimeStepping.implicit_contraction",
+        "AxiomGeo.TimeStepping.explicit_decay_positive"
+      ]
+    },
+    "GaussianDensity": {
+      "scope": "Positive exponent coefficient, exact integral normalization via Mathlib, integrability, symmetry and density ratio",
+      "outside_scope": "Shift and scale moments, multivariate covariance, independent and correlated observations, measure-theoretic likelihood",
+      "theorems": [
+        "AxiomGeo.GaussianDensity.normalizer_positive",
+        "AxiomGeo.GaussianDensity.density_positive",
+        "AxiomGeo.GaussianDensity.density_integrable",
+        "AxiomGeo.GaussianDensity.density_normalized",
+        "AxiomGeo.GaussianDensity.density_even",
+        "AxiomGeo.GaussianDensity.density_ratio"
+      ]
+    },
+    "CalibrationModels": {
+      "scope": "Strict monotonicity and injectivity of nonnegative-input quadratic response with positive gain and nonnegative curvature, clipping non-injectivity, affine time-difference correction",
+      "outside_scope": "Inverse implementation, noisy nonlinear calibration, full bounded response, temperature drift, time-base uncertainty, joint inference",
+      "theorems": [
+        "AxiomGeo.CalibrationModels.quadratic_difference",
+        "AxiomGeo.CalibrationModels.quadratic_strictly_increasing",
+        "AxiomGeo.CalibrationModels.quadratic_injective_nonnegative",
+        "AxiomGeo.CalibrationModels.unsaturated_identity",
+        "AxiomGeo.CalibrationModels.saturated_identity",
+        "AxiomGeo.CalibrationModels.saturated_noninjective",
+        "AxiomGeo.CalibrationModels.common_clock_offset_cancels",
+        "AxiomGeo.CalibrationModels.relative_clock_correction"
+      ]
+    },
+    "SignalStability": {
+      "scope": "Normalized finite nonnegative weighted average, monotonicity and max-norm perturbation bound, affine two-point interpolation and weighted background subtraction projection",
+      "outside_scope": "Frequency response, signed filters, irregular resampling with anti-aliasing, FFT convolution, deconvolution and nonlinear processing",
+      "theorems": [
+        "AxiomGeo.SignalStability.constant_preserved",
+        "AxiomGeo.SignalStability.monotone",
+        "AxiomGeo.SignalStability.average_difference",
+        "AxiomGeo.SignalStability.maxnorm_stability",
+        "AxiomGeo.SignalStability.affine_interpolation",
+        "AxiomGeo.SignalStability.interpolation_in_range",
+        "AxiomGeo.SignalStability.demean_zero_average",
+        "AxiomGeo.SignalStability.demean_idempotent"
+      ]
+    },
+    "CyclicDFT": {
+      "scope": "Mathlib exact finite cyclic complex DFT, inverse roundtrip, DC component, linearity, injectivity, and double transform identity",
+      "outside_scope": "Hermitian Parseval norm, convolution theorem, FFT complexity/implementation, arbitrary nonuniform transforms and native numerical error",
+      "theorems": [
+        "AxiomGeo.CyclicDFT.inverse_forward",
+        "AxiomGeo.CyclicDFT.forward_inverse",
+        "AxiomGeo.CyclicDFT.dc_component",
+        "AxiomGeo.CyclicDFT.forward_injective",
+        "AxiomGeo.CyclicDFT.forward_linearity",
+        "AxiomGeo.CyclicDFT.double_forward"
+      ]
+    },
+    "VectorPotential": {
+      "scope": "Three actual coordinate derivatives of the inverse-distance point potential away from the origin; algebraic vector dipole component axial/equatorial limits and source linearity",
+      "outside_scope": "Full multivariate differential and distributional source correspondence, body integration, vector magnetic potential derivation and field boundaries",
+      "theorems": [
+        "AxiomGeo.VectorPotential.z_derivative",
+        "AxiomGeo.VectorPotential.x_derivative",
+        "AxiomGeo.VectorPotential.y_derivative",
+        "AxiomGeo.VectorPotential.dipole_axial",
+        "AxiomGeo.VectorPotential.dipole_equatorial",
+        "AxiomGeo.VectorPotential.dipole_linearity"
       ]
     }
   }

@@ -1,6 +1,6 @@
 # AxiomGeo full progress inventory
 
-202 scoped work items · 22 audited groups · 319 statements in last successful audit
+220 scoped work items · 22 audited groups · 319 statements in last successful audit
 
 Last successful [audit 49520451174](https://github.com/ahartikainen/AxiomGeo/actions/runs/49520451174): `f4955c2fdf1d26f4cd675960a76bd9a7cca89d28`. 61 fixtures, 8 gate tests.
 
@@ -11,7 +11,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | State | Items | Meaning |
 |---|---:|---|
 | planned | 173 | Planned |
-| pending | 7 | Awaiting audit |
+| pending | 25 | Awaiting audit |
 | L0 | 0 | L0 Specification |
 | L1 | 0 | L1 Checked properties |
 | L2 | 20 | L2 Scoped correctness |
@@ -46,6 +46,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Time-zero, triggering and sensor latency (`calibration.timing`) | planned | Planned work item; no audited scope yet. |
 | Sensor position, tilt, orientation and calibration (`calibration.orientation`) | planned | Planned work item; no audited scope yet. |
 | Joint/hierarchical calibration uncertainty (`calibration.joint`) | planned | Planned work item; no audited scope yet. |
+| Quadratic sensor, saturation and affine clock (`calibration.nonlinear-clock`) | pending · 8 statements | Strict monotonicity and injectivity of nonnegative-input quadratic response with positive gain and nonnegative curvature, clipping non-injectivity, affine time-difference correction. **Outside this scope:** Inverse implementation, noisy nonlinear calibration, full bounded response, temperature drift, time-base uncertainty, joint inference. |
 
 ## Probability, noise & uncertainty
 
@@ -60,6 +61,8 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Complex waveform and spectral likelihoods (`probability.complex`) | planned | Planned work item; no audited scope yet. |
 | Uncertain forward inputs and model discrepancy (`probability.uncertain`) | planned | Planned work item; no audited scope yet. |
 | Calibration, predictive checks and uncertainty validation (`probability.diagnostics`) | planned | Planned work item; no audited scope yet. |
+| Finite posterior and Poisson variance (`probability.finite-posterior`) | pending · 11 statements | Real finite-state normalized posterior given nonzero evidence, positive evidence witness, support and likelihood scaling, bounded expectation, infinite Poisson second factorial/raw moment and central second moment. **Outside this scope:** Probability measure construction, conditional independence and Poisson joint/count process, continuous posterior normalization, MCMC and general covariance. |
+| Centred normalized scalar Gaussian density (`probability.centred-gaussian`) | pending · 6 statements | Positive exponent coefficient, exact integral normalization via Mathlib, integrability, symmetry and density ratio. **Outside this scope:** Shift and scale moments, multivariate covariance, independent and correlated observations, measure-theoretic likelihood. |
 
 ## Inverse problems & identifiability
 
@@ -80,6 +83,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Sensitivity, optimal survey design and active learning (`inverse.design`) | planned | Planned work item; no audited scope yet. |
 | Joint and coupled multiphysics inversion (`inverse.joint-inverse`) | planned | Planned work item; no audited scope yet. |
 | Time-lapse and dynamic inversion (`inverse.time-lapse`) | planned | Planned work item; no audited scope yet. |
+| General finite-dimensional weighted ridge optimality (`inverse.finite-ridge`) | pending · 6 statements | Arbitrary finite real weighted least-squares objective, nonnegative weights including masked rows, positive isotropic ridge, exact gap and conditional normal-equation optimality and uniqueness. **Outside this scope:** Existence and construction of solution for general matrices, constrained minimization, general regularizer, robust/nonlinear inversion. |
 
 ## Field equations & material physics
 
@@ -98,6 +102,8 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Elastic bounds, Gassmann and fluid substitution (`fields.moduli`) | planned | Planned work item; no audited scope yet. |
 | Anisotropic and heterogeneous materials (`fields.anisotropy`) | planned | Planned work item; no audited scope yet. |
 | Two-slab effective resistivity and normal-time ambiguity (`fields.slab-effective`) | pending · 15 statements | Uniform-current normal and uniform-field tangential two-slab resistivity, positive series/sheet coefficients, effective-resistivity contrast/order, homogeneous limit, normal travel time and thickness/slowness ambiguity. **Outside this scope:** Surface-electrode VES, arbitrary layers, transfer matrices, lateral fields and full 3D boundary-value uniqueness. |
+| Finite layered steady series flux (`fields.series-flux`) | pending · 7 statements | Arbitrary finite set of constant positive thickness and conductivity series layers of equal area, prescribed drop and unique common flux, nonnegative dissipation, resistance equivalence; conditional thermal/hydraulic/electrical interpretation. **Outside this scope:** Multidimensional PDE, nonlinear materials, surface VES, arbitrary area and transient coupled flow. |
+| Restricted Archie and two-endmember mixture (`fields.archie2-mixing`) | pending · 7 statements | Assumed Archie exponents two with positive parameters, porosity-saturation ambiguity, product recovery, convex two-endmember linear mixture and fraction recovery. **Outside this scope:** General Archie exponents and mineral-fluid empirical validity, Waxman-Smits, complex mixing laws, multi-phase and anisotropy. |
 
 ## DC resistivity & induced polarization
 
@@ -113,6 +119,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Self-potential and electrokinetic sources (`electrical.sp`) | planned | Planned work item; no audited scope yet. |
 | Mise-a-la-masse and capacitive resistivity (`electrical.dc-special`) | planned | Planned work item; no audited scope yet. |
 | Electrical time-lapse and monitoring (`electrical.dc-tl`) | planned | Planned work item; no audited scope yet. |
+| Single Debye complex reciprocal (`electrical.single-debye`) | pending · 9 statements | Algebraic in-phase and quadrature for 1/(1+i omega tau), inversion, positive real and passive modulus, product recovery and frequency-time tradeoff. **Outside this scope:** General complex resistivity/conductivity, relaxation ODE and causality derivation, distributed Cole-Cole, measured IP and instrument transfer. |
 
 ## Gravity & gravity gradiometry
 
@@ -125,6 +132,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Tides, drift, latitude, elevation and terrain corrections (`gravity.correct`) | planned | Planned work item; no audited scope yet. |
 | Continuation, regional/residual and equivalent sources (`gravity.continue`) | planned | Planned work item; no audited scope yet. |
 | 2D/3D density, depth, shape and cavity inversion (`gravity.invert`) | planned | Planned work item; no audited scope yet. |
+| Cartesian potential gradient and dipole kernel algebra (`gravity.cartesian-kernel`) | pending · 6 statements | Three actual coordinate derivatives of the inverse-distance point potential away from the origin; algebraic vector dipole component axial/equatorial limits and source linearity. **Outside this scope:** Full multivariate differential and distributional source correspondence, body integration, vector magnetic potential derivation and field boundaries. |
 
 ## Magnetics
 
@@ -155,6 +163,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Ambient noise, SPAC and HVSR (`seismic.ambient`) | planned | Planned work item; no audited scope yet. |
 | Downhole, crosshole, VSP and DAS (`seismic.borehole`) | planned | Planned work item; no audited scope yet. |
 | Seismoelectric and coupled-wave methods (`seismic.coupled`) | planned | Planned work item; no audited scope yet. |
+| Normal-incidence acoustic pressure interface (`seismic.normal-acoustic-interface`) | pending · 5 statements | Positive scalar acoustic impedances, pressure/particle velocity continuity, unique amplitudes, lossless power conservation. **Outside this scope:** Oblique incidence, elastic mode conversion, multiple layers and arbitrary wave equations. |
 
 ## GPR & electromagnetic methods
 
@@ -174,6 +183,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | MT/AMT, impedance and apparent resistivity (`em.mt`) | planned | Planned work item; no audited scope yet. |
 | VLF, RMT, CSAMT and controlled-source EM (`em.vlf`) | planned | Planned work item; no audited scope yet. |
 | Joint conductivity, susceptibility and permittivity inversion (`em.em-joint`) | planned | Planned work item; no audited scope yet. |
+| Ideal homogeneous monostatic moveout (`em.monostatic-moveout`) | pending · 7 statements | Homogeneous point-reflector two-way travel-time hyperbola, squared moveout, nonnegative depth and positive slowness identifiable at two distinct squared offsets. **Outside this scope:** Unknown time zero, bistatic/CMP separation, layered and dispersive media, antenna, actual picking and migration. |
 
 ## Radiometrics & particle methods
 
@@ -188,6 +198,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Full-spectrum inversion and spatial radiometric surveys (`radiometry.spectral-inverse`) | planned | Planned work item; no audited scope yet. |
 | Gamma-gamma, neutron, activation and cosmic-neutron methods (`radiometry.nuclear`) | planned | Planned work item; no audited scope yet. |
 | Muon transmission and density imaging (`radiometry.muon`) | planned | Planned work item; no audited scope yet. |
+| Nonparalyzable dead-time mean-rate correction (`radiometry.nonparalyzable-rate`) | pending · 8 statements | Ideal nonparalyzable rate model, physical domain and saturation, exact inverse/injectivity and correction error amplification. **Outside this scope:** Derivation from renewal process, recorded count distribution, paralyzable model, spectra, pile-up and real detector response. |
 
 ## NMR, hydrology, thermal & geotechnical
 
@@ -205,6 +216,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | GNSS, InSAR, LiDAR, tilt and strain (`other.geodesy`) | planned | Planned work item; no audited scope yet. |
 | Acoustic, ultrasonic, sonar and related sensing (`other.acoustic`) | planned | Planned work item; no audited scope yet. |
 | Optical, hyperspectral and microwave observations (`other.remote`) | planned | Planned work item; no audited scope yet. |
+| Longitudinal relaxation and inversion recovery (`other.longitudinal-nmr`) | pending · 6 statements | Constant equilibrium longitudinal relaxation ODE, global differentiable solution uniqueness, semigroup and ideal inversion recovery null. **Outside this scope:** Full vector Bloch precession and RF drive, transverse dephasing, instrument response and multiexponential inversion. |
 
 ## Signals, transforms & deconvolution
 
@@ -224,6 +236,8 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Reproducible processing graph and raw-data provenance (`signals.provenance`) | planned | Planned work item; no audited scope yet. |
 | Finite-window convolution, adjoint and zero-loss ambiguity (`signals.conv-window`) | pending · 14 statements | Finite rectangular zero-padded signed-lag convolution, linearity, delta identity, causal support, reflected-kernel transpose, null-direction ambiguity and positive-penalty zero-loss uniqueness. **Outside this scope:** Circular/full FFT conventions, arbitrary-grid signals, general regularized minimizer existence/solution, blind deconvolution and floating-point bounds. |
 | Exact-rational finite-window convolution reference (`signals.conv-rational`) | pending · 5 statements | Executable exact-rational finite-window convolution, real cast correspondence, empty input, delta and causal two-tap fixtures. **Outside this scope:** Optimized convolution, FFT correspondence, large-array storage/performance, floating-point/native implementation. |
+| Convex stencil stability and background projection (`signals.convex-stencil`) | pending · 8 statements | Normalized finite nonnegative weighted average, monotonicity and max-norm perturbation bound, affine two-point interpolation and weighted background subtraction projection. **Outside this scope:** Frequency response, signed filters, irregular resampling with anti-aliasing, FFT convolution, deconvolution and nonlinear processing. |
+| Exact cyclic DFT and inverse convention (`signals.cyclic-dft`) | pending · 6 statements | Mathlib exact finite cyclic complex DFT, inverse roundtrip, DC component, linearity, injectivity, and double transform identity. **Outside this scope:** Hermitian Parseval norm, convolution theorem, FFT complexity/implementation, arbitrary nonuniform transforms and native numerical error. |
 
 ## Numerical algorithms & certified solvers
 
@@ -252,6 +266,10 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Two-by-two algebraic solve and residual bounds (`numerical.linear2`) | pending · 7 statements | Nonsingular two-by-two Cramer equations over a field, uniqueness, residual identities and componentwise real a posteriori bounds. **Outside this scope:** Arbitrary-dimensional/sparse systems, rank-deficient solution sets, normwise conditioning and floating-point analysis. |
 | Exact-rational certified midpoint panel (`numerical.midpoint-reference`) | pending · 9 statements | Executable checked rational midpoint and panel estimate with nonnegative radius, input rejection, real correspondence and conditional real integral certificate given exact midpoint value and Lipschitz bound. **Outside this scope:** Computing certificates for arbitrary functions, composite/adaptive integration, transcendental enclosures and native error. |
 | Exact-rational two-by-two solve and error certificate (`numerical.linear2-reference`) | pending · 10 statements | Executable exact-rational nonsingular 2x2 solve with singular rejection, soundness/completeness, cast correspondence and real componentwise residual certificates. **Outside this scope:** General dense/sparse factorizations, near-singular input perturbations, numerical complexity, binary floating point and native refinement. |
+| Finite rectangular matrix adjoints and normal energy (`numerical.finite-operators`) | pending · 8 statements | Arbitrary finite real rectangular linear operator transpose, Euclidean pairing, positive-semidefinite normal operator and null-space equivalence. **Outside this scope:** Complex adjoints, weighted metric operators, eigenvalues, SVD, linear solve and conditioning. |
+| Graph incidence, conservative flux and energy (`numerical.graph-flux`) | pending · 8 statements | Finite oriented graph with head-positive incidence adjoint, zero net divergence, weighted graph Laplacian energy and edgewise equality for zero energy at positive weights. **Outside this scope:** Continuum PDE consistency, boundary treatment, grid/mesh geometry, global connectedness proof, convergence, full FEM/FVM. |
+| Real centre-radius enclosure algebra (`numerical.real-enclosure`) | pending · 6 statements | Real balls with nonnegative radii, addition, negation, multiplication enclosure and exclusion of zero. **Outside this scope:** Division enclosure and interval transcendental functions, outward rounding, executable reference and IEEE correspondence. |
+| Explicit diffusion stencil and scalar Euler stability (`numerical.diffusion-step`) | pending · 9 statements | Exact real three-point explicit diffusion stencil, CFL-dependent maximum principle and max norm stability, unique implicit scalar decay update and contraction, explicit decay positivity. **Outside this scope:** Grid boundary closure, time integration global error, consistency/convergence to PDE, implicit sparse diffusion and general ODE solvers. |
 
 ## Axiom-family integration & spatial inference
 

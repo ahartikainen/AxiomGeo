@@ -81,12 +81,23 @@ resistivity and travel-time ambiguity, rectangular zero-padded convolution
 and its adjoint, conditional real-integral midpoint error certificates, and
 exact nonsingular 2x2 linear solves with real residual bounds. The new exact
 rational references are scoped L3 candidates, not general sparse/PDE solvers.
-The last successful audit (#9, run 49520451174) still covers 319 statements;
-the next audit will target 385 statements (326 L2 and 59 L3), 81 independent
-fixtures and eleven gate self-tests. Pending circles explicitly distinguish
-new scopes from historical successful evidence. General layered VES,
-composite/adaptive quadrature, unrestricted deconvolution and larger
-linear algebra are still planned.
+The last successful audit (#9, run 49520451174) still covers 319 statements.
+Audit #10 reached one determinant-cancellation proof error; the repair changes
+only the two Cramer equation proof bodies. This batch adds 131 further L2
+candidates in 18 separately scoped groups, including finite-dimensional
+adjoints and weighted least squares, graph flux conservation, real enclosures,
+finite posterior and Poisson variance, Gaussian normalization, calibration,
+cyclic DFT, diffusion stability and reduced physical models. The inventory now
+contains 516 statements (457 L2 and 59 existing L3), 103 independent benchmark
+fixtures and thirteen gate self-tests. Pending circles explicitly distinguish
+new scopes from historical successful evidence. All 197 newly introduced
+statements since audit #9 require the next successful kernel/axiom audit.
+
+The development priority is **L2 first** across all applicable scientific
+and mathematical scopes; no additional L3 work is introduced in this batch.
+See the [full L2 completion roadmap](docs/l2-completion.md) for the remaining
+broad tasks. The restricted analytical models are not whole-method or
+continuum-PDE certification, and engineering tasks need their own evidence.
 
 See `docs/roadmap.md` for the campaign sequence and `docs/research/` for
 scientific provenance. The source files use independent definitions and proofs

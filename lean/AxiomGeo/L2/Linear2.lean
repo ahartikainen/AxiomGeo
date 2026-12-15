@@ -13,16 +13,26 @@ def cramerY {K : Type} [Field K] (a b c d r s : K) : K := (a*s-c*r)/determinant 
 theorem first_equation {K : Type} [Field K] (a b c d r s : K)
     (h : determinant a b c d ≠ 0) :
     a*cramerX a b c d r s+b*cramerY a b c d r s = r := by
-  unfold cramerX cramerY
-  unfold determinant at h ⊢
-  field_simp [h] <;> ring
+  calc
+    a*cramerX a b c d r s+b*cramerY a b c d r s =
+        (a*(d*r-b*s)+b*(a*s-c*r))/determinant a b c d := by
+      simp only [cramerX, cramerY, add_div, mul_div_assoc]
+    _ = r := by
+      apply (div_eq_iff h).2
+      unfold determinant
+      ring
 
 theorem second_equation {K : Type} [Field K] (a b c d r s : K)
     (h : determinant a b c d ≠ 0) :
     c*cramerX a b c d r s+d*cramerY a b c d r s = s := by
-  unfold cramerX cramerY
-  unfold determinant at h ⊢
-  field_simp [h] <;> ring
+  calc
+    c*cramerX a b c d r s+d*cramerY a b c d r s =
+        (c*(d*r-b*s)+d*(a*s-c*r))/determinant a b c d := by
+      simp only [cramerX, cramerY, add_div, mul_div_assoc]
+    _ = s := by
+      apply (div_eq_iff h).2
+      unfold determinant
+      ring
 
 theorem first_residual_identity {K : Type} [CommRing K] (a b c d x y u v : K) :
     determinant a b c d*(x-u) = d*(a*x+b*y-(a*u+b*v))-b*(c*x+d*y-(c*u+d*v)) := by

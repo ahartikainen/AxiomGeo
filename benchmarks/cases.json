@@ -1356,6 +1356,543 @@
         1,
         2
       ]
+    },
+    {
+      "id": "L2-ADJOINT-001",
+      "description": "Rectangular finite matrix transpose pairing and normal energy",
+      "parameters": {
+        "A": [
+          [
+            1,
+            2,
+            -1
+          ],
+          [
+            0,
+            3,
+            2
+          ]
+        ],
+        "x": [
+          2,
+          1,
+          -1
+        ],
+        "y": [
+          4,
+          -2
+        ]
+      },
+      "expected": {
+        "Ax": [
+          5,
+          1
+        ],
+        "ATy": [
+          4,
+          2,
+          -8
+        ],
+        "pairing": 18,
+        "energy": 26
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-RIDGE-001",
+      "description": "Masked channel with positive isotropic ridge and independent loss gap",
+      "parameters": {
+        "A": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "w": [
+          1,
+          0
+        ],
+        "y": [
+          6,
+          99
+        ],
+        "lam": 1,
+        "prior": [
+          0,
+          0
+        ],
+        "solution": [
+          2,
+          2
+        ],
+        "candidate": [
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "minimum": 12,
+        "gap": 6
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-GRAPH-001",
+      "description": "Oriented graph incidence conservation and positive weighted energy",
+      "parameters": {
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "weights": [
+          2,
+          3,
+          1
+        ],
+        "u": [
+          1,
+          3,
+          5
+        ]
+      },
+      "expected": {
+        "gradient": [
+          2,
+          2,
+          4
+        ],
+        "divergence": [
+          -8,
+          -2,
+          10
+        ],
+        "energy": 36
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-BAYES-001",
+      "description": "Finite posterior with impossible observation in one state",
+      "parameters": {
+        "prior": [
+          "1/2",
+          "1/3",
+          "1/6"
+        ],
+        "likelihood": [
+          2,
+          0,
+          3
+        ],
+        "feature": [
+          1,
+          2,
+          4
+        ]
+      },
+      "expected": {
+        "evidence": "3/2",
+        "posterior": [
+          "2/3",
+          "0",
+          "1/3"
+        ],
+        "mean": 2
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-POISSON-001",
+      "description": "Independent numerical recurrence checks Poisson factorial moment and variance",
+      "parameters": {
+        "mean": 7,
+        "terms": 120
+      },
+      "expected": {
+        "first": 7,
+        "second": 56,
+        "factorial_second": 49,
+        "variance": 7
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-BALL-001",
+      "description": "Real product enclosure evaluated at all four exact interval corners",
+      "parameters": {
+        "centre_a": 2,
+        "radius_a": "1/2",
+        "centre_b": -3,
+        "radius_b": "1/4"
+      },
+      "expected": {
+        "product_centre": -6,
+        "radius": "17/8",
+        "exact_low": "-65/8",
+        "exact_high": "-33/8"
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-SERIES-001",
+      "description": "Three-layer steady flux under prescribed total drop",
+      "parameters": {
+        "thickness": [
+          2,
+          3,
+          5
+        ],
+        "conductivity": [
+          4,
+          3,
+          2
+        ],
+        "drop": 8
+      },
+      "expected": {
+        "resistance": 4,
+        "flux": 2,
+        "layer_drops": [
+          1,
+          2,
+          5
+        ],
+        "dissipation": 16
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-MOVEOUT-001",
+      "description": "Monostatic hyperbola two-offset inverse, slowness in ns/m",
+      "parameters": {
+        "p": 10,
+        "depth": 3,
+        "offsets": [
+          0,
+          4
+        ]
+      },
+      "expected": {
+        "times": [
+          60,
+          100
+        ],
+        "p_squared": 100,
+        "z_squared": 9
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-MOVEOUT-002",
+      "description": "Opposite offsets have identical squared offset and cannot determine slope",
+      "parameters": {
+        "p": 10,
+        "depth": 3,
+        "offsets": [
+          -4,
+          4
+        ]
+      },
+      "expected": {
+        "times": [
+          100,
+          100
+        ],
+        "identifiable": false
+      },
+      "class": "nonidentifiable"
+    },
+    {
+      "id": "L2-DEADTIME-001",
+      "description": "Nonparalyzable saturation and error amplification",
+      "parameters": {
+        "tau": "1/1000",
+        "rates": [
+          1000,
+          2000
+        ]
+      },
+      "expected": {
+        "recorded": [
+          500,
+          "2000/3"
+        ],
+        "corrected": [
+          1000,
+          2000
+        ]
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-NMR-001",
+      "description": "Ideal inversion-recovery null and longitudinal semigroup",
+      "parameters": {
+        "equilibrium": 10,
+        "initial": -10,
+        "rate": 2,
+        "t": 0.3,
+        "s": 0.7
+      },
+      "expected": {
+        "null": 0,
+        "combined": 7.2932943352677455
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-ACOUSTIC-001",
+      "description": "Normal-incidence pressure and particle velocity continuity",
+      "parameters": {
+        "Z1": 2,
+        "Z2": 5
+      },
+      "expected": {
+        "reflection": "3/7",
+        "transmission": "10/7",
+        "power": 1
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-ARCHIE-001",
+      "description": "Distinct porosity and saturation with identical Archie2 response",
+      "parameters": {
+        "a": 1,
+        "water": 2,
+        "pairs": [
+          [
+            "1/4",
+            1
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ]
+      },
+      "expected": {
+        "rho": 32
+      },
+      "class": "nonidentifiable"
+    },
+    {
+      "id": "L2-DEBYE-001",
+      "description": "Complex reciprocal of a single relaxation transfer function",
+      "parameters": {
+        "u": 2
+      },
+      "expected": {
+        "real": "1/5",
+        "imag": "-2/5",
+        "power": "1/5"
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-HEAT-001",
+      "description": "Diffusion stencil is convex at admissible Courant ratio",
+      "parameters": {
+        "r": "1/4",
+        "samples": [
+          1,
+          3,
+          9
+        ],
+        "perturbed": [
+          0,
+          4,
+          8
+        ]
+      },
+      "expected": {
+        "update": 4,
+        "perturbed_update": 4,
+        "error_bound": 1
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-HEAT-002",
+      "description": "Out-of-domain explicit diffusion step demonstrates CFL necessity",
+      "parameters": {
+        "r": "3/4",
+        "samples": [
+          0,
+          1,
+          0
+        ]
+      },
+      "expected": {
+        "update": "-1/2",
+        "valid_cfl": false
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-EULER-001",
+      "description": "Positive implicit decay step and unique algebraic update",
+      "parameters": {
+        "q": 3,
+        "initial": 8,
+        "perturbed": 4
+      },
+      "expected": {
+        "update": 2,
+        "perturbed_update": 1
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-GAUSS-001",
+      "description": "Independent Simpson integral of centred Gaussian density",
+      "parameters": {
+        "b": 0.5,
+        "radius": 12,
+        "panels": 4096
+      },
+      "expected": {
+        "integral": 1
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-CAL-001",
+      "description": "Monotone quadratic sensor, saturated values and affine clock correction",
+      "parameters": {
+        "g": 2,
+        "c": "1/2",
+        "b": 1,
+        "inputs": [
+          1,
+          3
+        ],
+        "limit": 5,
+        "clipped_inputs": [
+          7,
+          8
+        ],
+        "clock_gain": 2,
+        "clock_offset": 9,
+        "times": [
+          3,
+          5
+        ]
+      },
+      "expected": {
+        "response": [
+          "7/2",
+          "23/2"
+        ],
+        "clipped": [
+          5,
+          5
+        ],
+        "time_difference": -2
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-SIGNAL-001",
+      "description": "Normalized finite weights and idempotent background removal",
+      "parameters": {
+        "w": [
+          "1/4",
+          "1/2",
+          "1/4"
+        ],
+        "x": [
+          2,
+          4,
+          10
+        ],
+        "perturbed": [
+          3,
+          3,
+          11
+        ]
+      },
+      "expected": {
+        "average": 5,
+        "demeaned": [
+          -3,
+          -1,
+          5
+        ],
+        "error_bound": 1
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-DFT-001",
+      "description": "Direct complex DFT at four points and inverse roundtrip",
+      "parameters": {
+        "x": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": {
+        "spectrum": [
+          [
+            10,
+            0
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            -2,
+            -2
+          ]
+        ]
+      },
+      "class": "analytical"
+    },
+    {
+      "id": "L2-VECTOR-001",
+      "description": "Independent finite differences of inverse-distance point potential and vector dipole axis",
+      "parameters": {
+        "k": 2,
+        "point": [
+          1,
+          2,
+          2
+        ],
+        "moment": 2,
+        "dipole_radius": 2
+      },
+      "expected": {
+        "gradient": [
+          "-2/27",
+          "-4/27",
+          "-4/27"
+        ],
+        "axial": "1/2",
+        "equatorial": "-1/4"
+      },
+      "class": "analytical"
     }
   ]
 }

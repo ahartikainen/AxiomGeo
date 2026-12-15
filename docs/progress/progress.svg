@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="2031" viewBox="0 0 840 2031" role="img" aria-labelledby="map-title map-desc">
 <title id="map-title">AxiomGeo library verification map</title>
-<desc id="map-desc">202 scoped work items · 22 audited groups · 319 statements in last successful audit. Each circle is a scoped roadmap item. Proof inputs differ from the last successful audit; levels are historical scope evidence.</desc>
+<desc id="map-desc">220 scoped work items · 22 audited groups · 319 statements in last successful audit. Each circle is a scoped roadmap item. Proof inputs differ from the last successful audit; levels are historical scope evidence.</desc>
 <style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.heading{font-weight:700;fill:#0f172a}.meta{fill:#475569}.circle-text{font-weight:700;text-anchor:middle;dominant-baseline:central}</style>
 <rect width="840" height="2031" rx="14" fill="#f8fafc"/>
 <text x="30" y="42" class="heading" font-size="29">AxiomGeo · verification map</text>
-<text x="30" y="72" class="meta" font-size="18">202 scoped work items · 22 audited groups · 319 statements in last successful audit</text>
+<text x="30" y="72" class="meta" font-size="18">220 scoped work items · 22 audited groups · 319 statements in last successful audit</text>
 <text x="30" y="98" class="meta" font-size="15">Audit 49520451174 · f4955c2 · 61 fixtures · 8 gate tests</text>
 <g><title>Planned: 173</title><circle cx="42" cy="126" r="12" fill="#e2e8f0" stroke="#94a3b8"/><text x="42" y="126" font-size="13" fill="#475569" class="circle-text">·</text></g>
 <text x="60" y="131" class="meta" font-size="15">Planned (173)</text>
-<g><title>Pending: 7</title><circle cx="237" cy="126" r="12" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="237" y="126" font-size="13" fill="#475569" class="circle-text">?</text></g>
-<text x="255" y="131" class="meta" font-size="15">Pending (7)</text>
+<g><title>Pending: 25</title><circle cx="237" cy="126" r="12" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="237" y="126" font-size="13" fill="#475569" class="circle-text">?</text></g>
+<text x="255" y="131" class="meta" font-size="15">Pending (25)</text>
 <g><title>L0 Spec: 0</title><circle cx="432" cy="126" r="12" fill="#64748b" stroke="#64748b"/><text x="432" y="126" font-size="13" fill="#ffffff" class="circle-text">0</text></g>
 <text x="450" y="131" class="meta" font-size="15">L0 Spec (0)</text>
 <g><title>L1 Properties: 0</title><circle cx="627" cy="126" r="12" fill="#805ad5" stroke="#805ad5"/><text x="627" y="126" font-size="13" fill="#ffffff" class="circle-text">1</text></g>
@@ -36,7 +36,7 @@
 <g><title>foundations.time: Time synchronization, coordinate and clock uncertainty — planned</title><circle cx="405" cy="256" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="405" y="256" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <rect x="20" y="302" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="329" class="heading" font-size="19">Calibration &amp; measurement</text>
-<text x="805" y="329" text-anchor="end" class="meta" font-size="15">2/8 audited</text>
+<text x="805" y="329" text-anchor="end" class="meta" font-size="15">2/9 audited</text>
 <g><title>calibration.affine: Affine calibration and two standards — L2 · 12 statements</title><circle cx="45" cy="352" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="352" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>calibration.bounds: Deterministic gain/bias error envelope — L2 · 2 statements</title><circle cx="81" cy="352" r="14" fill="#2563eb" stroke="#2563eb"/><text x="81" y="352" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>calibration.nonlinear: Nonlinear response and saturation — planned</title><circle cx="117" cy="352" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="352" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -45,9 +45,10 @@
 <g><title>calibration.timing: Time-zero, triggering and sensor latency — planned</title><circle cx="225" cy="352" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="352" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>calibration.orientation: Sensor position, tilt, orientation and calibration — planned</title><circle cx="261" cy="352" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="352" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>calibration.joint: Joint/hierarchical calibration uncertainty — planned</title><circle cx="297" cy="352" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="352" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>calibration.nonlinear-clock: Quadratic sensor, saturation and affine clock — pending · 8 statements</title><circle cx="333" cy="352" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="333" y="352" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="398" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="425" class="heading" font-size="19">Probability, noise &amp; uncertainty</text>
-<text x="805" y="425" text-anchor="end" class="meta" font-size="15">2/9 audited</text>
+<text x="805" y="425" text-anchor="end" class="meta" font-size="15">2/11 audited</text>
 <g><title>probability.noise: Scalar Gaussian objective and Poisson likelihood algebra — L2 · 19 statements</title><circle cx="45" cy="448" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="448" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>probability.decay: Decay ODE, attenuation and Poisson mass/moment — L2 · 15 statements</title><circle cx="81" cy="448" r="14" fill="#2563eb" stroke="#2563eb"/><text x="81" y="448" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>probability.gauss: Normalized Gaussian models and moments — planned</title><circle cx="117" cy="448" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="448" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -57,9 +58,11 @@
 <g><title>probability.complex: Complex waveform and spectral likelihoods — planned</title><circle cx="261" cy="448" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="448" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>probability.uncertain: Uncertain forward inputs and model discrepancy — planned</title><circle cx="297" cy="448" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="448" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>probability.diagnostics: Calibration, predictive checks and uncertainty validation — planned</title><circle cx="333" cy="448" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="448" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>probability.finite-posterior: Finite posterior and Poisson variance — pending · 11 statements</title><circle cx="369" cy="448" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="369" y="448" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>probability.centred-gaussian: Centred normalized scalar Gaussian density — pending · 6 statements</title><circle cx="405" cy="448" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="405" y="448" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="494" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="521" class="heading" font-size="19">Inverse problems &amp; identifiability</text>
-<text x="805" y="521" text-anchor="end" class="meta" font-size="15">3/15 audited</text>
+<text x="805" y="521" text-anchor="end" class="meta" font-size="15">3/16 audited</text>
 <g><title>inverse.equiv: Exact observational equivalence and features — L2 · 15 statements</title><circle cx="45" cy="544" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="544" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>inverse.linear-id: Linear null spaces and measured features — L2 · 9 statements</title><circle cx="81" cy="544" r="14" fill="#2563eb" stroke="#2563eb"/><text x="81" y="544" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>inverse.ridge: Scalar ridge and two-variable quadratic inversion — L2 · 17 statements</title><circle cx="117" cy="544" r="14" fill="#2563eb" stroke="#2563eb"/><text x="117" y="544" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
@@ -75,9 +78,10 @@
 <g><title>inverse.design: Sensitivity, optimal survey design and active learning — planned</title><circle cx="477" cy="544" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="477" y="544" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>inverse.joint-inverse: Joint and coupled multiphysics inversion — planned</title><circle cx="513" cy="544" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="513" y="544" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>inverse.time-lapse: Time-lapse and dynamic inversion — planned</title><circle cx="549" cy="544" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="549" y="544" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>inverse.finite-ridge: General finite-dimensional weighted ridge optimality — pending · 6 statements</title><circle cx="585" cy="544" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="585" y="544" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="590" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="617" class="heading" font-size="19">Field equations &amp; material physics</text>
-<text x="805" y="617" text-anchor="end" class="meta" font-size="15">1/13 audited</text>
+<text x="805" y="617" text-anchor="end" class="meta" font-size="15">1/15 audited</text>
 <g><title>fields.radial: Radial potential, DC flux and uniform sphere — L2 · 17 statements</title><circle cx="45" cy="640" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="640" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>fields.vector: Vector/tensor differential operators and integral identities — planned</title><circle cx="81" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>fields.pde: General Laplace/Poisson boundary and source problems — planned</title><circle cx="117" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -91,9 +95,11 @@
 <g><title>fields.moduli: Elastic bounds, Gassmann and fluid substitution — planned</title><circle cx="405" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="405" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>fields.anisotropy: Anisotropic and heterogeneous materials — planned</title><circle cx="441" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>fields.slab-effective: Two-slab effective resistivity and normal-time ambiguity — pending · 15 statements</title><circle cx="477" cy="640" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="477" y="640" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>fields.series-flux: Finite layered steady series flux — pending · 7 statements</title><circle cx="513" cy="640" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="513" y="640" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>fields.archie2-mixing: Restricted Archie and two-endmember mixture — pending · 7 statements</title><circle cx="549" cy="640" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="549" y="640" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="686" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="713" class="heading" font-size="19">DC resistivity &amp; induced polarization</text>
-<text x="805" y="713" text-anchor="end" class="meta" font-size="15">1/10 audited</text>
+<text x="805" y="713" text-anchor="end" class="meta" font-size="15">1/11 audited</text>
 <g><title>electrical.dc: Homogeneous four-electrode DC and inverse — L2 · 11 statements</title><circle cx="45" cy="736" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="736" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>electrical.dc-layers: 1D VES and layered DC forward/inverse — planned</title><circle cx="81" cy="736" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="736" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>electrical.ert2: 2D/2.5D ERT and topography — planned</title><circle cx="117" cy="736" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="736" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -104,9 +110,10 @@
 <g><title>electrical.sp: Self-potential and electrokinetic sources — planned</title><circle cx="297" cy="736" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="736" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>electrical.dc-special: Mise-a-la-masse and capacitive resistivity — planned</title><circle cx="333" cy="736" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="736" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>electrical.dc-tl: Electrical time-lapse and monitoring — planned</title><circle cx="369" cy="736" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="736" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>electrical.single-debye: Single Debye complex reciprocal — pending · 9 statements</title><circle cx="405" cy="736" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="405" y="736" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="782" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="809" class="heading" font-size="19">Gravity &amp; gravity gradiometry</text>
-<text x="805" y="809" text-anchor="end" class="meta" font-size="15">1/7 audited</text>
+<text x="805" y="809" text-anchor="end" class="meta" font-size="15">1/8 audited</text>
 <g><title>gravity.sphere: Exterior uniform sphere and mass ambiguity — L2 · 14 statements</title><circle cx="45" cy="832" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="832" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>gravity.analytic: Slabs, cylinders, prisms, polygons and ellipsoids — planned</title><circle cx="81" cy="832" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="832" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>gravity.density: Spatially varying density and tesseroids — planned</title><circle cx="117" cy="832" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="832" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -114,6 +121,7 @@
 <g><title>gravity.correct: Tides, drift, latitude, elevation and terrain corrections — planned</title><circle cx="189" cy="832" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="832" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>gravity.continue: Continuation, regional/residual and equivalent sources — planned</title><circle cx="225" cy="832" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="832" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>gravity.invert: 2D/3D density, depth, shape and cavity inversion — planned</title><circle cx="261" cy="832" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="832" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>gravity.cartesian-kernel: Cartesian potential gradient and dipole kernel algebra — pending · 6 statements</title><circle cx="297" cy="832" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="297" y="832" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="878" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="905" class="heading" font-size="19">Magnetics</text>
 <text x="805" y="905" text-anchor="end" class="meta" font-size="15">1/7 audited</text>
@@ -126,7 +134,7 @@
 <g><title>magnetics.invert: TMI, vector/tensor and 3D magnetic inversion — planned</title><circle cx="261" cy="928" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="928" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <rect x="20" y="974" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1001" class="heading" font-size="19">Seismic &amp; elastic waves</text>
-<text x="805" y="1001" text-anchor="end" class="meta" font-size="15">2/13 audited</text>
+<text x="805" y="1001" text-anchor="end" class="meta" font-size="15">2/14 audited</text>
 <g><title>seismic.head: Ideal head-wave branch and intercept inverse — L2 · 11 statements</title><circle cx="45" cy="1024" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="1024" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>seismic.rays: Snell geometry and two-layer minimum-time rays — L2 · 18 statements</title><circle cx="81" cy="1024" r="14" fill="#2563eb" stroke="#2563eb"/><text x="81" y="1024" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>seismic.multi: Multilayer, dipping and anisotropic first arrivals — planned</title><circle cx="117" cy="1024" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1024" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -140,9 +148,10 @@
 <g><title>seismic.ambient: Ambient noise, SPAC and HVSR — planned</title><circle cx="405" cy="1024" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="405" y="1024" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>seismic.borehole: Downhole, crosshole, VSP and DAS — planned</title><circle cx="441" cy="1024" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="1024" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>seismic.coupled: Seismoelectric and coupled-wave methods — planned</title><circle cx="477" cy="1024" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="477" y="1024" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>seismic.normal-acoustic-interface: Normal-incidence acoustic pressure interface — pending · 5 statements</title><circle cx="513" cy="1024" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="513" y="1024" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="1070" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1097" class="heading" font-size="19">GPR &amp; electromagnetic methods</text>
-<text x="805" y="1097" text-anchor="end" class="meta" font-size="15">2/14 audited</text>
+<text x="805" y="1097" text-anchor="end" class="meta" font-size="15">2/15 audited</text>
 <g><title>em.gpr: Ideal zero-offset GPR time and depth inverse — L2 · 11 statements</title><circle cx="45" cy="1120" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="1120" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>em.plane: Lossless plane waves and normal-incidence interface — L2 · 18 statements</title><circle cx="81" cy="1120" r="14" fill="#2563eb" stroke="#2563eb"/><text x="81" y="1120" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>em.maxwell: Full vector Maxwell equations, sources and boundaries — planned</title><circle cx="117" cy="1120" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1120" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -157,9 +166,10 @@
 <g><title>em.mt: MT/AMT, impedance and apparent resistivity — planned</title><circle cx="441" cy="1120" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="1120" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>em.vlf: VLF, RMT, CSAMT and controlled-source EM — planned</title><circle cx="477" cy="1120" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="477" y="1120" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>em.em-joint: Joint conductivity, susceptibility and permittivity inversion — planned</title><circle cx="513" cy="1120" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="513" y="1120" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>em.monostatic-moveout: Ideal homogeneous monostatic moveout — pending · 7 statements</title><circle cx="549" cy="1120" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="549" y="1120" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="1166" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1193" class="heading" font-size="19">Radiometrics &amp; particle methods</text>
-<text x="805" y="1193" text-anchor="end" class="meta" font-size="15">1/9 audited</text>
+<text x="805" y="1193" text-anchor="end" class="meta" font-size="15">1/10 audited</text>
 <g><title>radiometry.rates: Decay, half-life and ideal count-mean inverse — L2 · 16 statements</title><circle cx="45" cy="1216" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="1216" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>radiometry.chains: Decay chains, equilibrium and abundance/activity — planned</title><circle cx="81" cy="1216" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1216" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>radiometry.transport: Photon transport, scattering and attenuation buildup — planned</title><circle cx="117" cy="1216" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1216" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -169,9 +179,10 @@
 <g><title>radiometry.spectral-inverse: Full-spectrum inversion and spatial radiometric surveys — planned</title><circle cx="261" cy="1216" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1216" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>radiometry.nuclear: Gamma-gamma, neutron, activation and cosmic-neutron methods — planned</title><circle cx="297" cy="1216" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1216" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>radiometry.muon: Muon transmission and density imaging — planned</title><circle cx="333" cy="1216" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="1216" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>radiometry.nonparalyzable-rate: Nonparalyzable dead-time mean-rate correction — pending · 8 statements</title><circle cx="369" cy="1216" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="369" y="1216" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="1262" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1289" class="heading" font-size="19">NMR, hydrology, thermal &amp; geotechnical</text>
-<text x="805" y="1289" text-anchor="end" class="meta" font-size="15">0/12 audited</text>
+<text x="805" y="1289" text-anchor="end" class="meta" font-size="15">0/13 audited</text>
 <g><title>other.nmr: Surface/borehole NMR, Bloch and relaxation — planned</title><circle cx="45" cy="1312" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1312" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>other.nmr-inv: NMR coil sensitivity and multiexponential inversion — planned</title><circle cx="81" cy="1312" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1312" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>other.hydro: Darcy flow, Richards equation and hydraulic properties — planned</title><circle cx="117" cy="1312" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1312" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -184,9 +195,10 @@
 <g><title>other.geodesy: GNSS, InSAR, LiDAR, tilt and strain — planned</title><circle cx="369" cy="1312" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="1312" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>other.acoustic: Acoustic, ultrasonic, sonar and related sensing — planned</title><circle cx="405" cy="1312" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="405" y="1312" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>other.remote: Optical, hyperspectral and microwave observations — planned</title><circle cx="441" cy="1312" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="1312" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>other.longitudinal-nmr: Longitudinal relaxation and inversion recovery — pending · 6 statements</title><circle cx="477" cy="1312" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="477" y="1312" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="1358" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1385" class="heading" font-size="19">Signals, transforms &amp; deconvolution</text>
-<text x="805" y="1385" text-anchor="end" class="meta" font-size="15">0/14 audited</text>
+<text x="805" y="1385" text-anchor="end" class="meta" font-size="15">0/16 audited</text>
 <g><title>signals.conv: Discrete convolution, adjoint and boundary conventions — planned</title><circle cx="45" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>signals.dft: DFT/FFT normalization, inverse and Parseval — planned</title><circle cx="81" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>signals.nonuniform: NUFFT, Lomb-Scargle and irregular sampling — planned</title><circle cx="117" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -201,9 +213,11 @@
 <g><title>signals.provenance: Reproducible processing graph and raw-data provenance — planned</title><circle cx="441" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>signals.conv-window: Finite-window convolution, adjoint and zero-loss ambiguity — pending · 14 statements</title><circle cx="477" cy="1408" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="477" y="1408" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <g><title>signals.conv-rational: Exact-rational finite-window convolution reference — pending · 5 statements</title><circle cx="513" cy="1408" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="513" y="1408" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>signals.convex-stencil: Convex stencil stability and background projection — pending · 8 statements</title><circle cx="549" cy="1408" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="549" y="1408" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>signals.cyclic-dft: Exact cyclic DFT and inverse convention — pending · 6 statements</title><circle cx="585" cy="1408" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="585" y="1408" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="1454" width="800" height="122" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1481" class="heading" font-size="19">Numerical algorithms &amp; certified solvers</text>
-<text x="805" y="1481" text-anchor="end" class="meta" font-size="15">2/23 audited</text>
+<text x="805" y="1481" text-anchor="end" class="meta" font-size="15">2/27 audited</text>
 <g><title>numerical.rational: Exact rational scalar solve and ridge reference — L3 · 21 statements</title><circle cx="45" cy="1504" r="14" fill="#d97706" stroke="#d97706"/><text x="45" y="1504" font-size="15" fill="#ffffff" class="circle-text">3</text></g>
 <g><title>numerical.bisect: Exact rational bisection and root error — L3 · 14 statements</title><circle cx="81" cy="1504" r="14" fill="#d97706" stroke="#d97706"/><text x="81" y="1504" font-size="15" fill="#ffffff" class="circle-text">3</text></g>
 <g><title>numerical.interval: Interval arithmetic and transcendental enclosures — planned</title><circle cx="117" cy="1504" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1504" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -227,6 +241,10 @@
 <g><title>numerical.linear2: Two-by-two algebraic solve and residual bounds — pending · 7 statements</title><circle cx="765" cy="1504" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="765" y="1504" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <g><title>numerical.midpoint-reference: Exact-rational certified midpoint panel — pending · 9 statements</title><circle cx="45" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="45" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <g><title>numerical.linear2-reference: Exact-rational two-by-two solve and error certificate — pending · 10 statements</title><circle cx="81" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="81" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>numerical.finite-operators: Finite rectangular matrix adjoints and normal energy — pending · 8 statements</title><circle cx="117" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="117" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>numerical.graph-flux: Graph incidence, conservative flux and energy — pending · 8 statements</title><circle cx="153" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="153" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>numerical.real-enclosure: Real centre-radius enclosure algebra — pending · 6 statements</title><circle cx="189" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="189" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>numerical.diffusion-step: Explicit diffusion stencil and scalar Euler stability — pending · 9 statements</title><circle cx="225" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="225" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="1586" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1613" class="heading" font-size="19">Axiom-family integration &amp; spatial inference</text>
 <text x="805" y="1613" text-anchor="end" class="meta" font-size="15">0/10 audited</text>

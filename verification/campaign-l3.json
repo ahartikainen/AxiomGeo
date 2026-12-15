@@ -1,7 +1,7 @@
 {
   "campaign": "012-015-l3-exact-reference-extension",
   "scope": "Executable exact-rational reference algorithms with checked algebraic correctness, real correspondence and applicable conditional finite-iteration, quadrature or residual error bounds; not native or floating-point correspondence",
-  "requires_l2_campaign": "012-015-l2-layered-numerical-foundations",
+  "requires_l2_campaign": "016-l2-breadth-foundations",
   "groups": {
     "ExactRational": {
       "scope": "Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection",

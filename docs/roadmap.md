@@ -272,3 +272,47 @@ snapshot remains 319 statements until a successful matching audit advances it.
 Next: composite certified integration and general exact linear algebra,
 then discrete gradient/divergence and conservation (016), consistency,
 stability and convergence (017), and adjoint sensitivities (018).
+
+
+## Campaign 016: L2-first breadth foundations
+
+Run 49525436258 (#10, `49281847e1019ed4a09cb6c63942e087094326fa`)
+failed at `L2/Linear2.lean` during the second Cramer equation. All 81
+benchmark checks, eleven gate tests and fourteen progress tests passed.
+The two equation proofs now explicitly combine numerators over the shared
+nonzero determinant; no statement is weakened. The last audited evidence
+remains #9, 319 statements.
+
+New L2-only scope groups (all awaiting Lean CI):
+
+| Group | Statements | Scoped correctness target |
+|---|---:|---|
+| FiniteOperators | 8 | Arbitrary finite real rectangular linear operator transpose, Euclidean pairing, positive-semidefinite normal operator and null-space equivalence |
+| FiniteQuadratic | 6 | Arbitrary finite real weighted least-squares objective, nonnegative weights including masked rows, positive isotropic ridge, exact gap and conditional normal-equation optimality and uniqueness |
+| ConservativeGraph | 8 | Finite oriented graph with head-positive incidence adjoint, zero net divergence, weighted graph Laplacian energy and edgewise equality for zero energy at positive weights |
+| FiniteProbability | 11 | Real finite-state normalized posterior given nonzero evidence, positive evidence witness, support and likelihood scaling, bounded expectation, infinite Poisson second factorial/raw moment and central second moment |
+| IntervalEnclosures | 6 | Real balls with nonnegative radii, addition, negation, multiplication enclosure and exclusion of zero |
+| LayeredFlux | 7 | Arbitrary finite set of constant positive thickness and conductivity series layers of equal area, prescribed drop and unique common flux, nonnegative dissipation, resistance equivalence; conditional thermal/hydraulic/electrical interpretation |
+| GPROffset | 7 | Homogeneous point-reflector two-way travel-time hyperbola, squared moveout, nonnegative depth and positive slowness identifiable at two distinct squared offsets |
+| DetectorResponse | 8 | Ideal nonparalyzable rate model, physical domain and saturation, exact inverse/injectivity and correction error amplification |
+| Relaxation | 6 | Constant equilibrium longitudinal relaxation ODE, global differentiable solution uniqueness, semigroup and ideal inversion recovery null |
+| AcousticInterface | 5 | Positive scalar acoustic impedances, pressure/particle velocity continuity, unique amplitudes, lossless power conservation |
+| Petrophysics | 7 | Assumed Archie exponents two with positive parameters, porosity-saturation ambiguity, product recovery, convex two-endmember linear mixture and fraction recovery |
+| DebyeResponse | 9 | Algebraic in-phase and quadrature for 1/(1+i omega tau), inversion, positive real and passive modulus, product recovery and frequency-time tradeoff |
+| TimeStepping | 9 | Exact real three-point explicit diffusion stencil, CFL-dependent maximum principle and max norm stability, unique implicit scalar decay update and contraction, explicit decay positivity |
+| GaussianDensity | 6 | Positive exponent coefficient, exact integral normalization via Mathlib, integrability, symmetry and density ratio |
+| CalibrationModels | 8 | Strict monotonicity and injectivity of nonnegative-input quadratic response with positive gain and nonnegative curvature, clipping non-injectivity, affine time-difference correction |
+| SignalStability | 8 | Normalized finite nonnegative weighted average, monotonicity and max-norm perturbation bound, affine two-point interpolation and weighted background subtraction projection |
+| CyclicDFT | 6 | Mathlib exact finite cyclic complex DFT, inverse roundtrip, DC component, linearity, injectivity, and double transform identity |
+| VectorPotential | 6 | Three actual coordinate derivatives of the inverse-distance point potential away from the origin; algebraic vector dipole component axial/equatorial limits and source linearity |
+
+The batch adds 131 L2 statements, 22 independent fixtures (including
+explicit out-of-domain and non-identifiability cases) and two gate rejection
+tests. There are 516 declared statements (457 L2 and 59 existing L3).
+No new L3 work or new axioms are introduced. DFT inversion and Gaussian
+normalization reuse pinned Mathlib results. Scope boundaries remain explicit
+in the manifest and are not silently expanded to broader methods.
+
+The [L2 completion roadmap](l2-completion.md) records all remaining planned
+library items, scientific contracts, and separate delivery/validation work.
+The README map remains historical/pending until the next successful audit.

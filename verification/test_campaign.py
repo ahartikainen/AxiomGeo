@@ -89,6 +89,17 @@ class CampaignGateTests(unittest.TestCase):
         next(row for row in self.bench["results"] if row["id"] == "DEC-003")["status"] = "fail"
         self.assertEqual(self.run_gate(), ["fail", "fail"])
 
+    def test_missing_new_l2_scope(self):
+        p = self.root / "verification/campaign-l2.json"
+        data = json.loads(p.read_text())
+        del data["groups"]["ConservativeGraph"]
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+    def test_failed_l2_boundary_fixture(self):
+        next(row for row in self.bench["results"] if row["id"] == "L2-HEAT-002")["status"] = "fail"
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

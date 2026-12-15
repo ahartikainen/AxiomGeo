@@ -93,6 +93,11 @@
         {
           "id": "calibration.joint",
           "title": "Joint/hierarchical calibration uncertainty"
+        },
+        {
+          "id": "calibration.nonlinear-clock",
+          "title": "Quadratic sensor, saturation and affine clock",
+          "audit_group": "CalibrationModels"
         }
       ]
     },
@@ -137,6 +142,16 @@
         {
           "id": "probability.diagnostics",
           "title": "Calibration, predictive checks and uncertainty validation"
+        },
+        {
+          "id": "probability.finite-posterior",
+          "title": "Finite posterior and Poisson variance",
+          "audit_group": "FiniteProbability"
+        },
+        {
+          "id": "probability.centred-gaussian",
+          "title": "Centred normalized scalar Gaussian density",
+          "audit_group": "GaussianDensity"
         }
       ]
     },
@@ -206,6 +221,11 @@
         {
           "id": "inverse.time-lapse",
           "title": "Time-lapse and dynamic inversion"
+        },
+        {
+          "id": "inverse.finite-ridge",
+          "title": "General finite-dimensional weighted ridge optimality",
+          "audit_group": "FiniteQuadratic"
         }
       ]
     },
@@ -266,6 +286,16 @@
           "id": "fields.slab-effective",
           "title": "Two-slab effective resistivity and normal-time ambiguity",
           "audit_group": "Layered"
+        },
+        {
+          "id": "fields.series-flux",
+          "title": "Finite layered steady series flux",
+          "audit_group": "LayeredFlux"
+        },
+        {
+          "id": "fields.archie2-mixing",
+          "title": "Restricted Archie and two-endmember mixture",
+          "audit_group": "Petrophysics"
         }
       ]
     },
@@ -313,6 +343,11 @@
         {
           "id": "electrical.dc-tl",
           "title": "Electrical time-lapse and monitoring"
+        },
+        {
+          "id": "electrical.single-debye",
+          "title": "Single Debye complex reciprocal",
+          "audit_group": "DebyeResponse"
         }
       ]
     },
@@ -348,6 +383,11 @@
         {
           "id": "gravity.invert",
           "title": "2D/3D density, depth, shape and cavity inversion"
+        },
+        {
+          "id": "gravity.cartesian-kernel",
+          "title": "Cartesian potential gradient and dipole kernel algebra",
+          "audit_group": "VectorPotential"
         }
       ]
     },
@@ -443,6 +483,11 @@
         {
           "id": "seismic.coupled",
           "title": "Seismoelectric and coupled-wave methods"
+        },
+        {
+          "id": "seismic.normal-acoustic-interface",
+          "title": "Normal-incidence acoustic pressure interface",
+          "audit_group": "AcousticInterface"
         }
       ]
     },
@@ -507,6 +552,11 @@
         {
           "id": "em.em-joint",
           "title": "Joint conductivity, susceptibility and permittivity inversion"
+        },
+        {
+          "id": "em.monostatic-moveout",
+          "title": "Ideal homogeneous monostatic moveout",
+          "audit_group": "GPROffset"
         }
       ]
     },
@@ -550,6 +600,11 @@
         {
           "id": "radiometry.muon",
           "title": "Muon transmission and density imaging"
+        },
+        {
+          "id": "radiometry.nonparalyzable-rate",
+          "title": "Nonparalyzable dead-time mean-rate correction",
+          "audit_group": "DetectorResponse"
         }
       ]
     },
@@ -604,6 +659,11 @@
         {
           "id": "other.remote",
           "title": "Optical, hyperspectral and microwave observations"
+        },
+        {
+          "id": "other.longitudinal-nmr",
+          "title": "Longitudinal relaxation and inversion recovery",
+          "audit_group": "Relaxation"
         }
       ]
     },
@@ -668,6 +728,16 @@
           "id": "signals.conv-rational",
           "title": "Exact-rational finite-window convolution reference",
           "audit_group": "ConvolutionReference"
+        },
+        {
+          "id": "signals.convex-stencil",
+          "title": "Convex stencil stability and background projection",
+          "audit_group": "SignalStability"
+        },
+        {
+          "id": "signals.cyclic-dft",
+          "title": "Exact cyclic DFT and inverse convention",
+          "audit_group": "CyclicDFT"
         }
       ]
     },
@@ -772,6 +842,26 @@
           "id": "numerical.linear2-reference",
           "title": "Exact-rational two-by-two solve and error certificate",
           "audit_group": "Linear2Reference"
+        },
+        {
+          "id": "numerical.finite-operators",
+          "title": "Finite rectangular matrix adjoints and normal energy",
+          "audit_group": "FiniteOperators"
+        },
+        {
+          "id": "numerical.graph-flux",
+          "title": "Graph incidence, conservative flux and energy",
+          "audit_group": "ConservativeGraph"
+        },
+        {
+          "id": "numerical.real-enclosure",
+          "title": "Real centre-radius enclosure algebra",
+          "audit_group": "IntervalEnclosures"
+        },
+        {
+          "id": "numerical.diffusion-step",
+          "title": "Explicit diffusion stencil and scalar Euler stability",
+          "audit_group": "TimeStepping"
         }
       ]
     },
