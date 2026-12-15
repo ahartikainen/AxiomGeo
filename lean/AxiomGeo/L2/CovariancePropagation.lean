@@ -46,15 +46,15 @@ theorem covariance_factor_action (A : I → J → ℝ) (s : J → ℝ) (x : I �
       ring
 
 theorem quadratic_variance (A : I → J → ℝ) (s : J → ℝ) (x : I → ℝ) :
-    inner x (forward (covariance A s) x) = ∑ j, s j*(forward (transpose A) x j)^2 := by
-  rw [covariance_factor_action, inner_comm x, transpose_adjoint]
-  unfold inner
+    FiniteOperators.inner x (forward (covariance A s) x) = ∑ j, s j*(forward (transpose A) x j)^2 := by
+  rw [covariance_factor_action, FiniteOperators.inner_comm x, FiniteOperators.transpose_adjoint]
+  unfold FiniteOperators.inner
   apply Finset.sum_congr rfl
   intro j _
   ring
 
 theorem positive_semidefinite (A : I → J → ℝ) (s : J → ℝ) (x : I → ℝ)
-    (hs : ∀ j, 0 ≤ s j) : 0 ≤ inner x (forward (covariance A s) x) := by
+    (hs : ∀ j, 0 ≤ s j) : 0 ≤ FiniteOperators.inner x (forward (covariance A s) x) := by
   rw [quadratic_variance]
   exact Finset.sum_nonneg (fun j _ => mul_nonneg (hs j) (sq_nonneg _))
 

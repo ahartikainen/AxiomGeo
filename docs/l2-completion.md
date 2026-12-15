@@ -10,38 +10,31 @@ fixtures and a complete Lean kernel/axiom receipt. Use the existing L2/L3
 campaign gate; retain the earlier L3 groups, but do not add new L3 work until
 this mathematical backlog is resolved or the user changes priorities.
 
-## Current campaign
+## Current offline campaign (018)
 
-Audit #11 (49556956137, commit `418585ec79ff8cf64142d48d7da1351d7c16f9ae`)
-failed at three modules: `IntervalEnclosures` (absolute-value parser),
-`ConservativeGraph` (unexpanded gradient in energy), and `DetectorResponse`
-(equality orientation and denominator cancellation). The previously failing
-Cramer proof and 15 of the 18 new L2 groups compiled. The full axiom audit
-was skipped; successful module builds do not promote any group.
+Audit #12 ([run 49626299642](https://github.com/ahartikainen/AxiomGeo/actions/runs/49626299642),
+commit `83c0e6fb0154db6c59f31adde44b3d3276735630`) failed during the build
+in `IntervalEnclosures`, `CompositeMidpoint` and `CovariancePropagation`.
+The graph energy and detector-response fixes compiled. The new corrections
+use an explicit right-side inequality, balanced parentheses and the intended
+`FiniteOperators.inner` name. The previously audited historical baseline
+remains 319 statements (284 L2, 35 L3). No new evidence is asserted.
 
-Campaign 017 repairs these three modules without changing the existing theorem
-statements. It adds 69 L2 candidates in ten scoped groups:
+The first offline batch adds 155 L2 theorem candidates in 19 scoped child
+groups. The inventory is now **740 statements: 681 L2 and 59 existing L3**.
+397 L2 and 24 L3 statements remain pending relative to audit #9. The 249
+catalogue items comprise 22 historically audited groups, 54 pending groups
+and 173 broad planned/ungraded items. These counts are not a percentage of
+scientific completion. See [offline campaign ledger](l2-offline-campaign.md)
+for the mapping from new proof groups to broad obligations. Every broad
+parent item remains visible and ungraded until its scope is complete.
 
-| Group | Statements | Remaining broad obligation |
-|---|---:|---|
-| ObservationComposition | 6 | Nonlinear and time-varying survey operators, uncertain geometry and clocks |
-| CovariancePropagation | 6 | Probability-measure derivation, general correlated likelihood |
-| BoxConstraints | 8 | Coupled NNLS and constrained nonlinear inversion |
-| CompositeMidpoint | 5 | Certified oracle and adaptive error control |
-| RayTomography | 6 | Eikonal solution, changing paths and practical inverse resolution |
-| MTImpedance | 7 | Conductive vector Maxwell derivation and layered/tensor MT |
-| PlanarGravity | 9 | Finite bodies and distributional source/boundary theory |
-| BackwardEM | 8 | Full vector Maxwell PDE, dispersive media and general boundaries |
-| ConservativeExchange | 8 | Multidimensional conservative transport and continuum convergence |
-| DecayChain | 6 | Equal-rate and branching chains, positivity and daughter uniqueness |
-
-The inventory is now 585 statements: 526 L2 and 59 existing L3. The last
-successful audit (#9) remains 319 (284 L2, 35 L3). There are 242 pending L2
-statements and 24 pending earlier L3 statements; none has been promoted. The
-230 roadmap items comprise 22 historically audited groups, 35 pending groups
-and 173 broad planned/ungraded items. Counts do not measure percentage of
-completion. All original broad items below remain visible; restricted proofs
-cannot discharge their broader scope by themselves.
+Offline protocol: apply patches sequentially on a local branch. Do not push,
+dispatch Actions, or promote any level while accumulating proof candidates.
+Check mathematical contracts, manifest coverage, independent fixture checks
+and patch replay locally. Lean elaboration/kernel verification is deferred
+until the accumulated candidate campaign is ready. Track unresolved scopes
+explicitly, rather than filling them with placeholders or weakened claims.
 
 ## Remaining full-library obligations
 
@@ -317,9 +310,10 @@ Scientific display/data linkage, units, selection, uncertainty and reproducible 
 
 ## Execution sequence
 
-1. Fix and audit this batch. Do not advance the historical progress snapshot
-   until the real matching evidence passes. The existing CI remains one
-   consolidated gate and one evidence ZIP.
+1. Accumulate independent candidate patches locally and repair known errors.
+   Do not launch an audit or advance the historical snapshot until the offline
+   L2 candidate campaign is ready for consolidated verification. The existing
+   CI remains one consolidated gate and one evidence ZIP.
 2. Complete shared L2 dimensions, geometry, probability, general inverse
    objectives/constraints, numerical linear operators, intervals, integration,
    Fourier and discrete conservation/adjoints. Prefer reusable mathematical

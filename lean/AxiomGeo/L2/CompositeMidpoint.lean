@@ -10,7 +10,7 @@ namespace AxiomGeo.CompositeMidpoint
 /-- Finite prefix of a sequence of ordered panel endpoints. Repeated endpoints
 are allowed. Each panel can have its own certified Lipschitz bound. -/
 def estimate (f : ℝ → ℝ) (x : ℕ → ℝ) (n : ℕ) : ℝ :=
-  ∑ i ∈ Finset.range n, MidpointBound.panel (x i) (x (i+1)) (f (MidpointBound.midpoint (x i) (x (i+1)))
+  ∑ i ∈ Finset.range n, MidpointBound.panel (x i) (x (i+1)) (f (MidpointBound.midpoint (x i) (x (i+1))))
 
 def errorRadius (x L : ℕ → ℝ) (n : ℕ) : ℝ :=
   ∑ i ∈ Finset.range n, MidpointBound.radius (x i) (x (i+1)) (L i)
@@ -52,11 +52,12 @@ theorem integral_error_bound (f : ℝ → ℝ) (x L : ℕ → ℝ) (n : ℕ)
     have hp := MidpointBound.midpoint_integral_bound f (x n) (x (n+1)) (L n) (hx n) (hL n) (hi n) (hlip n)
     have hsplit := intervalIntegral.integral_add_adjacent_intervals (prefix_integrable f x n hi) (hi n)
     unfold estimate errorRadius at ih ⊢
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, ← hsplit]
+    simp only [Finset.sum_range_succ]
+    rw [← hsplit]
     let A : ℝ := ∫ t in x 0..x n, f t
     let B : ℝ := ∫ t in x n..x (n+1), f t
-    let P : ℝ := ∑ i ∈ Finset.range n, MidpointBound.panel (x i) (x (i+1)) (f (MidpointBound.midpoint (x i) (x (i+1)))
-    let Q := MidpointBound.panel (x n) (x (n+1)) (f (MidpointBound.midpoint (x n) (x (n+1)))
+    let P : ℝ := ∑ i ∈ Finset.range n, MidpointBound.panel (x i) (x (i+1)) (f (MidpointBound.midpoint (x i) (x (i+1))))
+    let Q := MidpointBound.panel (x n) (x (n+1)) (f (MidpointBound.midpoint (x n) (x (n+1))))
     change |A+B-(P+Q)| ≤ _
     rw [show A+B-(P+Q) = (A-P)+(B-Q) by ring]
     exact (abs_add_le _ _).trans (add_le_add ih hp)

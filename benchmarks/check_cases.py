@@ -5,6 +5,7 @@ import cmath
 from fractions import Fraction
 from pathlib import Path
 import sys
+from offline_l2_018 import verify as verify_offline_018
 
 
 def check(a, b):
@@ -13,6 +14,8 @@ def check(a, b):
 
 
 def verify(case):
+    if case["id"].startswith("OFF18-"):
+        return verify_offline_018(case)
     p = case["parameters"]
     match case["id"]:
         case "UNITS-001":

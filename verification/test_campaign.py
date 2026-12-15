@@ -113,5 +113,17 @@ class CampaignGateTests(unittest.TestCase):
         self.assertEqual(self.run_gate(), ["fail", "fail"])
 
 
+    def test_missing_offline_dirichlet_group(self):
+        p = self.root / "verification/campaign-l2.json"
+        data = json.loads(p.read_text())
+        del data["groups"]["GraphDirichlet"]
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+    def test_failed_offline_joint_ambiguity_fixture(self):
+        next(row for row in self.bench["results"] if row["id"] == "OFF18-JOINT-001")["status"] = "fail"
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

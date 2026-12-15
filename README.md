@@ -91,15 +91,19 @@ factor covariance, separable box constraints, composite midpoint integration,
 fixed-ray tomography, quasi-static MT impedance, planar gravity, backward
 transverse Maxwell waves, conservative two-cell transport, and a distinct-rate
 parent/daughter decay ODE. These are candidates pending the full Lean audit.
-The inventory contains 585 statements (526 L2 and 59 existing L3), 118
-independent benchmark cases and 15 audit-gate tests. All 266 statements added
-since audit #9 still await the next successful consolidated verification.
+Audit #12 failed at three modules; offline campaign 018 addresses those
+reported failures and adds 155 L2 proof candidates. The library now contains
+740 theorem statements (681 L2 and 59 existing L3) and 137 independent
+fixtures. The historical verified baseline is still 319. New proof terms
+have not been elaborated or kernel-checked. No further L3 groups are added.
 
-The development priority is **L2 first** across all applicable scientific
-and mathematical scopes; no additional L3 work is introduced in campaign 017.
-See the [full L2 completion roadmap](docs/l2-completion.md) for the remaining
-broad tasks. The restricted analytical models are not whole-method or
-continuum-PDE certification, and engineering tasks need their own evidence.
+The development priority is **L2 first**. Accumulate local proof patches
+without pushing or launching Actions until the full candidate campaign is
+ready for consolidated verification. See the [full L2 completion roadmap](docs/l2-completion.md)
+and [offline campaign ledger](docs/l2-offline-campaign.md) for precise group
+scopes, parent task mappings and outstanding obligations. The restricted
+models are not whole-method or continuum-PDE certification, and engineering
+tasks need their own evidence.
 
 See `docs/roadmap.md` for the campaign sequence and `docs/research/` for
 scientific provenance. The source files use independent definitions and proofs

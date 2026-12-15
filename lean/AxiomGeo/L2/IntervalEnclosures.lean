@@ -67,7 +67,7 @@ theorem mul_sound (a b : Ball) (x y : ℝ) (hx : Contains a x) (hy : Contains b 
   calc
     |a.centre*v+b.centre*u+u*v| ≤ |a.centre*v+b.centre*u| + |u*v| := abs_add_le _ _
     _ ≤ (|a.centre*v| + |b.centre*u|) + |u*v| :=
-      add_le_add_right (abs_add_le (a.centre*v) (b.centre*u)) _
+      add_le_add (abs_add_le (a.centre*v) (b.centre*u)) (le_refl _)
     _ ≤ _ := add_le_add (add_le_add h1 h2) h3
 
 theorem zero_excluded (a : Ball) (x : ℝ) (hx : Contains a x) (h : a.radius < |a.centre|) : x ≠ 0 := by

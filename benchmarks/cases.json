@@ -2321,6 +2321,617 @@
         "daughter": 50,
         "removed": 25
       }
+    },
+    {
+      "id": "OFF18-DIM-001",
+      "class": "independent_analytical",
+      "description": "Rational powers and derivative dimensions",
+      "parameters": {
+        "dim": [
+          1,
+          -2,
+          3
+        ],
+        "power": "1/2",
+        "input_dim": [
+          0,
+          1,
+          -1
+        ]
+      },
+      "expected": {
+        "powered": [
+          "1/2",
+          -1,
+          "3/2"
+        ],
+        "derivative_dim": [
+          1,
+          -3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "OFF18-FRAME-001",
+      "class": "independent_analytical",
+      "description": "Nontrivial exact orthogonal rotation and offset",
+      "parameters": {
+        "A": [
+          [
+            "3/5",
+            "-4/5"
+          ],
+          [
+            "4/5",
+            "3/5"
+          ]
+        ],
+        "x": [
+          3,
+          4
+        ],
+        "offset": [
+          2,
+          -3
+        ]
+      },
+      "expected": {
+        "rotated": [
+          "-7/5",
+          "24/5"
+        ],
+        "translated": [
+          "3/5",
+          "9/5"
+        ]
+      }
+    },
+    {
+      "id": "OFF18-CLOCK-001",
+      "class": "independent_analytical",
+      "description": "Three affine clocks and nonidentifiable absolute origin",
+      "parameters": {
+        "g": 2,
+        "b": 5,
+        "h": 3,
+        "c": -4,
+        "j": 5,
+        "d": 1,
+        "t": 7,
+        "delta": 4
+      },
+      "expected": {
+        "timestamps": [
+          19,
+          17,
+          36
+        ]
+      }
+    },
+    {
+      "id": "OFF18-ROBUST-001",
+      "class": "independent_analytical",
+      "description": "Censored observation endpoints, tails and Huber threshold",
+      "parameters": {
+        "lo": 1,
+        "hi": 4,
+        "threshold": 2,
+        "x": [
+          -1,
+          1,
+          2,
+          4,
+          7
+        ],
+        "r": [
+          -3,
+          -2,
+          0,
+          1,
+          4
+        ]
+      },
+      "expected": {
+        "distance": [
+          2,
+          0,
+          0,
+          0,
+          3
+        ],
+        "huber": [
+          4,
+          2,
+          0,
+          "1/2",
+          6
+        ]
+      }
+    },
+    {
+      "id": "OFF18-VAR-001",
+      "class": "independent_analytical",
+      "description": "Coupled feasible quadratic gap and exact line minimizer",
+      "parameters": {
+        "A": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "w": [
+          1,
+          2
+        ],
+        "y": [
+          3,
+          0
+        ],
+        "x": [
+          2,
+          2
+        ],
+        "u": [
+          3,
+          2
+        ],
+        "lambda": 1
+      },
+      "expected": {
+        "values": [
+          9,
+          19,
+          3,
+          4
+        ],
+        "line_step": "-3/4",
+        "line_loss": "27/4"
+      }
+    },
+    {
+      "id": "OFF18-MIX-001",
+      "class": "independent_analytical",
+      "description": "Capacity-weighted conservative three-cell update",
+      "parameters": {
+        "P": [
+          [
+            "1/2",
+            "1/2",
+            0
+          ],
+          [
+            "1/4",
+            "1/2",
+            "1/4"
+          ],
+          [
+            0,
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "capacity": [
+          1,
+          2,
+          1
+        ],
+        "initial": [
+          0,
+          4,
+          8
+        ]
+      },
+      "expected": {
+        "first": [
+          2,
+          4,
+          6
+        ],
+        "second": [
+          3,
+          4,
+          5
+        ],
+        "mass": 16
+      }
+    },
+    {
+      "id": "OFF18-DC-001",
+      "class": "independent_analytical",
+      "description": "Two-layer spectral transfer, zero and thick limits",
+      "parameters": {
+        "bottom": 4,
+        "layers": [
+          [
+            8,
+            "1/2"
+          ],
+          [
+            2,
+            "1/2"
+          ]
+        ]
+      },
+      "expected": {
+        "surface": "208/37"
+      }
+    },
+    {
+      "id": "OFF18-IP-001",
+      "class": "independent_analytical",
+      "description": "Two positive Debye relaxation components",
+      "parameters": {
+        "w": [
+          2,
+          3
+        ],
+        "tau": [
+          1,
+          2
+        ],
+        "omega": 1
+      },
+      "expected": {
+        "response": [
+          "8/5",
+          "-11/5",
+          5
+        ]
+      }
+    },
+    {
+      "id": "OFF18-ELASTIC-001",
+      "class": "independent_analytical",
+      "description": "Full symmetric tensor strain with shear",
+      "parameters": {
+        "K": 4,
+        "G": 3,
+        "strain": [
+          1,
+          2,
+          3,
+          1,
+          0,
+          -1
+        ]
+      },
+      "expected": {
+        "stress": [
+          18,
+          24,
+          30,
+          6,
+          0,
+          -6
+        ],
+        "energy": 90
+      }
+    },
+    {
+      "id": "OFF18-MAG-001",
+      "class": "independent_analytical",
+      "description": "Demagnetizing factor correction and susceptibility recovery",
+      "parameters": {
+        "chi": 2,
+        "N": "1/2",
+        "H": 3
+      },
+      "expected": {
+        "M_Hinternal": [
+          3,
+          "3/2"
+        ]
+      }
+    },
+    {
+      "id": "OFF18-RAY-001",
+      "class": "independent_analytical",
+      "description": "Two different upper-layer slownesses, common critical horizontal slowness",
+      "parameters": {
+        "p": [
+          5,
+          "39/5"
+        ],
+        "h": [
+          4,
+          12
+        ],
+        "s": [
+          "3/5",
+          "5/13"
+        ],
+        "c": [
+          "4/5",
+          "12/13"
+        ],
+        "q": 3,
+        "offset": 10
+      },
+      "expected": {
+        "offsets": [
+          3,
+          5
+        ],
+        "time": "662/5",
+        "vertical_competitor": "718/5"
+      }
+    },
+    {
+      "id": "OFF18-SPECTRUM-001",
+      "class": "independent_analytical",
+      "description": "Nonnegative response columns, exposure/background and gain-activity tradeoff",
+      "parameters": {
+        "R": [
+          [
+            "1/2",
+            "1/4"
+          ],
+          [
+            "1/2",
+            "1/4"
+          ],
+          [
+            0,
+            "1/2"
+          ]
+        ],
+        "activity": [
+          4,
+          8
+        ],
+        "background": [
+          1,
+          0,
+          2
+        ],
+        "exposure": 2
+      },
+      "expected": {
+        "expected_counts": [
+          10,
+          8,
+          12
+        ],
+        "efficiency": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "OFF18-IIR-001",
+      "class": "independent_analytical",
+      "description": "First-order recursive filter and initial state error",
+      "parameters": {
+        "a": "1/2",
+        "b": "1/2",
+        "u": 4,
+        "initial": [
+          0,
+          8
+        ],
+        "n": 3
+      },
+      "expected": {
+        "history": [
+          2,
+          3,
+          "7/2"
+        ],
+        "other_final": "9/2"
+      }
+    },
+    {
+      "id": "OFF18-SPATIAL-001",
+      "class": "independent_analytical",
+      "description": "Exact feature interpolation with nonzero noise variance and conditional scalar variance",
+      "parameters": {
+        "phi": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "target": [
+          1,
+          "1/2"
+        ],
+        "w": [
+          "1/2",
+          "1/2"
+        ],
+        "variance": [
+          2,
+          5
+        ],
+        "noise": [
+          1,
+          3
+        ],
+        "y": [
+          2,
+          8
+        ],
+        "scalar": [
+          4,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "prediction": 5,
+        "variance": 1,
+        "conditional_variance": "8/3"
+      }
+    },
+    {
+      "id": "OFF18-JOINT-001",
+      "class": "independent_analytical",
+      "description": "Deliberately nonidentifiable joint inversion with common null direction",
+      "parameters": {
+        "A": [
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "x": [
+          2,
+          3,
+          4
+        ],
+        "alternative": [
+          1,
+          4,
+          4
+        ]
+      },
+      "expected": {
+        "obs_a": [
+          5
+        ],
+        "obs_b": [
+          4
+        ],
+        "null": [
+          1,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "OFF18-DIRICHLET-001",
+      "class": "independent_analytical",
+      "description": "Anchored graph with unequal positive edge weights and harmonic interior",
+      "parameters": {
+        "weights": [
+          2,
+          3
+        ],
+        "boundary": [
+          1,
+          6
+        ]
+      },
+      "expected": {
+        "interior": 4,
+        "laplacian": [
+          -6,
+          0,
+          6
+        ],
+        "energy": 30
+      }
+    },
+    {
+      "id": "OFF18-ANISO-001",
+      "class": "independent_analytical",
+      "description": "Rotated anisotropic positive conductivity",
+      "parameters": {
+        "A": [
+          [
+            "3/5",
+            "-4/5"
+          ],
+          [
+            "4/5",
+            "3/5"
+          ]
+        ],
+        "gradient": [
+          3,
+          4
+        ],
+        "conductivity": [
+          2,
+          5
+        ]
+      },
+      "expected": {
+        "response": [
+          "438/25",
+          "416/25"
+        ],
+        "energy": "2978/25"
+      }
+    },
+    {
+      "id": "OFF18-FILTER-001",
+      "class": "independent_analytical",
+      "description": "Finite-state Markov prediction and Bayesian correction",
+      "parameters": {
+        "transition": [
+          [
+            "3/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ],
+        "prior": [
+          "3/4",
+          "1/4"
+        ],
+        "likelihood": [
+          "1/5",
+          "4/5"
+        ]
+      },
+      "expected": {
+        "prediction": [
+          "5/8",
+          "3/8"
+        ],
+        "evidence": "17/40",
+        "posterior": [
+          "5/17",
+          "12/17"
+        ]
+      }
+    },
+    {
+      "id": "OFF18-PATH-001",
+      "class": "independent_analytical",
+      "description": "Column-mass nonidentifiability and attenuation inversion",
+      "parameters": {
+        "length": [
+          2,
+          3
+        ],
+        "density": [
+          4,
+          2
+        ],
+        "alternative": [
+          1,
+          4
+        ],
+        "coefficient": "1/10"
+      },
+      "expected": {
+        "mass": 14,
+        "transmission": 0.2465969639416065
+      }
     }
   ]
 }

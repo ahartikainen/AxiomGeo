@@ -345,3 +345,18 @@ variational and finite-volume discretizations, positive and constrained
 inverse systems, layered DC/IP/EM kernels, and method-specific uniqueness or
 nonidentifiability. Preserve all broad catalogue tasks and promote only on
 matching kernel and axiom evidence.
+
+
+## Offline campaign 018: independent L2 contracts
+
+The user-directed development phase accumulates local patches without
+launching Actions. Audit #12's three reported failures are addressed without
+changing the intended theorem claims. Add 155 candidates across 19 scoped
+L2 groups, with 19 independent fixtures. Preserve all prior theorem names,
+L3 group definitions and the historical audit snapshot. The mathematical
+contracts include general orthogonal frames, rational dimensions, clock
+transfer, robust losses, variational inverse objectives, capacity-balanced
+mixing, layered DC spectral transfer, elastic energy, finite ray and count
+models, Markov prediction, graph boundary-value uniqueness and anisotropic
+constitutive tensors. All require kernel verification. The broad parents
+remain visible. See `l2-offline-campaign.md` for detailed mappings and limits.

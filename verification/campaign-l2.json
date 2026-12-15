@@ -1,5 +1,5 @@
 {
-  "campaign": "017-l2-observations-transport-constraints",
+  "campaign": "018-offline-l2-contracts",
   "scope": "L2 of specified analytical, mathematical, discrete and reduced physical models conditional on their documented assumptions; broad scientific methods and implementation remain separate until their correctness obligations are covered",
   "groups": {
     "Quantities": {
@@ -838,6 +838,275 @@
         "AxiomGeo.DecayChain.daughter_equation",
         "AxiomGeo.DecayChain.population_conserved",
         "AxiomGeo.DecayChain.removed_initial"
+      ]
+    },
+    "RationalDimensions": {
+      "scope": "Rational exponent vectors over arbitrary base dimensions, multiplicative power identities and dimension identities for products, chain rule and integral/derivative cancellation",
+      "outside_scope": "Actual real powers and logarithmic units, typed differentiation/integration operators, domain restrictions and dimensional function semantics",
+      "theorems": [
+        "AxiomGeo.RationalDimensions.power_one",
+        "AxiomGeo.RationalDimensions.power_zero",
+        "AxiomGeo.RationalDimensions.power_comp",
+        "AxiomGeo.RationalDimensions.power_add_exponents",
+        "AxiomGeo.RationalDimensions.product_power",
+        "AxiomGeo.RationalDimensions.square_root_dimension",
+        "AxiomGeo.RationalDimensions.derivative_chain",
+        "AxiomGeo.RationalDimensions.integral_derivative",
+        "AxiomGeo.RationalDimensions.product_rule_dimensions"
+      ]
+    },
+    "OrthogonalFrames": {
+      "scope": "Arbitrary finite orthogonal real coordinate transformations with certified transpose inverses; preserve inner products, squared distances, translations and round trips",
+      "outside_scope": "Construction of rotations, determinant orientation, geodetic projections, nonlinear coordinate changes and uncertain geometry",
+      "theorems": [
+        "AxiomGeo.OrthogonalFrames.inner_preserved",
+        "AxiomGeo.OrthogonalFrames.inverse_roundtrip",
+        "AxiomGeo.OrthogonalFrames.forward_roundtrip",
+        "AxiomGeo.OrthogonalFrames.transform_injective",
+        "AxiomGeo.OrthogonalFrames.difference_transform",
+        "AxiomGeo.OrthogonalFrames.distance_preserved",
+        "AxiomGeo.OrthogonalFrames.squared_distance_zero"
+      ]
+    },
+    "ClockNetworks": {
+      "scope": "Exact transfer between independently offset constant-rate clocks, round trips, composition, common-origin ambiguity and error bound under positive gain",
+      "outside_scope": "Time-varying clocks, stochastic clock uncertainty, synchronization protocols, latency estimation and timestamp discretization",
+      "theorems": [
+        "AxiomGeo.ClockNetworks.unstamp_stamp",
+        "AxiomGeo.ClockNetworks.stamp_unstamp",
+        "AxiomGeo.ClockNetworks.transfer_correct",
+        "AxiomGeo.ClockNetworks.transfer_composes",
+        "AxiomGeo.ClockNetworks.transfer_identity",
+        "AxiomGeo.ClockNetworks.corrected_difference",
+        "AxiomGeo.ClockNetworks.unknown_origin_ambiguity",
+        "AxiomGeo.ClockNetworks.correction_error_bound"
+      ]
+    },
+    "CensoredRobust": {
+      "scope": "Interval residual zero set, endpoint behavior, translation invariance and Lipschitz bound, Huber objective symmetry, strict minimum for positive threshold and quadratic envelope",
+      "outside_scope": "Normalized robust/censored likelihoods, missingness mechanisms, vector Huber optimization, subgradient and differentiability at boundaries",
+      "theorems": [
+        "AxiomGeo.CensoredRobust.residual_nonnegative",
+        "AxiomGeo.CensoredRobust.residual_zero_iff",
+        "AxiomGeo.CensoredRobust.residual_below",
+        "AxiomGeo.CensoredRobust.residual_above",
+        "AxiomGeo.CensoredRobust.residual_translation",
+        "AxiomGeo.CensoredRobust.residual_one_sided_lipschitz",
+        "AxiomGeo.CensoredRobust.residual_lipschitz",
+        "AxiomGeo.CensoredRobust.huber_even",
+        "AxiomGeo.CensoredRobust.huber_at_zero",
+        "AxiomGeo.CensoredRobust.huber_nonnegative",
+        "AxiomGeo.CensoredRobust.huber_strict_minimum",
+        "AxiomGeo.CensoredRobust.huber_boundary",
+        "AxiomGeo.CensoredRobust.huber_bounded_by_quadratic"
+      ]
+    },
+    "VariationalInverse": {
+      "scope": "Sufficiency of variational inequality for arbitrary specified feasible set, loss-gap/ridge bound and uniqueness, directional scaling and exact positive-curvature line minimization",
+      "outside_scope": "Necessity for convex feasible sets, existence, KKT multipliers, nonlinear objectives, general trust region and iterative optimization convergence",
+      "theorems": [
+        "AxiomGeo.VariationalInverse.feasible_gap",
+        "AxiomGeo.VariationalInverse.stationary_global_minimum",
+        "AxiomGeo.VariationalInverse.ridge_gap_bound",
+        "AxiomGeo.VariationalInverse.ridge_stationary_unique",
+        "AxiomGeo.VariationalInverse.forward_scale",
+        "AxiomGeo.VariationalInverse.cross_scale",
+        "AxiomGeo.VariationalInverse.curvature_scale",
+        "AxiomGeo.VariationalInverse.line_loss",
+        "AxiomGeo.VariationalInverse.line_gap",
+        "AxiomGeo.VariationalInverse.line_minimizes"
+      ]
+    },
+    "FiniteMixing": {
+      "scope": "Finite row-stochastic real update, order and maximum principle, capacity-weighted column conservation, sup error nonexpansion and finite-step invariance",
+      "outside_scope": "Constructing admissible updates from general physical meshes, CFL analysis for nonconstant steps, consistency, multidimensional PDE convergence",
+      "theorems": [
+        "AxiomGeo.FiniteMixing.constant_preserved",
+        "AxiomGeo.FiniteMixing.order_preserved",
+        "AxiomGeo.FiniteMixing.maximum_principle",
+        "AxiomGeo.FiniteMixing.mass_preserved",
+        "AxiomGeo.FiniteMixing.difference_step",
+        "AxiomGeo.FiniteMixing.sup_error_nonexpansion",
+        "AxiomGeo.FiniteMixing.iterate_mass",
+        "AxiomGeo.FiniteMixing.iterate_stability"
+      ]
+    },
+    "LayeredDCTransfer": {
+      "scope": "Positive scalar spectral impedance transfer for t in [0,1], zero/thick/homogeneous limits, bounds, monotonicity in load and finite layer-stack positivity/homogeneous reduction",
+      "outside_scope": "Derivation of t=tanh(kh) from potential/flux matching, Hankel integration, surface electrode Green functions, layer inversion and arbitrary geometries",
+      "theorems": [
+        "AxiomGeo.LayeredDCTransfer.denominator_positive",
+        "AxiomGeo.LayeredDCTransfer.response_positive",
+        "AxiomGeo.LayeredDCTransfer.zero_thickness",
+        "AxiomGeo.LayeredDCTransfer.thick_limit_value",
+        "AxiomGeo.LayeredDCTransfer.same_material",
+        "AxiomGeo.LayeredDCTransfer.between_increasing",
+        "AxiomGeo.LayeredDCTransfer.between_decreasing",
+        "AxiomGeo.LayeredDCTransfer.response_between",
+        "AxiomGeo.LayeredDCTransfer.load_monotone",
+        "AxiomGeo.LayeredDCTransfer.stack_positive",
+        "AxiomGeo.LayeredDCTransfer.stack_homogeneous"
+      ]
+    },
+    "SpectralIPMixture": {
+      "scope": "Finite Debye mixture real and imaginary response, DC value, passive signs, weight superposition and frequency-time ambiguity",
+      "outside_scope": "Continuous relaxation spectra, general Cole-Cole complex powers, time-domain IP, dispersion PDE and inversion",
+      "theorems": [
+        "AxiomGeo.SpectralIPMixture.dc_real",
+        "AxiomGeo.SpectralIPMixture.dc_imag",
+        "AxiomGeo.SpectralIPMixture.real_nonnegative",
+        "AxiomGeo.SpectralIPMixture.real_at_most_dc",
+        "AxiomGeo.SpectralIPMixture.imaginary_nonpositive",
+        "AxiomGeo.SpectralIPMixture.frequency_scale_ambiguity",
+        "AxiomGeo.SpectralIPMixture.weight_superposition"
+      ]
+    },
+    "ElasticEnergy": {
+      "scope": "Full six-component symmetric strain tensor, deviatoric trace, bulk/shear energy, positivity, stress work and reciprocity, hydrostatic and pure-shear limits",
+      "outside_scope": "General anisotropic elasticity, tensor calculus, continuum balance, elastic wave PDE, Gassmann and nonlinear mechanics",
+      "theorems": [
+        "AxiomGeo.ElasticEnergy.deviatoric_trace_zero",
+        "AxiomGeo.ElasticEnergy.contraction_self_nonnegative",
+        "AxiomGeo.ElasticEnergy.stress_trace",
+        "AxiomGeo.ElasticEnergy.work_energy",
+        "AxiomGeo.ElasticEnergy.energy_nonnegative",
+        "AxiomGeo.ElasticEnergy.hydrostatic_energy",
+        "AxiomGeo.ElasticEnergy.pure_shear_energy",
+        "AxiomGeo.ElasticEnergy.lame_form_xx",
+        "AxiomGeo.ElasticEnergy.reciprocity"
+      ]
+    },
+    "Demagnetization": {
+      "scope": "Scalar principal-axis uniformly magnetized ellipsoid constitutive solution and uniqueness, positivity, demagnetization bound, susceptibility recovery and remanence ambiguity",
+      "outside_scope": "Derivation of ellipsoid demagnetizing factors, vector anisotropic susceptibility, interacting bodies, hysteresis, spatial inversion",
+      "theorems": [
+        "AxiomGeo.Demagnetization.denominator_positive",
+        "AxiomGeo.Demagnetization.constitutive_solution",
+        "AxiomGeo.Demagnetization.constitutive_unique",
+        "AxiomGeo.Demagnetization.magnetization_nonnegative",
+        "AxiomGeo.Demagnetization.demagnetization_reduces",
+        "AxiomGeo.Demagnetization.zero_factor",
+        "AxiomGeo.Demagnetization.susceptibility_recovered",
+        "AxiomGeo.Demagnetization.remanence_ambiguity"
+      ]
+    },
+    "MultilayerRays": {
+      "scope": "Finite leg family with shared horizontal slowness, lower bound and attained global minimum over the specified broken paths, physical admissibility and offset slope",
+      "outside_scope": "All ray branches, general eikonal fields, dipping/anisotropic layers, full wave modes, travel time selection and multilayer inversion",
+      "theorems": [
+        "AxiomGeo.MultilayerRays.lower_bound",
+        "AxiomGeo.MultilayerRays.critical_offsets_nonnegative",
+        "AxiomGeo.MultilayerRays.critical_admissible",
+        "AxiomGeo.MultilayerRays.critical_attains",
+        "AxiomGeo.MultilayerRays.critical_minimum",
+        "AxiomGeo.MultilayerRays.critical_time_offset_difference"
+      ]
+    },
+    "SpectralCounts": {
+      "scope": "Finite nonnegative channel response, exposure/background, total expected signal and efficiency conservation, nullspace ambiguity, exact injective unmixing and efficiency-activity tradeoff",
+      "outside_scope": "Stochastic count law with dead-time/pile-up, detector transport, energy calibration, continuum spectra, inference under noise and spatial survey inversion",
+      "theorems": [
+        "AxiomGeo.SpectralCounts.expected_nonnegative",
+        "AxiomGeo.SpectralCounts.zero_exposure",
+        "AxiomGeo.SpectralCounts.total_signal",
+        "AxiomGeo.SpectralCounts.total_expected",
+        "AxiomGeo.SpectralCounts.full_efficiency",
+        "AxiomGeo.SpectralCounts.null_ambiguity",
+        "AxiomGeo.SpectralCounts.corrected_spectrum",
+        "AxiomGeo.SpectralCounts.unmixing_unique",
+        "AxiomGeo.SpectralCounts.efficiency_activity_tradeoff"
+      ]
+    },
+    "StableFilter": {
+      "scope": "Exact scalar causal recurrence, fixed point, finite-step initial error, input/initial perturbation bound and invariant error envelope",
+      "outside_scope": "General IIR/FIR transfer, frequency domain, high-order state-space realization, deconvolution and floating-point stability",
+      "theorems": [
+        "AxiomGeo.StableFilter.fixed_point",
+        "AxiomGeo.StableFilter.fixed_point_formula",
+        "AxiomGeo.StableFilter.difference_same_input",
+        "AxiomGeo.StableFilter.initial_error",
+        "AxiomGeo.StableFilter.initial_abs_error",
+        "AxiomGeo.StableFilter.step_error",
+        "AxiomGeo.StableFilter.invariant_error_envelope",
+        "AxiomGeo.StableFilter.run_error_envelope"
+      ]
+    },
+    "SpatialPrediction": {
+      "scope": "Finite feature covariance symmetry, unbiased constant prediction, explicit prediction-error variance, noise floor and scalar Schur-complement optimum/nonnegativity",
+      "outside_scope": "Measure-level GP conditioning, general matrix kriging, covariance kernels and hyperparameter inference, AxiomGP correspondence",
+      "theorems": [
+        "AxiomGeo.SpatialPrediction.kernel_symmetric",
+        "AxiomGeo.SpatialPrediction.unbiased_constant",
+        "AxiomGeo.SpatialPrediction.constant_offset_equivariance",
+        "AxiomGeo.SpatialPrediction.prediction_variance_nonnegative",
+        "AxiomGeo.SpatialPrediction.exact_feature_prediction",
+        "AxiomGeo.SpatialPrediction.noise_floor",
+        "AxiomGeo.SpatialPrediction.conditional_variance_nonnegative",
+        "AxiomGeo.SpatialPrediction.conditional_variance_at_most_prior",
+        "AxiomGeo.SpatialPrediction.prediction_error_square_completion",
+        "AxiomGeo.SpatialPrediction.scalar_optimal_prediction"
+      ]
+    },
+    "JointResolution": {
+      "scope": "Pair of independent finite linear observation modalities, joint equivalence iff common kernel, exact common-nullspace nonidentifiability and injectivity conditions, identifiable linear features",
+      "outside_scope": "Nonlinear and empirical coupling, resolution under noise, survey design, quantitative stability, time-varying calibration",
+      "theorems": [
+        "AxiomGeo.JointResolution.joint_null_ambiguity",
+        "AxiomGeo.JointResolution.joint_equivalent_iff",
+        "AxiomGeo.JointResolution.joint_injective_of_trivial_common_kernel",
+        "AxiomGeo.JointResolution.joint_noninjective",
+        "AxiomGeo.JointResolution.first_identifiable_feature",
+        "AxiomGeo.JointResolution.second_identifiable_feature"
+      ]
+    },
+    "GraphDirichlet": {
+      "scope": "Undirected graph connectivity, linear graph Laplacian difference, positive edge-weight boundary-value uniqueness on components meeting the Dirichlet set and constant null solutions on components",
+      "outside_scope": "Existence, mesh-to-continuum consistency, coercivity estimates, nonzero Neumann boundaries, general PDE discretization and sparse solvers",
+      "theorems": [
+        "AxiomGeo.GraphDirichlet.constant_on_component",
+        "AxiomGeo.GraphDirichlet.gradient_subtract",
+        "AxiomGeo.GraphDirichlet.laplacian_subtract",
+        "AxiomGeo.GraphDirichlet.dirichlet_unique",
+        "AxiomGeo.GraphDirichlet.component_constant_of_zero_laplacian"
+      ]
+    },
+    "AnisotropicFlux": {
+      "scope": "Symmetric finite constitutive tensor from orthogonal principal axes, reciprocity, positive energy and definiteness, isotropic limit",
+      "outside_scope": "General anisotropic tensor field calculus, spatial variation, interfaces, nonlinear material laws, full PDE solutions and inversion",
+      "theorems": [
+        "AxiomGeo.AnisotropicFlux.energy",
+        "AxiomGeo.AnisotropicFlux.energy_nonnegative",
+        "AxiomGeo.AnisotropicFlux.reciprocal",
+        "AxiomGeo.AnisotropicFlux.zero_energy_zero_gradient",
+        "AxiomGeo.AnisotropicFlux.isotropic"
+      ]
+    },
+    "FiniteStateFilter": {
+      "scope": "Arbitrary finite previous/next state spaces, stochastic transition prediction preserves mass and nonnegativity, positive-evidence posterior normalization/support, uninformative updates and rank-one transition ambiguity",
+      "outside_scope": "Measure-level HMMs, smoothing, SMC/HMC, likelihood derivation, convergence and AxiomInfer interface correspondence",
+      "theorems": [
+        "AxiomGeo.FiniteStateFilter.predict_nonnegative",
+        "AxiomGeo.FiniteStateFilter.predict_preserves_total",
+        "AxiomGeo.FiniteStateFilter.predict_normalized",
+        "AxiomGeo.FiniteStateFilter.update_nonnegative",
+        "AxiomGeo.FiniteStateFilter.update_normalized",
+        "AxiomGeo.FiniteStateFilter.impossible_state_stays_zero",
+        "AxiomGeo.FiniteStateFilter.uninformative_update",
+        "AxiomGeo.FiniteStateFilter.same_transition_rows_same_prediction"
+      ]
+    },
+    "PathAttenuation": {
+      "scope": "Finite cell column mass under constant effective attenuation coefficient, nonnegative/passive transmission, monotone density dependence, superposition and exact log recovery, equivalence iff same column mass",
+      "outside_scope": "Actual muon energy-loss and transport, scattering/build-up, energy-dependent cross-sections, detector response and density tomography",
+      "theorems": [
+        "AxiomGeo.PathAttenuation.column_nonnegative",
+        "AxiomGeo.PathAttenuation.transmission_positive",
+        "AxiomGeo.PathAttenuation.transmission_passive",
+        "AxiomGeo.PathAttenuation.column_additive",
+        "AxiomGeo.PathAttenuation.additive_attenuation",
+        "AxiomGeo.PathAttenuation.density_monotone",
+        "AxiomGeo.PathAttenuation.mass_recovered",
+        "AxiomGeo.PathAttenuation.equivalent_mass_iff"
       ]
     }
   }

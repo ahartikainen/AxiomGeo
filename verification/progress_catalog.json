@@ -58,6 +58,16 @@
           "id": "foundations.observation-composition",
           "title": "Finite observation composition, masks and time-lapse",
           "audit_group": "ObservationComposition"
+        },
+        {
+          "id": "foundations.rational-dimension-algebra",
+          "title": "Rational dimensions and calculus dimension identities",
+          "audit_group": "RationalDimensions"
+        },
+        {
+          "id": "foundations.orthogonal-affine-frames",
+          "title": "General orthogonal affine frames",
+          "audit_group": "OrthogonalFrames"
         }
       ]
     },
@@ -103,6 +113,11 @@
           "id": "calibration.nonlinear-clock",
           "title": "Quadratic sensor, saturation and affine clock",
           "audit_group": "CalibrationModels"
+        },
+        {
+          "id": "calibration.clock-networks",
+          "title": "Affine clock networks and timing errors",
+          "audit_group": "ClockNetworks"
         }
       ]
     },
@@ -162,6 +177,11 @@
           "id": "probability.covariance-factor",
           "title": "Factor covariance and propagated quadratic variance",
           "audit_group": "CovariancePropagation"
+        },
+        {
+          "id": "probability.censored-robust-loss",
+          "title": "Censored interval residual and Huber loss",
+          "audit_group": "CensoredRobust"
         }
       ]
     },
@@ -241,6 +261,16 @@
           "id": "inverse.box-projection",
           "title": "Separable box-constrained least squares",
           "audit_group": "BoxConstraints"
+        },
+        {
+          "id": "inverse.variational-quadratic",
+          "title": "Coupled feasible quadratic variational inequality",
+          "audit_group": "VariationalInverse"
+        },
+        {
+          "id": "inverse.joint-nullspaces",
+          "title": "Joint modality common-kernel identifiability",
+          "audit_group": "JointResolution"
         }
       ]
     },
@@ -311,6 +341,16 @@
           "id": "fields.archie2-mixing",
           "title": "Restricted Archie and two-endmember mixture",
           "audit_group": "Petrophysics"
+        },
+        {
+          "id": "fields.elastic-symmetric-energy",
+          "title": "Three-dimensional isotropic elastic stress and energy",
+          "audit_group": "ElasticEnergy"
+        },
+        {
+          "id": "fields.anisotropic-principal-flux",
+          "title": "Orthogonal anisotropic constitutive response",
+          "audit_group": "AnisotropicFlux"
         }
       ]
     },
@@ -363,6 +403,16 @@
           "id": "electrical.single-debye",
           "title": "Single Debye complex reciprocal",
           "audit_group": "DebyeResponse"
+        },
+        {
+          "id": "electrical.layered-spectral-transfer",
+          "title": "Layered scalar DC spectral transfer",
+          "audit_group": "LayeredDCTransfer"
+        },
+        {
+          "id": "electrical.debye-mixture",
+          "title": "Finite nonnegative spectral IP relaxation mixture",
+          "audit_group": "SpectralIPMixture"
         }
       ]
     },
@@ -443,6 +493,11 @@
         {
           "id": "magnetics.invert",
           "title": "TMI, vector/tensor and 3D magnetic inversion"
+        },
+        {
+          "id": "magnetics.demag-axis",
+          "title": "Linear principal-axis demagnetization",
+          "audit_group": "Demagnetization"
         }
       ]
     },
@@ -513,6 +568,11 @@
           "id": "seismic.fixed-ray-tomography",
           "title": "Fixed-ray slowness tomography",
           "audit_group": "RayTomography"
+        },
+        {
+          "id": "seismic.multilayer-critical-rays",
+          "title": "Multilayer planar-interface ray minimization",
+          "audit_group": "MultilayerRays"
         }
       ]
     },
@@ -645,6 +705,16 @@
           "id": "radiometry.two-isotope-chain",
           "title": "Two-isotope constant-rate decay chain",
           "audit_group": "DecayChain"
+        },
+        {
+          "id": "radiometry.spectral-count-model",
+          "title": "Finite spectral count response and unmixing",
+          "audit_group": "SpectralCounts"
+        },
+        {
+          "id": "radiometry.finite-column-attenuation",
+          "title": "Finite path attenuation and column-mass ambiguity",
+          "audit_group": "PathAttenuation"
         }
       ]
     },
@@ -783,6 +853,11 @@
           "id": "signals.cyclic-dft",
           "title": "Exact cyclic DFT and inverse convention",
           "audit_group": "CyclicDFT"
+        },
+        {
+          "id": "signals.recursive-filter-stability",
+          "title": "First-order recursive filter error propagation",
+          "audit_group": "StableFilter"
         }
       ]
     },
@@ -912,6 +987,16 @@
           "id": "numerical.composite-midpoint",
           "title": "Composite real-integral midpoint error",
           "audit_group": "CompositeMidpoint"
+        },
+        {
+          "id": "numerical.finite-conservative-mixing",
+          "title": "Arbitrary finite capacity-balanced mixing",
+          "audit_group": "FiniteMixing"
+        },
+        {
+          "id": "numerical.graph-dirichlet-uniqueness",
+          "title": "Anchored graph Dirichlet uniqueness",
+          "audit_group": "GraphDirichlet"
         }
       ]
     },
@@ -958,6 +1043,16 @@
         {
           "id": "bayes.surrogate",
           "title": "Surrogates, multifidelity and probabilistic numerics"
+        },
+        {
+          "id": "bayes.finite-spatial-prediction",
+          "title": "Feature-based spatial prediction and conditional variance",
+          "audit_group": "SpatialPrediction"
+        },
+        {
+          "id": "bayes.finite-state-filter",
+          "title": "Finite-state Markov prediction and Bayesian update",
+          "audit_group": "FiniteStateFilter"
         }
       ]
     },
