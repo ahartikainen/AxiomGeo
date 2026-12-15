@@ -101,5 +101,17 @@ class CampaignGateTests(unittest.TestCase):
         self.assertEqual(self.run_gate(), ["fail", "fail"])
 
 
+    def test_missing_composite_quadrature_scope(self):
+        p = self.root / "verification/campaign-l2.json"
+        data = json.loads(p.read_text())
+        del data["groups"]["CompositeMidpoint"]
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+    def test_failed_nonidentifiable_ray_fixture(self):
+        next(row for row in self.bench["results"] if row["id"] == "L2-RAY-001")["status"] = "fail"
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -54,3 +54,13 @@ import AxiomGeo.L2.CalibrationModels
 import AxiomGeo.L2.SignalStability
 import AxiomGeo.L2.CyclicDFT
 import AxiomGeo.Physics.VectorPotential
+import AxiomGeo.L2.ObservationComposition
+import AxiomGeo.L2.CovariancePropagation
+import AxiomGeo.L2.BoxConstraints
+import AxiomGeo.L2.CompositeMidpoint
+import AxiomGeo.Physics.RayTomography
+import AxiomGeo.Physics.MTImpedance
+import AxiomGeo.Physics.PlanarGravity
+import AxiomGeo.Physics.BackwardEM
+import AxiomGeo.Physics.ConservativeExchange
+import AxiomGeo.Physics.DecayChain

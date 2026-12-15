@@ -316,3 +316,32 @@ in the manifest and are not silently expanded to broader methods.
 The [L2 completion roadmap](l2-completion.md) records all remaining planned
 library items, scientific contracts, and separate delivery/validation work.
 The README map remains historical/pending until the next successful audit.
+
+
+## Campaign 017: observations, constraints and conservative transport (L2)
+
+Audit #11 failed only in the interval-enclosure, conservative-graph and
+nonparalyzable detector-response modules. The previous 2x2 determinant fix
+compiled, as did 15 of the 18 L2 foundation modules. The next patch repairs
+parser spacing, expands both gradient occurrences in the graph energy proof,
+and cancels detector denominators using individually proved equalities.
+No existing theorem statements are weakened. The full audit is still required.
+
+The new L2 scopes are recorded in `verification/campaign-l2.json`: general
+finite observation composition and masks, factor-covariance propagation,
+separable box-constrained least squares, composite midpoint error bounds,
+fixed-ray slowness tomography, homogeneous MT impedance in the reduced
+quasi-static model, planar slab gravity, backward transverse lossless Maxwell
+waves, two-cell conservative exchange, and a parent/daughter constant-rate
+population ODE for distinct rates. These do not assert completion of general
+inverse problems, PDE solutions or instrument models. Fifteen independent
+fixtures check nonidentifiability, zero-width quadrature panels, active box
+bounds, covariance null directions, both decay-rate orders, and the failure
+of positivity for an oversized exchange step. No new L3 targets are added.
+The existing L3 prerequisites point to the expanded L2 campaign.
+
+Next L2 priority: general constitutive tensors and differential operators,
+variational and finite-volume discretizations, positive and constrained
+inverse systems, layered DC/IP/EM kernels, and method-specific uniqueness or
+nonidentifiability. Preserve all broad catalogue tasks and promote only on
+matching kernel and axiom evidence.

@@ -12,16 +12,36 @@ this mathematical backlog is resolved or the user changes priorities.
 
 ## Current campaign
 
-Audit #10 (49525436258, commit `49281847e1019ed4a09cb6c63942e087094326fa`)
-failed at the second 2x2 Cramer equation during determinant cancellation.
-The correction collects both terms over one explicitly nonzero denominator
-before using `div_eq_iff`. It changes only proof bodies. The 131 additional
-L2 statements are candidates, not an audit result. The inventory is now 516
-statements: 457 L2 and 59 existing L3. The last successful audit (#9) remains
-319 (284 L2, 35 L3). There are 173 pending L2 theorem statements and 24
-pending earlier L3 statements; none has been promoted. The 220 roadmap items
-comprise 22 historically audited groups, 25 pending groups and 173 broad
-planned/ungraded items. Counts do not measure percentage of completion.
+Audit #11 (49556956137, commit `418585ec79ff8cf64142d48d7da1351d7c16f9ae`)
+failed at three modules: `IntervalEnclosures` (absolute-value parser),
+`ConservativeGraph` (unexpanded gradient in energy), and `DetectorResponse`
+(equality orientation and denominator cancellation). The previously failing
+Cramer proof and 15 of the 18 new L2 groups compiled. The full axiom audit
+was skipped; successful module builds do not promote any group.
+
+Campaign 017 repairs these three modules without changing the existing theorem
+statements. It adds 69 L2 candidates in ten scoped groups:
+
+| Group | Statements | Remaining broad obligation |
+|---|---:|---|
+| ObservationComposition | 6 | Nonlinear and time-varying survey operators, uncertain geometry and clocks |
+| CovariancePropagation | 6 | Probability-measure derivation, general correlated likelihood |
+| BoxConstraints | 8 | Coupled NNLS and constrained nonlinear inversion |
+| CompositeMidpoint | 5 | Certified oracle and adaptive error control |
+| RayTomography | 6 | Eikonal solution, changing paths and practical inverse resolution |
+| MTImpedance | 7 | Conductive vector Maxwell derivation and layered/tensor MT |
+| PlanarGravity | 9 | Finite bodies and distributional source/boundary theory |
+| BackwardEM | 8 | Full vector Maxwell PDE, dispersive media and general boundaries |
+| ConservativeExchange | 8 | Multidimensional conservative transport and continuum convergence |
+| DecayChain | 6 | Equal-rate and branching chains, positivity and daughter uniqueness |
+
+The inventory is now 585 statements: 526 L2 and 59 existing L3. The last
+successful audit (#9) remains 319 (284 L2, 35 L3). There are 242 pending L2
+statements and 24 pending earlier L3 statements; none has been promoted. The
+230 roadmap items comprise 22 historically audited groups, 35 pending groups
+and 173 broad planned/ungraded items. Counts do not measure percentage of
+completion. All original broad items below remain visible; restricted proofs
+cannot discharge their broader scope by themselves.
 
 ## Remaining full-library obligations
 

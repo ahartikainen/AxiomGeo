@@ -617,6 +617,83 @@ def verify(case):
                 assert math.isclose((f(a)-f(b))/2e-5,float(Fraction(expected)),rel_tol=1e-8)
             r,m=p["dipole_radius"],p["moment"]
             assert Fraction(2*m,r**3)==Fraction(e["axial"]) and Fraction(-m,r**3)==Fraction(e["equatorial"])
+        case "L2-OBS-001":
+            e=case["expected"];A,B,x,y,b=p["A"],p["B"],p["x"],p["y"],p["background"]
+            matvec=lambda M,v:[sum(a*t for a,t in zip(row,v)) for row in M]
+            AB=[[sum(a*t for a,t in zip(row,col)) for col in zip(*A)] for row in B]
+            assert AB==e["composed"] and matvec(AB,x)==matvec(B,matvec(A,x))==e["forward"]
+            masked=[v if m else 0 for m,v in zip(p["mask"],matvec(A,x))];assert masked==e["masked"]
+            first=[a+c for a,c in zip(matvec(A,x),b)];second=[a+c for a,c in zip(matvec(A,y),b)]
+            assert matvec(B,[a-c for a,c in zip(first,second)])==e["difference"]==matvec(AB,[a-c for a,c in zip(x,y)])
+        case "L2-COV-001":
+            A,s=p["A"],p["variance"];e=case["expected"]
+            C=[[sum(v*a*b for v,a,b in zip(s,row,col)) for col in A] for row in A]
+            assert C==e["covariance"] and C==list(map(list,zip(*C)))
+            for w,target in ((p["contrast"],e["variance"]),(p["null_contrast"],e["null_variance"])):
+                direct=sum(w[i]*C[i][j]*w[j] for i in range(len(w)) for j in range(len(w)))
+                factors=[sum(a*b for a,b in zip(col,w)) for col in zip(*A)]
+                assert direct==sum(v*a*a for v,a in zip(s,factors))==target
+        case "L2-BOX-001" | "L2-BOX-002":
+            e=case["expected"];lo,hi,x,u,w=p["lo"],p["hi"],p["x"],p["u"],p["weights"]
+            z=[max(a,min(b,c)) for a,b,c in zip(lo,hi,x)]
+            assert z==e["projected"] and all(a<=c<=b for a,b,c in zip(lo,hi,z))
+            loss=lambda v:sum(a*(b-c)**2 for a,b,c in zip(w,v,x))
+            assert loss(z)==e["minimum_loss"] and loss(u)==e["competitor_loss"]
+            assert loss(u)-loss(z)>=sum(a*(b-c)**2 for a,b,c in zip(w,u,z))
+        case "L2-QUAD-001" | "L2-QUAD-002":
+            e=case["expected"];x=list(map(Fraction,p["endpoints"]));L=list(map(Fraction,p["L"]))
+            intervals=list(zip(x,x[1:]));assert all(a<=b and l>=2*max(abs(a),abs(b)) for (a,b),l in zip(intervals,L))
+            estimate=sum((b-a)*((a+b)/2)**2 for a,b in intervals)
+            integral=(x[-1]**3-x[0]**3)/3
+            radius=sum(l*(b-a)**2/2 for (a,b),l in zip(intervals,L))
+            assert estimate==Fraction(e["estimate"]) and integral==Fraction(e["integral"]) and radius==Fraction(e["radius"])
+            assert abs(integral-estimate)<=radius
+        case "L2-RAY-001":
+            e=case["expected"];s=list(map(Fraction,p["slowness"]));t=list(map(Fraction,p["alternative"]));A=p["lengths"]
+            assert s!=t and all(v>0 for v in s+t)
+            travel=lambda u:[sum(a*b for a,b in zip(row,u)) for row in A]
+            assert travel(s)==travel(t)==list(map(Fraction,e["times"]))
+            assert travel([1]*len(s))==list(map(Fraction,e["homogeneous_times"]))
+        case "L2-MT-001" | "L2-MT-002":
+            e=case["expected"];mu,w,rho=p["mu"],p["omega"],p["rho"]
+            Z=cmath.sqrt(1j*mu*w*rho);delta=math.sqrt(2*rho/(mu*w))
+            assert Z.real>0 and Z.imag>0 and abs(Z**2-1j*mu*w*rho)<1e-10
+            check(abs(Z)**2/(mu*w),rho);check(delta,e["skin_depth"])
+            if "real" in e:
+                check(Z.real,e["real"]);check(Z.imag,e["imag"]);check(abs(Z)**2,e["magnitude_squared"])
+        case "L2-SLAB-001":
+            e=case["expected"];G,rho,h=p["G"],p["rho"],p["half_thickness"]
+            inner=lambda z:2*math.pi*G*rho*z*z;outer=lambda z:4*math.pi*G*rho*h*z-2*math.pi*G*rho*h*h
+            check(inner(h)/math.pi,e["surface_potential_over_pi"]);check(inner(h),outer(h))
+            d=lambda f,z:(f(z+1e-5)-f(z-1e-5))/2e-5
+            assert math.isclose(d(inner,h)/math.pi,e["surface_field_over_pi"],rel_tol=1e-9)
+            assert math.isclose(d(outer,h)/math.pi,e["surface_field_over_pi"],rel_tol=1e-9)
+            check(4*G*rho,e["interior_source_over_pi"])
+            check(2*rho*h,2*p["rho_alt"]*p["half_thickness_alt"])
+            assert rho!=p["rho_alt"] and h!=p["half_thickness_alt"]
+        case "L2-BACKEM-001":
+            e=case["expected"];mu,eps,z,t=p["mu"],p["eps"],p["z"],p["t"]
+            v=1/math.sqrt(mu*eps);Z=mu*v;check(v,e["speed"]);check(Z,e["impedance"])
+            E=lambda z,t:math.sin(t+z/v);H=lambda z,t:-E(z,t)/Z
+            d=1e-5
+            dz=lambda f:(f(z+d,t)-f(z-d,t))/(2*d)
+            dt=lambda f:(f(z,t+d)-f(z,t-d))/(2*d)
+            assert math.isclose(dz(E),-mu*dt(H),rel_tol=1e-9)
+            assert math.isclose(dz(H),-eps*dt(E),rel_tol=1e-9)
+        case "L2-EXCHANGE-001" | "L2-EXCHANGE-002":
+            e=case["expected"];c1,c2=p["capacity"];u,v=map(Fraction,p["initial"]);k=p["k"]
+            amount=k*(u-v);new=[(c1*u-amount)/c1,(c2*v+amount)/c2]
+            assert new==list(map(Fraction,e["update"])) and c1*new[0]+c2*new[1]==c1*u+c2*v==e["total"]
+            if e["valid_step"]:
+                assert all(min(u,v)<=a<=max(u,v) for a in new) and abs(new[0]-new[1])<=abs(u-v)
+            else:
+                assert k>min(c1,c2) and min(new)<min(u,v)
+        case "L2-CHAIN-001" | "L2-CHAIN-002":
+            e=case["expected"];p0,d0,t=p["p0"],p["d0"],p["t"];l=p["parent_rate_ln2"]*math.log(2);m=p["daughter_rate_ln2"]*math.log(2)
+            P=lambda t:p0*math.exp(-l*t)
+            D=lambda t:d0*math.exp(-m*t)+l*p0/(m-l)*(math.exp(-l*t)-math.exp(-m*t))
+            check(P(0),p0);check(D(0),d0);check(P(t),e["parent"]);check(D(t),e["daughter"]);check(p0+d0-P(t)-D(t),e["removed"])
+            assert math.isclose((D(t+1e-5)-D(t-1e-5))/2e-5,l*P(t)-m*D(t),rel_tol=1e-8,abs_tol=1e-8)
         case _:
             raise ValueError(f"unrecognized case {case['id']}")
 

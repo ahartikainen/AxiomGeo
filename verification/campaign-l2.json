@@ -1,5 +1,5 @@
 {
-  "campaign": "016-l2-breadth-foundations",
+  "campaign": "017-l2-observations-transport-constraints",
   "scope": "L2 of specified analytical, mathematical, discrete and reduced physical models conditional on their documented assumptions; broad scientific methods and implementation remain separate until their correctness obligations are covered",
   "groups": {
     "Quantities": {
@@ -709,6 +709,135 @@
         "AxiomGeo.VectorPotential.dipole_axial",
         "AxiomGeo.VectorPotential.dipole_equatorial",
         "AxiomGeo.VectorPotential.dipole_linearity"
+      ]
+    },
+    "ObservationComposition": {
+      "scope": "Finite linear observation composition with independent indices, mask idempotence and equivalence on retained channels, and common additive background cancellation before time-lapse transforms",
+      "outside_scope": "General nonlinear and time-varying observation operators, uncertainty in timestamps and geometry, actual sensor data contracts",
+      "theorems": [
+        "AxiomGeo.ObservationComposition.forward_compose",
+        "AxiomGeo.ObservationComposition.composition_preserves_equivalence",
+        "AxiomGeo.ObservationComposition.mask_idempotent",
+        "AxiomGeo.ObservationComposition.mask_equivalence_iff",
+        "AxiomGeo.ObservationComposition.common_background_difference",
+        "AxiomGeo.ObservationComposition.time_lapse_after_transform"
+      ]
+    },
+    "CovariancePropagation": {
+      "scope": "Finite factor covariance A diag(s) A^T, symmetry, diagonal nonnegativity, factor action, quadratic variance, positive semidefiniteness and null directions for independent latent variance parameters",
+      "outside_scope": "Derivation from probability measures and independent random variables, general covariance factorization, full correlated likelihood and stable factorizations",
+      "theorems": [
+        "AxiomGeo.CovariancePropagation.symmetric",
+        "AxiomGeo.CovariancePropagation.diagonal_nonnegative",
+        "AxiomGeo.CovariancePropagation.covariance_factor_action",
+        "AxiomGeo.CovariancePropagation.quadratic_variance",
+        "AxiomGeo.CovariancePropagation.positive_semidefinite",
+        "AxiomGeo.CovariancePropagation.zero_factor_direction"
+      ]
+    },
+    "BoxConstraints": {
+      "scope": "Exact closed-interval projection feasibility and idempotence, variational inequality, squared loss gap, uniqueness and finite separable nonnegative-weight least squares minimum",
+      "outside_scope": "General coupled NNLS/box constraints, existence for nonlinear models, constrained iterative solvers and their convergence",
+      "theorems": [
+        "AxiomGeo.BoxConstraints.project_feasible",
+        "AxiomGeo.BoxConstraints.project_inside",
+        "AxiomGeo.BoxConstraints.project_idempotent",
+        "AxiomGeo.BoxConstraints.projection_variational",
+        "AxiomGeo.BoxConstraints.projection_loss_gap",
+        "AxiomGeo.BoxConstraints.projection_minimum",
+        "AxiomGeo.BoxConstraints.projection_unique",
+        "AxiomGeo.BoxConstraints.separable_box_minimum"
+      ]
+    },
+    "CompositeMidpoint": {
+      "scope": "Finite ordered panel prefix with local Lipschitz bounds, actual interval-integral additivity, prefix integrability and sum of real midpoint panel error radii",
+      "outside_scope": "Automatic Lipschitz bounds, sharp constants, certified function oracle, adaptive refinement and executable reference/native correspondence",
+      "theorems": [
+        "AxiomGeo.CompositeMidpoint.estimate_zero",
+        "AxiomGeo.CompositeMidpoint.radius_nonnegative",
+        "AxiomGeo.CompositeMidpoint.prefix_integrable",
+        "AxiomGeo.CompositeMidpoint.integral_partition",
+        "AxiomGeo.CompositeMidpoint.integral_error_bound"
+      ]
+    },
+    "RayTomography": {
+      "scope": "Finite piecewise constant slowness and fixed path-length matrix, nonnegative monotone travel times, homogeneous reduction, time-lapse difference and invisible-cell/null-direction ambiguity",
+      "outside_scope": "Eikonal solution, ray tracing/refraction and geometry changes, inversion with noise, uniqueness or resolution in realistic surveys",
+      "theorems": [
+        "AxiomGeo.RayTomography.travel_nonnegative",
+        "AxiomGeo.RayTomography.slowness_monotone",
+        "AxiomGeo.RayTomography.homogeneous_travel",
+        "AxiomGeo.RayTomography.slowness_difference",
+        "AxiomGeo.RayTomography.unilluminated_cell",
+        "AxiomGeo.RayTomography.null_direction_ambiguity"
+      ]
+    },
+    "MTImpedance": {
+      "scope": "Real and imaginary parts of the chosen positive branch of the reduced half-space impedance equation, magnitude, apparent resistivity recovery and skin-depth relation for positive parameters",
+      "outside_scope": "Derivation from vector conductive Maxwell boundary conditions, layered complex impedances, tensor/anisotropic MT and finite-frequency displacement currents",
+      "theorems": [
+        "AxiomGeo.MTImpedance.component_positive",
+        "AxiomGeo.MTImpedance.impedance_square_components",
+        "AxiomGeo.MTImpedance.magnitude_squared",
+        "AxiomGeo.MTImpedance.homogeneous_resistivity_recovery",
+        "AxiomGeo.MTImpedance.positive_impedance_branch_unique",
+        "AxiomGeo.MTImpedance.skin_depth_positive",
+        "AxiomGeo.MTImpedance.skin_depth_relation"
+      ]
+    },
+    "PlanarGravity": {
+      "scope": "Actual one-dimensional derivatives of interior/exterior potentials, reduced uniform planar Poisson source, surface potential and field matching, areal-mass recovery and thickness-density equivalence",
+      "outside_scope": "Finite slabs, prisms and general spatial densities, distributional full PDE and boundary-value uniqueness, instrument corrections",
+      "theorems": [
+        "AxiomGeo.PlanarGravity.interior_derivative",
+        "AxiomGeo.PlanarGravity.planar_poisson_source",
+        "AxiomGeo.PlanarGravity.exterior_derivative",
+        "AxiomGeo.PlanarGravity.exterior_source_zero",
+        "AxiomGeo.PlanarGravity.surface_potential_continuity",
+        "AxiomGeo.PlanarGravity.surface_field_continuity",
+        "AxiomGeo.PlanarGravity.slab_surface_anomaly",
+        "AxiomGeo.PlanarGravity.areal_mass_equivalence",
+        "AxiomGeo.PlanarGravity.areal_mass_recovery"
+      ]
+    },
+    "BackwardEM": {
+      "scope": "Backward phase and magnetic sign, actual time and space derivatives satisfying both reduced lossless Maxwell equations for arbitrary differentiable waveform",
+      "outside_scope": "Full vector Maxwell PDE, sources, lossy/dispersive media, layered transfer and boundary-value uniqueness",
+      "theorems": [
+        "AxiomGeo.BackwardEM.backward_phase",
+        "AxiomGeo.BackwardEM.backward_impedance_sign",
+        "AxiomGeo.BackwardEM.electric_time",
+        "AxiomGeo.BackwardEM.electric_space",
+        "AxiomGeo.BackwardEM.magnetic_time",
+        "AxiomGeo.BackwardEM.magnetic_space",
+        "AxiomGeo.BackwardEM.faraday_backward",
+        "AxiomGeo.BackwardEM.ampere_backward"
+      ]
+    },
+    "ConservativeExchange": {
+      "scope": "Two well-mixed positive-capacity control volumes with symmetric exchange, extensive conservation, constant equilibrium, convex updates, maximum principle and difference contraction under explicit step restrictions",
+      "outside_scope": "General multidimensional finite-volume transport, sources, advection, continuum consistency/convergence and nonlinear constitutive laws",
+      "theorems": [
+        "AxiomGeo.ConservativeExchange.total_conserved",
+        "AxiomGeo.ConservativeExchange.uniform_equilibrium",
+        "AxiomGeo.ConservativeExchange.first_convex",
+        "AxiomGeo.ConservativeExchange.second_convex",
+        "AxiomGeo.ConservativeExchange.convex_between",
+        "AxiomGeo.ConservativeExchange.first_maximum_principle",
+        "AxiomGeo.ConservativeExchange.second_maximum_principle",
+        "AxiomGeo.ConservativeExchange.difference_contraction"
+      ]
+    },
+    "DecayChain": {
+      "scope": "Parent and daughter initial values and actual ODE derivatives for distinct constant rates, algebraic population conservation including removed population",
+      "outside_scope": "Equal-rate limiting formula, nonnegativity and uniqueness for the daughter, branching chains, stochastic detector transport and nuclear equilibrium models",
+      "theorems": [
+        "AxiomGeo.DecayChain.parent_initial",
+        "AxiomGeo.DecayChain.daughter_initial",
+        "AxiomGeo.DecayChain.parent_equation",
+        "AxiomGeo.DecayChain.daughter_equation",
+        "AxiomGeo.DecayChain.population_conserved",
+        "AxiomGeo.DecayChain.removed_initial"
       ]
     }
   }

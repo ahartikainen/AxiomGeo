@@ -19,7 +19,7 @@ def add (a b : Ball) : Ball := ⟨a.centre+b.centre,a.radius+b.radius,add_nonneg
 def neg (a : Ball) : Ball := ⟨-a.centre,a.radius,a.radius_nonnegative⟩
 
 def mul (a b : Ball) : Ball := ⟨a.centre*b.centre,
-    |a.centre|*b.radius+|b.centre|*a.radius+a.radius*b.radius, by
+    |a.centre| * b.radius + |b.centre| * a.radius + a.radius*b.radius, by
       have ha := a.radius_nonnegative
       have hb := b.radius_nonnegative
       positivity⟩
@@ -50,23 +50,25 @@ theorem mul_sound (a b : Ball) (x y : ℝ) (hx : Contains a x) (hy : Contains b 
   change |x-a.centre| ≤ a.radius at hx
   change |y-b.centre| ≤ b.radius at hy
   change |x*y-a.centre*b.centre| ≤
-    |a.centre|*b.radius+|b.centre|*a.radius+a.radius*b.radius
+    |a.centre| * b.radius + |b.centre| * a.radius + a.radius*b.radius
   let u := x-a.centre
   let v := y-b.centre
   have he : x*y-a.centre*b.centre = a.centre*v+b.centre*u+u*v := by dsimp [u,v]; ring
   rw [he]
-  have h1 : |a.centre*v| ≤ |a.centre|*b.radius := by
+  have h1 : |a.centre*v| ≤ |a.centre| * b.radius := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hy (abs_nonneg _)
-  have h2 : |b.centre*u| ≤ |b.centre|*a.radius := by
+  have h2 : |b.centre*u| ≤ |b.centre| * a.radius := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hx (abs_nonneg _)
   have h3 : |u*v| ≤ a.radius*b.radius := by
     rw [abs_mul]
     exact mul_le_mul hx hy (abs_nonneg _) a.radius_nonnegative
-  have ha := abs_add_le (a.centre*v) (b.centre*u)
-  have hb := abs_add_le (a.centre*v+b.centre*u) (u*v)
-  linarith only [ha,hb,h1,h2,h3]
+  calc
+    |a.centre*v+b.centre*u+u*v| ≤ |a.centre*v+b.centre*u| + |u*v| := abs_add_le _ _
+    _ ≤ (|a.centre*v| + |b.centre*u|) + |u*v| :=
+      add_le_add_right (abs_add_le (a.centre*v) (b.centre*u)) _
+    _ ≤ _ := add_le_add (add_le_add h1 h2) h3
 
 theorem zero_excluded (a : Ball) (x : ℝ) (hx : Contains a x) (h : a.radius < |a.centre|) : x ≠ 0 := by
   intro hz

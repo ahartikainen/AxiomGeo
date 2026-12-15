@@ -53,6 +53,11 @@
         {
           "id": "foundations.time",
           "title": "Time synchronization, coordinate and clock uncertainty"
+        },
+        {
+          "id": "foundations.observation-composition",
+          "title": "Finite observation composition, masks and time-lapse",
+          "audit_group": "ObservationComposition"
         }
       ]
     },
@@ -152,6 +157,11 @@
           "id": "probability.centred-gaussian",
           "title": "Centred normalized scalar Gaussian density",
           "audit_group": "GaussianDensity"
+        },
+        {
+          "id": "probability.covariance-factor",
+          "title": "Factor covariance and propagated quadratic variance",
+          "audit_group": "CovariancePropagation"
         }
       ]
     },
@@ -226,6 +236,11 @@
           "id": "inverse.finite-ridge",
           "title": "General finite-dimensional weighted ridge optimality",
           "audit_group": "FiniteQuadratic"
+        },
+        {
+          "id": "inverse.box-projection",
+          "title": "Separable box-constrained least squares",
+          "audit_group": "BoxConstraints"
         }
       ]
     },
@@ -388,6 +403,11 @@
           "id": "gravity.cartesian-kernel",
           "title": "Cartesian potential gradient and dipole kernel algebra",
           "audit_group": "VectorPotential"
+        },
+        {
+          "id": "gravity.planar-slab",
+          "title": "Infinite slab planar Poisson model",
+          "audit_group": "PlanarGravity"
         }
       ]
     },
@@ -488,6 +508,11 @@
           "id": "seismic.normal-acoustic-interface",
           "title": "Normal-incidence acoustic pressure interface",
           "audit_group": "AcousticInterface"
+        },
+        {
+          "id": "seismic.fixed-ray-tomography",
+          "title": "Fixed-ray slowness tomography",
+          "audit_group": "RayTomography"
         }
       ]
     },
@@ -557,6 +582,16 @@
           "id": "em.monostatic-moveout",
           "title": "Ideal homogeneous monostatic moveout",
           "audit_group": "GPROffset"
+        },
+        {
+          "id": "em.mt-halfspace",
+          "title": "Quasi-static homogeneous MT impedance",
+          "audit_group": "MTImpedance"
+        },
+        {
+          "id": "em.backward-plane-wave",
+          "title": "Reflected transverse Maxwell wave",
+          "audit_group": "BackwardEM"
         }
       ]
     },
@@ -605,6 +640,11 @@
           "id": "radiometry.nonparalyzable-rate",
           "title": "Nonparalyzable dead-time mean-rate correction",
           "audit_group": "DetectorResponse"
+        },
+        {
+          "id": "radiometry.two-isotope-chain",
+          "title": "Two-isotope constant-rate decay chain",
+          "audit_group": "DecayChain"
         }
       ]
     },
@@ -664,6 +704,11 @@
           "id": "other.longitudinal-nmr",
           "title": "Longitudinal relaxation and inversion recovery",
           "audit_group": "Relaxation"
+        },
+        {
+          "id": "other.two-cell-exchange",
+          "title": "Two-cell conservative heat/scalar exchange",
+          "audit_group": "ConservativeExchange"
         }
       ]
     },
@@ -862,6 +907,11 @@
           "id": "numerical.diffusion-step",
           "title": "Explicit diffusion stencil and scalar Euler stability",
           "audit_group": "TimeStepping"
+        },
+        {
+          "id": "numerical.composite-midpoint",
+          "title": "Composite real-integral midpoint error",
+          "audit_group": "CompositeMidpoint"
         }
       ]
     },

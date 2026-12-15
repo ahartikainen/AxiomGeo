@@ -66,7 +66,7 @@ theorem laplacian_energy (tail head : E → V) (weight : E → ℝ) (u : V → �
   unfold FiniteOperators.inner
   apply Finset.sum_congr rfl
   intro e _
-  rw [gradient_edge]
+  simp only [gradient_edge]
   ring
 
 theorem laplacian_nonnegative (tail head : E → V) (weight : E → ℝ) (u : V → ℝ)

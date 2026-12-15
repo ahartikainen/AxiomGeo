@@ -82,19 +82,21 @@ and its adjoint, conditional real-integral midpoint error certificates, and
 exact nonsingular 2x2 linear solves with real residual bounds. The new exact
 rational references are scoped L3 candidates, not general sparse/PDE solvers.
 The last successful audit (#9, run 49520451174) still covers 319 statements.
-Audit #10 reached one determinant-cancellation proof error; the repair changes
-only the two Cramer equation proof bodies. This batch adds 131 further L2
-candidates in 18 separately scoped groups, including finite-dimensional
-adjoints and weighted least squares, graph flux conservation, real enclosures,
-finite posterior and Poisson variance, Gaussian normalization, calibration,
-cyclic DFT, diffusion stability and reduced physical models. The inventory now
-contains 516 statements (457 L2 and 59 existing L3), 103 independent benchmark
-fixtures and thirteen gate self-tests. Pending circles explicitly distinguish
-new scopes from historical successful evidence. All 197 newly introduced
-statements since audit #9 require the next successful kernel/axiom audit.
+Audit #11 ([run 49556956137](https://github.com/ahartikainen/AxiomGeo/actions/runs/49556956137))
+compiled the previous determinant correction and 15 of the 18 newly added
+L2 groups. It failed in interval enclosures, graph energy and detector
+response, so no additional scopes were promoted. Campaign 017 repairs those
+proofs and adds ten scoped L2 groups for observation composition and masks,
+factor covariance, separable box constraints, composite midpoint integration,
+fixed-ray tomography, quasi-static MT impedance, planar gravity, backward
+transverse Maxwell waves, conservative two-cell transport, and a distinct-rate
+parent/daughter decay ODE. These are candidates pending the full Lean audit.
+The inventory contains 585 statements (526 L2 and 59 existing L3), 118
+independent benchmark cases and 15 audit-gate tests. All 266 statements added
+since audit #9 still await the next successful consolidated verification.
 
 The development priority is **L2 first** across all applicable scientific
-and mathematical scopes; no additional L3 work is introduced in this batch.
+and mathematical scopes; no additional L3 work is introduced in campaign 017.
 See the [full L2 completion roadmap](docs/l2-completion.md) for the remaining
 broad tasks. The restricted analytical models are not whole-method or
 continuum-PDE certification, and engineering tasks need their own evidence.

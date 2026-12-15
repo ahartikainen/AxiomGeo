@@ -37,8 +37,7 @@ theorem corrected_roundtrip (tau rate : ℝ) (ht : 0 ≤ tau) (hr : 0 ≤ rate) 
     have hb := below_saturation tau rate ht hr
     exact ne_of_gt (sub_pos.mpr hb)
   have hprod : recorded tau rate*(1+tau*rate) = rate := by
-    apply (div_eq_iff hn).1
-    rfl
+    exact ((div_eq_iff hn).1 (show rate/(1+tau*rate) = recorded tau rate from rfl)).symm
   unfold corrected
   apply (div_eq_iff hc).2
   nlinarith only [hprod]
@@ -51,8 +50,17 @@ theorem recorded_injective (tau a b : ℝ) (ht : 0 ≤ tau) (ha : 0 ≤ a) (hb :
 
 theorem correction_difference (tau a b : ℝ) (ha : 1-tau*a ≠ 0) (hb : 1-tau*b ≠ 0) :
     corrected tau a-corrected tau b = (a-b)/((1-tau*a)*(1-tau*b)) := by
-  unfold corrected
-  field_simp [ha,hb] <;> ring
+  have hpa : corrected tau a*(1-tau*a) = a :=
+    ((div_eq_iff ha).1 (show a/(1-tau*a) = corrected tau a from rfl)).symm
+  have hpb : corrected tau b*(1-tau*b) = b :=
+    ((div_eq_iff hb).1 (show b/(1-tau*b) = corrected tau b from rfl)).symm
+  apply (eq_div_iff (mul_ne_zero ha hb)).2
+  calc
+    (corrected tau a-corrected tau b)*((1-tau*a)*(1-tau*b)) =
+        (corrected tau a*(1-tau*a))*(1-tau*b) -
+          (corrected tau b*(1-tau*b))*(1-tau*a) := by ring
+    _ = a*(1-tau*b)-b*(1-tau*a) := by rw [hpa,hpb]
+    _ = a-b := by ring
 
 theorem correction_amplifies_error (tau a b : ℝ) (ht : 0 ≤ tau) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hsa : tau*a < 1) (hsb : tau*b < 1) : |a-b| ≤ |corrected tau a-corrected tau b| := by
