@@ -1,0 +1,304 @@
+# AxiomGeo full progress inventory
+
+195 scoped work items · 22 audited groups · 319 statements in last successful audit
+
+Last successful [audit 49469645888](https://github.com/ahartikainen/AxiomGeo/actions/runs/49469645888): `633f6aba45601dad1cbb1c0862793b37efc3f942`. 61 fixtures, 8 gate tests.
+
+Levels refer to restricted audited scopes, not whole methods or current-HEAD certification.
+
+Each row is a scoped task, not a weighted fraction of the entire project. Planned means not yet audited; no L4 status is inferred from L2/L3 receipts.
+
+| State | Items | Meaning |
+|---|---:|---|
+| planned | 173 | Planned |
+| pending | 0 | Awaiting audit |
+| L0 | 0 | L0 Specification |
+| L1 | 0 | L1 Checked properties |
+| L2 | 20 | L2 Scoped correctness |
+| L3 | 2 | L3 Verified reference |
+| L4 | 0 | L4 Native + error guarantees |
+
+## Quantities, geometry & data
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| SI dimensions and linear/affine units (`foundations.units`) | L2 · 31 statements | dimension algebra, linear and affine conversions, semantic tags and dimension identities. **Outside this scope:** affine point/vector type separation, general dimensioned calculus and typed method execution. |
+| Absolute quantities and increments (`foundations.points`) | L2 · 5 statements | Separate absolute coordinates and increments, reversible affine units and offset-free differences. **Outside this scope:** rational dimensions, logarithmic units and dimensioned differential operators. |
+| Points, vectors, tensors and rigid frames (`foundations.geometry`) | L2 · 25 statements | Typed 3D points/vectors, dot products, Euclidean distance, tensor transpose and adjoint, inverse and composition of certified rigid frames; concrete checked z-axis quarter-turn. **Outside this scope:** general rotation construction, geodetic CRS, uncertainty in frames, dimensional tensor calculus. |
+| Indexed surveys and electrode geometry (`foundations.survey`) | L2 · 8 statements | Independent indexed sources and receivers, realizable separated four-electrode geometry, ideal DC invariance and reciprocal layouts, difference channels. **Outside this scope:** topography and non-planar DC boundaries, nonzero geometric coefficients, borehole trajectories, arbitrary sensor response. |
+| Rational powers and logarithmic units (`foundations.rational-units`) | planned | Planned work item; no audited scope yet. |
+| Dimensioned differentiation, integration and Jacobians (`foundations.dim-calculus`) | planned | Planned work item; no audited scope yet. |
+| Geodetic CRS, map projections and general rotations (`foundations.crs`) | planned | Planned work item; no audited scope yet. |
+| Terrain, borehole trajectories and irregular geometry (`foundations.terrain`) | planned | Planned work item; no audited scope yet. |
+| Typed observations, masks, covariance and provenance (`foundations.data`) | planned | Planned work item; no audited scope yet. |
+| General source/receiver observation operators (`foundations.survey-ops`) | planned | Planned work item; no audited scope yet. |
+| Time synchronization, coordinate and clock uncertainty (`foundations.time`) | planned | Planned work item; no audited scope yet. |
+
+## Calibration & measurement
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Affine calibration and two standards (`calibration.affine`) | L2 · 12 statements | invertible affine sensors, two-standard fitting and exact error propagation. **Outside this scope:** nonlinear sensors, uncertain calibration distributions and instrument-specific models. |
+| Deterministic gain/bias error envelope (`calibration.bounds`) | L2 · 2 statements | Exact correction error and deterministic absolute error envelope with uncertain gain and bias. **Outside this scope:** probability distributions of calibration parameters, lower bounds on estimated gain, correlated random calibration uncertainty. |
+| Nonlinear response and saturation (`calibration.nonlinear`) | planned | Planned work item; no audited scope yet. |
+| Drift, temperature and time-dependent calibration (`calibration.drift`) | planned | Planned work item; no audited scope yet. |
+| Instrument transfer functions, bandwidth and sampling (`calibration.transfer`) | planned | Planned work item; no audited scope yet. |
+| Time-zero, triggering and sensor latency (`calibration.timing`) | planned | Planned work item; no audited scope yet. |
+| Sensor position, tilt, orientation and calibration (`calibration.orientation`) | planned | Planned work item; no audited scope yet. |
+| Joint/hierarchical calibration uncertainty (`calibration.joint`) | planned | Planned work item; no audited scope yet. |
+
+## Probability, noise & uncertainty
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Scalar Gaussian objective and Poisson likelihood algebra (`probability.noise`) | L2 · 19 statements | Scalar Gaussian mean-dependent objective, scaling and shared covariance algebra, Poisson point probabilities, recurrence, zero-mean boundary and pooled exposure objective. **Outside this scope:** Gaussian and Poisson distribution normalization and moments, covariance matrices and full correlated likelihood, uncertain calibration probability model. |
+| Decay ODE, attenuation and Poisson mass/moment (`probability.decay`) | L2 · 15 statements | Constant-rate decay differential equation and global differentiable solution uniqueness, cumulative population balance, narrow-beam attenuation ODE and layer composition, Poisson real mass normalization and first raw moment via infinite series. **Outside this scope:** Decay chains, detector transport, dead time and pile-up, formal probability measure and independence model, variance and general moments, Gaussian normalization. |
+| Normalized Gaussian models and moments (`probability.gauss`) | planned | Planned work item; no audited scope yet. |
+| Poisson variance, measures and independent counting (`probability.poisson`) | planned | Planned work item; no audited scope yet. |
+| Full correlated likelihood and covariance matrices (`probability.cov`) | planned | Planned work item; no audited scope yet. |
+| Robust, censored, missing and outlier observations (`probability.robust`) | planned | Planned work item; no audited scope yet. |
+| Complex waveform and spectral likelihoods (`probability.complex`) | planned | Planned work item; no audited scope yet. |
+| Uncertain forward inputs and model discrepancy (`probability.uncertain`) | planned | Planned work item; no audited scope yet. |
+| Calibration, predictive checks and uncertainty validation (`probability.diagnostics`) | planned | Planned work item; no audited scope yet. |
+
+## Inverse problems & identifiability
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Exact observational equivalence and features (`inverse.equiv`) | L2 · 15 statements | observation equivalence, feature identifiability and scalar tolerance sets. **Outside this scope:** statistical likelihood, posterior inference, quantitative resolution and general inverse algorithms. |
+| Linear null spaces and measured features (`inverse.linear-id`) | L2 · 9 statements | Finite linear forward operators, null-space equivalence, affine background invariance and identifiable measured features. **Outside this scope:** quantitative singular values, approximate identifiability, nonlinear and spatial resolution. |
+| Scalar ridge and two-variable quadratic inversion (`inverse.ridge`) | L2 · 17 statements | Finite scalar weighted quadratic and centred ridge minimizer, exact loss gap and squared error certificate, positive-definite two-parameter quadratic minimizer; uniqueness of two-variable minimizer and scalar Gaussian kernel factorization. **Outside this scope:** arbitrary-dimensional solvers, rank deficiency, constrained minimizers, Gaussian posterior normalization and covariance. |
+| Numerical rank, SVD, resolution and approximate identifiability (`inverse.rank`) | planned | Planned work item; no audited scope yet. |
+| Constrained inversion, bounds and NNLS (`inverse.constraints`) | planned | Planned work item; no audited scope yet. |
+| Smoothness, sparsity, TV and structural regularization (`inverse.regularize`) | planned | Planned work item; no audited scope yet. |
+| Gauss-Newton, LM and trust-region methods (`inverse.nonlinear`) | planned | Planned work item; no audited scope yet. |
+| Gradient, quasi-Newton and proximal optimization (`inverse.opt`) | planned | Planned work item; no audited scope yet. |
+| Initialization, multistart and coarse-to-fine solves (`inverse.initial`) | planned | Planned work item; no audited scope yet. |
+| Partial identification, stability and uncertainty sets (`inverse.partial`) | planned | Planned work item; no audited scope yet. |
+| Layer/object/shape, topology and transdimensional inversion (`inverse.objects`) | planned | Planned work item; no audited scope yet. |
+| Fingerprint detection and matched model families (`inverse.fingerprints`) | planned | Planned work item; no audited scope yet. |
+| Sensitivity, optimal survey design and active learning (`inverse.design`) | planned | Planned work item; no audited scope yet. |
+| Joint and coupled multiphysics inversion (`inverse.joint-inverse`) | planned | Planned work item; no audited scope yet. |
+| Time-lapse and dynamic inversion (`inverse.time-lapse`) | planned | Planned work item; no audited scope yet. |
+
+## Field equations & material physics
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Radial potential, DC flux and uniform sphere (`fields.radial`) | L2 · 17 statements | Radial inverse-distance potential derivative and source-free conservative flux, hemispherical DC source normalization and uniqueness of its coefficient, insulating-plane normal derivative, uniform-ball interior Poisson radial source, surface matching and exterior vertical gravity gradient. **Outside this scope:** Full 3D differential-operator correspondence, distributional source and boundary-value uniqueness, integration of arbitrary density, terrain and anisotropy. |
+| Vector/tensor differential operators and integral identities (`fields.vector`) | planned | Planned work item; no audited scope yet. |
+| General Laplace/Poisson boundary and source problems (`fields.pde`) | planned | Planned work item; no audited scope yet. |
+| Green functions, fundamental solutions and distributions (`fields.green`) | planned | Planned work item; no audited scope yet. |
+| Continuum conservation and constitutive laws (`fields.conserve`) | planned | Planned work item; no audited scope yet. |
+| Layered-earth continuity and transfer matrices (`fields.layered`) | planned | Planned work item; no audited scope yet. |
+| Elasticity, stress, strain and wave constitutive laws (`fields.elastic`) | planned | Planned work item; no audited scope yet. |
+| Porosity, saturation and rock-physics mixing laws (`fields.porous`) | planned | Planned work item; no audited scope yet. |
+| Archie/Waxman-Smits and electrical petrophysics (`fields.archie`) | planned | Planned work item; no audited scope yet. |
+| Permittivity mixing, dispersion and effective media (`fields.em-mix`) | planned | Planned work item; no audited scope yet. |
+| Elastic bounds, Gassmann and fluid substitution (`fields.moduli`) | planned | Planned work item; no audited scope yet. |
+| Anisotropic and heterogeneous materials (`fields.anisotropy`) | planned | Planned work item; no audited scope yet. |
+
+## DC resistivity & induced polarization
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Homogeneous four-electrode DC and inverse (`electrical.dc`) | L2 · 11 statements | homogeneous surface point-source law, superposition, reciprocal transfer and algebraic inverse. **Outside this scope:** continuum PDE and point-source boundary derivation, realizability of distance geometry, layered media. |
+| 1D VES and layered DC forward/inverse (`electrical.dc-layers`) | planned | Planned work item; no audited scope yet. |
+| 2D/2.5D ERT and topography (`electrical.ert2`) | planned | Planned work item; no audited scope yet. |
+| 3D ERT, irregular and borehole surveys (`electrical.ert3`) | planned | Planned work item; no audited scope yet. |
+| Anisotropic DC and complex geometries (`electrical.dc-anis`) | planned | Planned work item; no audited scope yet. |
+| Time-domain induced polarization (`electrical.ip-time`) | planned | Planned work item; no audited scope yet. |
+| Spectral IP, complex resistivity and Cole-Cole/Debye (`electrical.ip-spec`) | planned | Planned work item; no audited scope yet. |
+| Self-potential and electrokinetic sources (`electrical.sp`) | planned | Planned work item; no audited scope yet. |
+| Mise-a-la-masse and capacitive resistivity (`electrical.dc-special`) | planned | Planned work item; no audited scope yet. |
+| Electrical time-lapse and monitoring (`electrical.dc-tl`) | planned | Planned work item; no audited scope yet. |
+
+## Gravity & gravity gradiometry
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Exterior uniform sphere and mass ambiguity (`gravity.sphere`) | L2 · 14 statements | assumed uniform exterior sphere law, mass and known-radius density recovery, ambiguity. **Outside this scope:** Newton potential integral derivation, general spatial density models and depth inference. |
+| Slabs, cylinders, prisms, polygons and ellipsoids (`gravity.analytic`) | planned | Planned work item; no audited scope yet. |
+| Spatially varying density and tesseroids (`gravity.density`) | planned | Planned work item; no audited scope yet. |
+| Gravity vector, tensors and gradiometry (`gravity.gradient`) | planned | Planned work item; no audited scope yet. |
+| Tides, drift, latitude, elevation and terrain corrections (`gravity.correct`) | planned | Planned work item; no audited scope yet. |
+| Continuation, regional/residual and equivalent sources (`gravity.continue`) | planned | Planned work item; no audited scope yet. |
+| 2D/3D density, depth, shape and cavity inversion (`gravity.invert`) | planned | Planned work item; no audited scope yet. |
+
+## Magnetics
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Axial dipole and scaled-moment ambiguity (`magnetics.axial`) | L2 · 10 statements | assumed ideal axial dipole law, moment recovery at known distance and scaled-moment identifiability. **Outside this scope:** vector dipole derivation, spatial surveys, distributed magnetization. |
+| Full vector dipole, arbitrary orientations and gradients (`magnetics.vector`) | planned | Planned work item; no audited scope yet. |
+| Prisms, spheres and distributed magnetization (`magnetics.bodies`) | planned | Planned work item; no audited scope yet. |
+| Induced and remanent magnetization, demagnetization (`magnetics.induced`) | planned | Planned work item; no audited scope yet. |
+| Susceptibility, hysteresis, viscosity and frequency (`magnetics.hyst`) | planned | Planned work item; no audited scope yet. |
+| Diurnal/background, orientation and platform corrections (`magnetics.correct`) | planned | Planned work item; no audited scope yet. |
+| TMI, vector/tensor and 3D magnetic inversion (`magnetics.invert`) | planned | Planned work item; no audited scope yet. |
+
+## Seismic & elastic waves
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Ideal head-wave branch and intercept inverse (`seismic.head`) | L2 · 11 statements | assumed two-layer head-wave branch, positive critical factor, algebraic depth and branch intersection. **Outside this scope:** Snell-law ray derivation, minimum admissible head-wave offset, multilayer first-arrival selection. |
+| Snell geometry and two-layer minimum-time rays (`seismic.rays`) | L2 · 18 statements | Positive critical direction, Snell horizontal slowness, upper-leg geometry, projection inequality and attained global minimum among broken paths along a planar interface, admissible head-wave offset and crossover, correspondence to existing ideal head-wave branch. **Outside this scope:** General eikonal derivation, rays not in this broken-path family, multilayer/dipping interfaces, full wave equations and mode conversion. |
+| Multilayer, dipping and anisotropic first arrivals (`seismic.multi`) | planned | Planned work item; no audited scope yet. |
+| Probabilistic first-arrival and phase picking (`seismic.pick`) | planned | Planned work item; no audited scope yet. |
+| Ray/eikonal travel-time tomography (`seismic.tomography`) | planned | Planned work item; no audited scope yet. |
+| Reflection, transmission, AVO and mode conversion (`seismic.reflection`) | planned | Planned work item; no audited scope yet. |
+| NMO, stacking, migration and diffraction imaging (`seismic.imaging`) | planned | Planned work item; no audited scope yet. |
+| Acoustic/elastic wave propagation and attenuation (`seismic.wave`) | planned | Planned work item; no audited scope yet. |
+| Full waveform inversion and source estimation (`seismic.fwi`) | planned | Planned work item; no audited scope yet. |
+| Rayleigh/Love dispersion, MASW/SASW/ReMi (`seismic.surface`) | planned | Planned work item; no audited scope yet. |
+| Ambient noise, SPAC and HVSR (`seismic.ambient`) | planned | Planned work item; no audited scope yet. |
+| Downhole, crosshole, VSP and DAS (`seismic.borehole`) | planned | Planned work item; no audited scope yet. |
+| Seismoelectric and coupled-wave methods (`seismic.coupled`) | planned | Planned work item; no audited scope yet. |
+
+## GPR & electromagnetic methods
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Ideal zero-offset GPR time and depth inverse (`em.gpr`) | L2 · 11 statements | assumed zero-offset travel-time law, calibrated inverse, timing ambiguity and differential depth. **Outside this scope:** Maxwell wave derivation, finite offsets, dispersion and antenna response. |
+| Lossless plane waves and normal-incidence interface (`em.plane`) | L2 · 18 statements | Actual first derivatives of arbitrary differentiable forward transverse plane waves satisfying the reduced lossless Faraday and Ampere-Maxwell equations, dispersion/impedance, unique normal-incidence electric coefficients, power conservation, GPR timing and axial dipole potential derivative. **Outside this scope:** Unrestricted vector Maxwell PDEs, source distributions, reflected wave derivative proof, conductive/dispersive media, full vector dipole field, antenna response and numerical solvers. |
+| Full vector Maxwell equations, sources and boundaries (`em.maxwell`) | planned | Planned work item; no audited scope yet. |
+| Conductive and dispersive wave propagation (`em.lossy`) | planned | Planned work item; no audited scope yet. |
+| GPR finite-offset hyperbolas, CMP and layers (`em.gpr-offset`) | planned | Planned work item; no audited scope yet. |
+| Antenna coupling, direct/air wave and time-zero removal (`em.gpr-antenna`) | planned | Planned work item; no audited scope yet. |
+| GPR migration, deconvolution and permittivity imaging (`em.gpr-image`) | planned | Planned work item; no audited scope yet. |
+| FDEM / Slingram low-induction and full models (`em.fdem`) | planned | Planned work item; no audited scope yet. |
+| FDEM height, tilt, phase and coil geometries (`em.fdem-geometry`) | planned | Planned work item; no audited scope yet. |
+| TEM layered earth, loops and arbitrary waveforms (`em.tem`) | planned | Planned work item; no audited scope yet. |
+| 2D/3D EM, airborne and borehole models (`em.em3`) | planned | Planned work item; no audited scope yet. |
+| MT/AMT, impedance and apparent resistivity (`em.mt`) | planned | Planned work item; no audited scope yet. |
+| VLF, RMT, CSAMT and controlled-source EM (`em.vlf`) | planned | Planned work item; no audited scope yet. |
+| Joint conductivity, susceptibility and permittivity inversion (`em.em-joint`) | planned | Planned work item; no audited scope yet. |
+
+## Radiometrics & particle methods
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Decay, half-life and ideal count-mean inverse (`radiometry.rates`) | L2 · 16 statements | constant-rate decay formula, half-life, rate recovery and ideal count-mean identifiability. **Outside this scope:** decay ODE derivation and uniqueness, Poisson distribution, detector transport, dead time. |
+| Decay chains, equilibrium and abundance/activity (`radiometry.chains`) | planned | Planned work item; no audited scope yet. |
+| Photon transport, scattering and attenuation buildup (`radiometry.transport`) | planned | Planned work item; no audited scope yet. |
+| Energy calibration, resolution, efficiency and dead time (`radiometry.detector`) | planned | Planned work item; no audited scope yet. |
+| Gamma spectra, peak fitting and K/eU/eTh unmixing (`radiometry.spectra`) | planned | Planned work item; no audited scope yet. |
+| Airborne height, terrain, water/snow and radon corrections (`radiometry.airborne`) | planned | Planned work item; no audited scope yet. |
+| Full-spectrum inversion and spatial radiometric surveys (`radiometry.spectral-inverse`) | planned | Planned work item; no audited scope yet. |
+| Gamma-gamma, neutron, activation and cosmic-neutron methods (`radiometry.nuclear`) | planned | Planned work item; no audited scope yet. |
+| Muon transmission and density imaging (`radiometry.muon`) | planned | Planned work item; no audited scope yet. |
+
+## NMR, hydrology, thermal & geotechnical
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Surface/borehole NMR, Bloch and relaxation (`other.nmr`) | planned | Planned work item; no audited scope yet. |
+| NMR coil sensitivity and multiexponential inversion (`other.nmr-inv`) | planned | Planned work item; no audited scope yet. |
+| Darcy flow, Richards equation and hydraulic properties (`other.hydro`) | planned | Planned work item; no audited scope yet. |
+| Advection, diffusion, tracers and reactive transport (`other.tracer`) | planned | Planned work item; no audited scope yet. |
+| Heat conduction, advection, temperature and geothermal (`other.thermal`) | planned | Planned work item; no audited scope yet. |
+| Freeze-thaw, thermal monitoring and borehole/DTS (`other.freeze`) | planned | Planned work item; no audited scope yet. |
+| Geomechanics, rock stress, poroelasticity and consolidation (`other.geotech`) | planned | Planned work item; no audited scope yet. |
+| Slope/fracture and coupled THMC models (`other.slope`) | planned | Planned work item; no audited scope yet. |
+| Borehole logs, geometry, fluid and formation properties (`other.borehole`) | planned | Planned work item; no audited scope yet. |
+| GNSS, InSAR, LiDAR, tilt and strain (`other.geodesy`) | planned | Planned work item; no audited scope yet. |
+| Acoustic, ultrasonic, sonar and related sensing (`other.acoustic`) | planned | Planned work item; no audited scope yet. |
+| Optical, hyperspectral and microwave observations (`other.remote`) | planned | Planned work item; no audited scope yet. |
+
+## Signals, transforms & deconvolution
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Discrete convolution, adjoint and boundary conventions (`signals.conv`) | planned | Planned work item; no audited scope yet. |
+| DFT/FFT normalization, inverse and Parseval (`signals.dft`) | planned | Planned work item; no audited scope yet. |
+| NUFFT, Lomb-Scargle and irregular sampling (`signals.nonuniform`) | planned | Planned work item; no audited scope yet. |
+| STFT, wavelets and time-frequency analysis (`signals.tf`) | planned | Planned work item; no audited scope yet. |
+| FIR/IIR, dewow, filters and stable transfer functions (`signals.filter`) | planned | Planned work item; no audited scope yet. |
+| Correlation, matched filters and delay estimation (`signals.corr`) | planned | Planned work item; no audited scope yet. |
+| Interpolation, resampling, anti-aliasing and gaps (`signals.resample`) | planned | Planned work item; no audited scope yet. |
+| Wiener, Tikhonov, sparse and blind deconvolution (`signals.deconv`) | planned | Planned work item; no audited scope yet. |
+| PCA/SVD, low-rank and background removal (`signals.svd`) | planned | Planned work item; no audited scope yet. |
+| Peak, edge, change-point and waveform detection (`signals.picking`) | planned | Planned work item; no audited scope yet. |
+| Frequency-wavenumber and polarization analysis (`signals.fk`) | planned | Planned work item; no audited scope yet. |
+| Reproducible processing graph and raw-data provenance (`signals.provenance`) | planned | Planned work item; no audited scope yet. |
+
+## Numerical algorithms & certified solvers
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Exact rational scalar solve and ridge reference (`numerical.rational`) | L3 · 21 statements | Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection. **Outside this scope:** binary floating-point error, native correspondence, resource complexity, full mapping of list ridge to the real finite-index model, general matrix inversion. |
+| Exact rational bisection and root error (`numerical.bisect`) | L3 · 14 statements | Executable rational sign-bracket bisection with validity, width contraction, retention and midpoint error for an existing rational root of a strictly increasing exact oracle. **Outside this scope:** existence of rational or real roots from sign brackets alone, interval-certified transcendental evaluation, finite precision, native execution. |
+| Interval arithmetic and transcendental enclosures (`numerical.interval`) | planned | Planned work item; no audited scope yet. |
+| Certified numerical quadrature and integration error (`numerical.quad`) | planned | Planned work item; no audited scope yet. |
+| Bessel, Hankel, Legendre and special functions (`numerical.special`) | planned | Planned work item; no audited scope yet. |
+| General dense/sparse linear system solvers (`numerical.linear`) | planned | Planned work item; no audited scope yet. |
+| Residual, conditioning and a posteriori error bounds (`numerical.residual`) | planned | Planned work item; no audited scope yet. |
+| Matrix-free CG, GMRES, MINRES and preconditioning (`numerical.krylov`) | planned | Planned work item; no audited scope yet. |
+| Grids, meshes, interpolation and boundary conditions (`numerical.grid`) | planned | Planned work item; no audited scope yet. |
+| Discrete gradients, divergence, curl and conservation (`numerical.diff`) | planned | Planned work item; no audited scope yet. |
+| Finite differences and FDTD (`numerical.fd`) | planned | Planned work item; no audited scope yet. |
+| Finite volume methods and conservative fluxes (`numerical.fv`) | planned | Planned work item; no audited scope yet. |
+| Finite elements and variational discretization (`numerical.fem`) | planned | Planned work item; no audited scope yet. |
+| Boundary elements and integral operators (`numerical.bem`) | planned | Planned work item; no audited scope yet. |
+| ODE time integration and stability (`numerical.ode`) | planned | Planned work item; no audited scope yet. |
+| PDE stability, consistency and convergence (`numerical.pde`) | planned | Planned work item; no audited scope yet. |
+| Adaptive discretization and multigrid (`numerical.adaptive`) | planned | Planned work item; no audited scope yet. |
+| Discrete adjoints, sensitivities and implicit differentiation (`numerical.adjoint`) | planned | Planned work item; no audited scope yet. |
+| Reference/native numerical error composition (`numerical.errors`) | planned | Planned work item; no audited scope yet. |
+
+## Axiom-family integration & spatial inference
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| AxiomAD differentiation and gradient correspondence (`bayes.ad`) | planned | Planned work item; no audited scope yet. |
+| AxiomInfer HMC/NUTS/RMHMC, SMC and VI integration (`bayes.infer`) | planned | Planned work item; no audited scope yet. |
+| Posterior, MAP, Laplace and model comparison (`bayes.posterior`) | planned | Planned work item; no audited scope yet. |
+| AxiomGP spatial priors, kernels and kriging (`bayes.gp`) | planned | Planned work item; no audited scope yet. |
+| Random fields, SPDEs and stochastic geology (`bayes.random`) | planned | Planned work item; no audited scope yet. |
+| Filtering/smoothing and dynamic/ensemble inference (`bayes.filter`) | planned | Planned work item; no audited scope yet. |
+| Transdimensional layers, objects and model uncertainty (`bayes.transdim`) | planned | Planned work item; no audited scope yet. |
+| Hierarchical and joint calibration inference (`bayes.hier`) | planned | Planned work item; no audited scope yet. |
+| Posterior predictive, resolution and uncertainty propagation (`bayes.uq`) | planned | Planned work item; no audited scope yet. |
+| Surrogates, multifidelity and probabilistic numerics (`bayes.surrogate`) | planned | Planned work item; no audited scope yet. |
+
+## GeoInverseDB, reference evidence & validation
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Analytical and independent synthetic fixtures (`validation.analytic`) | planned | Planned work item; no audited scope yet. |
+| Worked textbook cases with provenance (`validation.textbook`) | planned | Planned work item; no audited scope yet. |
+| Mandatory non-identifiable benchmark families (`validation.nonid`) | planned | Planned work item; no audited scope yet. |
+| Calibration, noise, missing and adversarial datasets (`validation.noise`) | planned | Planned work item; no audited scope yet. |
+| Field datasets, licenses, metadata and ground truth (`validation.field`) | planned | Planned work item; no audited scope yet. |
+| Independent comparisons with existing solvers (`validation.cross`) | planned | Planned work item; no audited scope yet. |
+| Simulation-based calibration and coverage (`validation.sbc`) | planned | Planned work item; no audited scope yet. |
+| Scaling, memory and reproducible performance benchmarks (`validation.perf`) | planned | Planned work item; no audited scope yet. |
+| Proof inventory, audit receipts and scope regression gates (`validation.audit`) | planned | Planned work item; no audited scope yet. |
+
+## Native implementation & public interfaces
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Rust kernels and typed physical APIs (`native.rust`) | planned | Planned work item; no audited scope yet. |
+| Reference/native correspondence (`native.refinement`) | planned | Planned work item; no audited scope yet. |
+| IEEE floating-point and special-function bounds (`native.float`) | planned | Planned work item; no audited scope yet. |
+| Parallel, streaming and deterministic reductions (`native.parallel`) | planned | Planned work item; no audited scope yet. |
+| Sparse data/mesh operators and memory efficiency (`native.sparse`) | planned | Planned work item; no audited scope yet. |
+| GPU kernels and correspondence (`native.gpu`) | planned | Planned work item; no audited scope yet. |
+| Scientific formats, units and survey/mesh interchange (`native.io`) | planned | Planned work item; no audited scope yet. |
+| Python APIs, NumPy/xarray and Pint interop (`native.python`) | planned | Planned work item; no audited scope yet. |
+| Axiom-family versioning and stable interoperability (`native.interop`) | planned | Planned work item; no audited scope yet. |
+| Packaging, documentation and examples (`native.packaging`) | planned | Planned work item; no audited scope yet. |
+
+## AxiomGeo Studio & scientific exploration
+
+| Item | Status | Scope / remaining obligations |
+|---|---|---|
+| Signal, spectral and dispersion exploration (`studio.signals`) | planned | Planned work item; no audited scope yet. |
+| Maps, profiles, survey geometry and topography (`studio.maps`) | planned | Planned work item; no audited scope yet. |
+| Linked sections, drillholes and 2D/3D models (`studio.sections`) | planned | Planned work item; no audited scope yet. |
+| Uncertainty, residuals, sensitivity and resolution views (`studio.uncert`) | planned | Planned work item; no audited scope yet. |
+| Interactive inversion, convergence and model editing (`studio.live`) | planned | Planned work item; no audited scope yet. |
+| Survey design and time-lapse dashboards (`studio.design`) | planned | Planned work item; no audited scope yet. |
+| Offline/interactive WebGPU/WASM and native backend (`studio.webgpu`) | planned | Planned work item; no audited scope yet. |
+| Reproducible visual exports and reporting (`studio.export`) | planned | Planned work item; no audited scope yet. |

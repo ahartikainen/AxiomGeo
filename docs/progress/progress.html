@@ -1,0 +1,652 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AxiomGeo progress</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8fafc;--panel:#fff;--fg:#0f172a;--muted:#475569;--line:#cbd5e1;--accent:#2563eb} @media(prefers-color-scheme:dark){:root{--bg:#0b1220;--panel:#151e30;--fg:#e2e8f0;--muted:#a9b7cb;--line:#334155;--accent:#93c5fd}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px}h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.muted{color:var(--muted)}a{color:var(--accent)}.legend,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.legend span{display:inline-flex;align-items:center;gap:6px;font-size:13px}.dot{display:inline-grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-weight:700;font-size:14px}.filters input,.filters select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}.filters input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:16px;align-items:start}.section{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}summary{cursor:pointer;display:flex;align-items:center;gap:9px;list-style:none}summary::after{content:'+';margin-left:auto;color:var(--muted)}details[open] summary::after{content:'−'}summary::-webkit-details-marker{display:none}.details{padding-left:38px;font-size:14px;color:var(--muted)}code{overflow-wrap:anywhere;font-size:12px}[hidden]{display:none!important}.count{font-size:13px;font-weight:400;color:var(--muted)}footer{margin-top:24px;font-size:13px;color:var(--muted)}
+</style></head><body><main>
+<h1>AxiomGeo · verification map</h1>
+<p>195 scoped work items · 22 audited groups · 319 statements in last successful audit</p>
+<p class="muted"><a href="https://github.com/ahartikainen/AxiomGeo/actions/runs/49469645888">Audit 49469645888 · 633f6ab · 61 fixtures · 8 gate tests</a></p>
+<p class="muted">Levels refer to restricted audited scopes, not whole methods or current-HEAD certification. Click any item for scope and remaining work.</p>
+<div class="legend">
+<span><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span> Planned (173)</span>
+<span><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span> Awaiting audit (0)</span>
+<span><span class="dot" style="background:#64748b;color:#ffffff" title="L0 Specification" aria-label="L0 Specification">0</span> L0 Specification (0)</span>
+<span><span class="dot" style="background:#805ad5;color:#ffffff" title="L1 Checked properties" aria-label="L1 Checked properties">1</span> L1 Checked properties (0)</span>
+<span><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span> L2 Scoped correctness (20)</span>
+<span><span class="dot" style="background:#d97706;color:#ffffff" title="L3 Verified reference" aria-label="L3 Verified reference">3</span> L3 Verified reference (2)</span>
+<span><span class="dot" style="background:#15803d;color:#ffffff" title="L4 Native + error guarantees" aria-label="L4 Native + error guarantees">4</span> L4 Native + error guarantees (0)</span>
+</div><div class="filters"><label for="search">Find task</label><input id="search" type="search" placeholder="e.g. Maxwell, calibration, FEM"><label for="level">Status</label><select id="level"><option value="all">All levels</option>
+<option value="planned">Planned</option>
+<option value="pending">Awaiting audit</option>
+<option value="L0">L0 Specification</option>
+<option value="L1">L1 Checked properties</option>
+<option value="L2">L2 Scoped correctness</option>
+<option value="L3">L3 Verified reference</option>
+<option value="L4">L4 Native + error guarantees</option>
+</select><span id="visible" aria-live="polite"></span></div><div class="grid">
+<section class="section"><h2>Quantities, geometry &amp; data <span class="count">(11)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>SI dimensions and linear/affine units</span></summary><div class="details"><p><code>foundations.units</code> · L2 · 31 statements</p>
+<p><strong>Scope:</strong> dimension algebra, linear and affine conversions, semantic tags and dimension identities</p><p><strong>Outside scope:</strong> affine point/vector type separation, general dimensioned calculus and typed method execution</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Absolute quantities and increments</span></summary><div class="details"><p><code>foundations.points</code> · L2 · 5 statements</p>
+<p><strong>Scope:</strong> Separate absolute coordinates and increments, reversible affine units and offset-free differences</p><p><strong>Outside scope:</strong> rational dimensions, logarithmic units and dimensioned differential operators</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Points, vectors, tensors and rigid frames</span></summary><div class="details"><p><code>foundations.geometry</code> · L2 · 25 statements</p>
+<p><strong>Scope:</strong> Typed 3D points/vectors, dot products, Euclidean distance, tensor transpose and adjoint, inverse and composition of certified rigid frames; concrete checked z-axis quarter-turn</p><p><strong>Outside scope:</strong> general rotation construction, geodetic CRS, uncertainty in frames, dimensional tensor calculus</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Indexed surveys and electrode geometry</span></summary><div class="details"><p><code>foundations.survey</code> · L2 · 8 statements</p>
+<p><strong>Scope:</strong> Independent indexed sources and receivers, realizable separated four-electrode geometry, ideal DC invariance and reciprocal layouts, difference channels</p><p><strong>Outside scope:</strong> topography and non-planar DC boundaries, nonzero geometric coefficients, borehole trajectories, arbitrary sensor response</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Rational powers and logarithmic units</span></summary><div class="details"><p><code>foundations.rational-units</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Dimensioned differentiation, integration and Jacobians</span></summary><div class="details"><p><code>foundations.dim-calculus</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Geodetic CRS, map projections and general rotations</span></summary><div class="details"><p><code>foundations.crs</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Terrain, borehole trajectories and irregular geometry</span></summary><div class="details"><p><code>foundations.terrain</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Typed observations, masks, covariance and provenance</span></summary><div class="details"><p><code>foundations.data</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>General source/receiver observation operators</span></summary><div class="details"><p><code>foundations.survey-ops</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Time synchronization, coordinate and clock uncertainty</span></summary><div class="details"><p><code>foundations.time</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Calibration &amp; measurement <span class="count">(8)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Affine calibration and two standards</span></summary><div class="details"><p><code>calibration.affine</code> · L2 · 12 statements</p>
+<p><strong>Scope:</strong> invertible affine sensors, two-standard fitting and exact error propagation</p><p><strong>Outside scope:</strong> nonlinear sensors, uncertain calibration distributions and instrument-specific models</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Deterministic gain/bias error envelope</span></summary><div class="details"><p><code>calibration.bounds</code> · L2 · 2 statements</p>
+<p><strong>Scope:</strong> Exact correction error and deterministic absolute error envelope with uncertain gain and bias</p><p><strong>Outside scope:</strong> probability distributions of calibration parameters, lower bounds on estimated gain, correlated random calibration uncertainty</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Nonlinear response and saturation</span></summary><div class="details"><p><code>calibration.nonlinear</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Drift, temperature and time-dependent calibration</span></summary><div class="details"><p><code>calibration.drift</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Instrument transfer functions, bandwidth and sampling</span></summary><div class="details"><p><code>calibration.transfer</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Time-zero, triggering and sensor latency</span></summary><div class="details"><p><code>calibration.timing</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Sensor position, tilt, orientation and calibration</span></summary><div class="details"><p><code>calibration.orientation</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Joint/hierarchical calibration uncertainty</span></summary><div class="details"><p><code>calibration.joint</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Probability, noise &amp; uncertainty <span class="count">(9)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Scalar Gaussian objective and Poisson likelihood algebra</span></summary><div class="details"><p><code>probability.noise</code> · L2 · 19 statements</p>
+<p><strong>Scope:</strong> Scalar Gaussian mean-dependent objective, scaling and shared covariance algebra, Poisson point probabilities, recurrence, zero-mean boundary and pooled exposure objective</p><p><strong>Outside scope:</strong> Gaussian and Poisson distribution normalization and moments, covariance matrices and full correlated likelihood, uncertain calibration probability model</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Decay ODE, attenuation and Poisson mass/moment</span></summary><div class="details"><p><code>probability.decay</code> · L2 · 15 statements</p>
+<p><strong>Scope:</strong> Constant-rate decay differential equation and global differentiable solution uniqueness, cumulative population balance, narrow-beam attenuation ODE and layer composition, Poisson real mass normalization and first raw moment via infinite series</p><p><strong>Outside scope:</strong> Decay chains, detector transport, dead time and pile-up, formal probability measure and independence model, variance and general moments, Gaussian normalization</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Normalized Gaussian models and moments</span></summary><div class="details"><p><code>probability.gauss</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Poisson variance, measures and independent counting</span></summary><div class="details"><p><code>probability.poisson</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Full correlated likelihood and covariance matrices</span></summary><div class="details"><p><code>probability.cov</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Robust, censored, missing and outlier observations</span></summary><div class="details"><p><code>probability.robust</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Complex waveform and spectral likelihoods</span></summary><div class="details"><p><code>probability.complex</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Uncertain forward inputs and model discrepancy</span></summary><div class="details"><p><code>probability.uncertain</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Calibration, predictive checks and uncertainty validation</span></summary><div class="details"><p><code>probability.diagnostics</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Inverse problems &amp; identifiability <span class="count">(15)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Exact observational equivalence and features</span></summary><div class="details"><p><code>inverse.equiv</code> · L2 · 15 statements</p>
+<p><strong>Scope:</strong> observation equivalence, feature identifiability and scalar tolerance sets</p><p><strong>Outside scope:</strong> statistical likelihood, posterior inference, quantitative resolution and general inverse algorithms</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Linear null spaces and measured features</span></summary><div class="details"><p><code>inverse.linear-id</code> · L2 · 9 statements</p>
+<p><strong>Scope:</strong> Finite linear forward operators, null-space equivalence, affine background invariance and identifiable measured features</p><p><strong>Outside scope:</strong> quantitative singular values, approximate identifiability, nonlinear and spatial resolution</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Scalar ridge and two-variable quadratic inversion</span></summary><div class="details"><p><code>inverse.ridge</code> · L2 · 17 statements</p>
+<p><strong>Scope:</strong> Finite scalar weighted quadratic and centred ridge minimizer, exact loss gap and squared error certificate, positive-definite two-parameter quadratic minimizer; uniqueness of two-variable minimizer and scalar Gaussian kernel factorization</p><p><strong>Outside scope:</strong> arbitrary-dimensional solvers, rank deficiency, constrained minimizers, Gaussian posterior normalization and covariance</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Numerical rank, SVD, resolution and approximate identifiability</span></summary><div class="details"><p><code>inverse.rank</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Constrained inversion, bounds and NNLS</span></summary><div class="details"><p><code>inverse.constraints</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Smoothness, sparsity, TV and structural regularization</span></summary><div class="details"><p><code>inverse.regularize</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Gauss-Newton, LM and trust-region methods</span></summary><div class="details"><p><code>inverse.nonlinear</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Gradient, quasi-Newton and proximal optimization</span></summary><div class="details"><p><code>inverse.opt</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Initialization, multistart and coarse-to-fine solves</span></summary><div class="details"><p><code>inverse.initial</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Partial identification, stability and uncertainty sets</span></summary><div class="details"><p><code>inverse.partial</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Layer/object/shape, topology and transdimensional inversion</span></summary><div class="details"><p><code>inverse.objects</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Fingerprint detection and matched model families</span></summary><div class="details"><p><code>inverse.fingerprints</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Sensitivity, optimal survey design and active learning</span></summary><div class="details"><p><code>inverse.design</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Joint and coupled multiphysics inversion</span></summary><div class="details"><p><code>inverse.joint-inverse</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Time-lapse and dynamic inversion</span></summary><div class="details"><p><code>inverse.time-lapse</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Field equations &amp; material physics <span class="count">(12)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Radial potential, DC flux and uniform sphere</span></summary><div class="details"><p><code>fields.radial</code> · L2 · 17 statements</p>
+<p><strong>Scope:</strong> Radial inverse-distance potential derivative and source-free conservative flux, hemispherical DC source normalization and uniqueness of its coefficient, insulating-plane normal derivative, uniform-ball interior Poisson radial source, surface matching and exterior vertical gravity gradient</p><p><strong>Outside scope:</strong> Full 3D differential-operator correspondence, distributional source and boundary-value uniqueness, integration of arbitrary density, terrain and anisotropy</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Vector/tensor differential operators and integral identities</span></summary><div class="details"><p><code>fields.vector</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>General Laplace/Poisson boundary and source problems</span></summary><div class="details"><p><code>fields.pde</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Green functions, fundamental solutions and distributions</span></summary><div class="details"><p><code>fields.green</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Continuum conservation and constitutive laws</span></summary><div class="details"><p><code>fields.conserve</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Layered-earth continuity and transfer matrices</span></summary><div class="details"><p><code>fields.layered</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Elasticity, stress, strain and wave constitutive laws</span></summary><div class="details"><p><code>fields.elastic</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Porosity, saturation and rock-physics mixing laws</span></summary><div class="details"><p><code>fields.porous</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Archie/Waxman-Smits and electrical petrophysics</span></summary><div class="details"><p><code>fields.archie</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Permittivity mixing, dispersion and effective media</span></summary><div class="details"><p><code>fields.em-mix</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Elastic bounds, Gassmann and fluid substitution</span></summary><div class="details"><p><code>fields.moduli</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Anisotropic and heterogeneous materials</span></summary><div class="details"><p><code>fields.anisotropy</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>DC resistivity &amp; induced polarization <span class="count">(10)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Homogeneous four-electrode DC and inverse</span></summary><div class="details"><p><code>electrical.dc</code> · L2 · 11 statements</p>
+<p><strong>Scope:</strong> homogeneous surface point-source law, superposition, reciprocal transfer and algebraic inverse</p><p><strong>Outside scope:</strong> continuum PDE and point-source boundary derivation, realizability of distance geometry, layered media</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>1D VES and layered DC forward/inverse</span></summary><div class="details"><p><code>electrical.dc-layers</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>2D/2.5D ERT and topography</span></summary><div class="details"><p><code>electrical.ert2</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>3D ERT, irregular and borehole surveys</span></summary><div class="details"><p><code>electrical.ert3</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Anisotropic DC and complex geometries</span></summary><div class="details"><p><code>electrical.dc-anis</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Time-domain induced polarization</span></summary><div class="details"><p><code>electrical.ip-time</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Spectral IP, complex resistivity and Cole-Cole/Debye</span></summary><div class="details"><p><code>electrical.ip-spec</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Self-potential and electrokinetic sources</span></summary><div class="details"><p><code>electrical.sp</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Mise-a-la-masse and capacitive resistivity</span></summary><div class="details"><p><code>electrical.dc-special</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Electrical time-lapse and monitoring</span></summary><div class="details"><p><code>electrical.dc-tl</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Gravity &amp; gravity gradiometry <span class="count">(7)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Exterior uniform sphere and mass ambiguity</span></summary><div class="details"><p><code>gravity.sphere</code> · L2 · 14 statements</p>
+<p><strong>Scope:</strong> assumed uniform exterior sphere law, mass and known-radius density recovery, ambiguity</p><p><strong>Outside scope:</strong> Newton potential integral derivation, general spatial density models and depth inference</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Slabs, cylinders, prisms, polygons and ellipsoids</span></summary><div class="details"><p><code>gravity.analytic</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Spatially varying density and tesseroids</span></summary><div class="details"><p><code>gravity.density</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Gravity vector, tensors and gradiometry</span></summary><div class="details"><p><code>gravity.gradient</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Tides, drift, latitude, elevation and terrain corrections</span></summary><div class="details"><p><code>gravity.correct</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Continuation, regional/residual and equivalent sources</span></summary><div class="details"><p><code>gravity.continue</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>2D/3D density, depth, shape and cavity inversion</span></summary><div class="details"><p><code>gravity.invert</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Magnetics <span class="count">(7)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Axial dipole and scaled-moment ambiguity</span></summary><div class="details"><p><code>magnetics.axial</code> · L2 · 10 statements</p>
+<p><strong>Scope:</strong> assumed ideal axial dipole law, moment recovery at known distance and scaled-moment identifiability</p><p><strong>Outside scope:</strong> vector dipole derivation, spatial surveys, distributed magnetization</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Full vector dipole, arbitrary orientations and gradients</span></summary><div class="details"><p><code>magnetics.vector</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Prisms, spheres and distributed magnetization</span></summary><div class="details"><p><code>magnetics.bodies</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Induced and remanent magnetization, demagnetization</span></summary><div class="details"><p><code>magnetics.induced</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Susceptibility, hysteresis, viscosity and frequency</span></summary><div class="details"><p><code>magnetics.hyst</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Diurnal/background, orientation and platform corrections</span></summary><div class="details"><p><code>magnetics.correct</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>TMI, vector/tensor and 3D magnetic inversion</span></summary><div class="details"><p><code>magnetics.invert</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Seismic &amp; elastic waves <span class="count">(13)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Ideal head-wave branch and intercept inverse</span></summary><div class="details"><p><code>seismic.head</code> · L2 · 11 statements</p>
+<p><strong>Scope:</strong> assumed two-layer head-wave branch, positive critical factor, algebraic depth and branch intersection</p><p><strong>Outside scope:</strong> Snell-law ray derivation, minimum admissible head-wave offset, multilayer first-arrival selection</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Snell geometry and two-layer minimum-time rays</span></summary><div class="details"><p><code>seismic.rays</code> · L2 · 18 statements</p>
+<p><strong>Scope:</strong> Positive critical direction, Snell horizontal slowness, upper-leg geometry, projection inequality and attained global minimum among broken paths along a planar interface, admissible head-wave offset and crossover, correspondence to existing ideal head-wave branch</p><p><strong>Outside scope:</strong> General eikonal derivation, rays not in this broken-path family, multilayer/dipping interfaces, full wave equations and mode conversion</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Multilayer, dipping and anisotropic first arrivals</span></summary><div class="details"><p><code>seismic.multi</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Probabilistic first-arrival and phase picking</span></summary><div class="details"><p><code>seismic.pick</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Ray/eikonal travel-time tomography</span></summary><div class="details"><p><code>seismic.tomography</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Reflection, transmission, AVO and mode conversion</span></summary><div class="details"><p><code>seismic.reflection</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>NMO, stacking, migration and diffraction imaging</span></summary><div class="details"><p><code>seismic.imaging</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Acoustic/elastic wave propagation and attenuation</span></summary><div class="details"><p><code>seismic.wave</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Full waveform inversion and source estimation</span></summary><div class="details"><p><code>seismic.fwi</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Rayleigh/Love dispersion, MASW/SASW/ReMi</span></summary><div class="details"><p><code>seismic.surface</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Ambient noise, SPAC and HVSR</span></summary><div class="details"><p><code>seismic.ambient</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Downhole, crosshole, VSP and DAS</span></summary><div class="details"><p><code>seismic.borehole</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Seismoelectric and coupled-wave methods</span></summary><div class="details"><p><code>seismic.coupled</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>GPR &amp; electromagnetic methods <span class="count">(14)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Ideal zero-offset GPR time and depth inverse</span></summary><div class="details"><p><code>em.gpr</code> · L2 · 11 statements</p>
+<p><strong>Scope:</strong> assumed zero-offset travel-time law, calibrated inverse, timing ambiguity and differential depth</p><p><strong>Outside scope:</strong> Maxwell wave derivation, finite offsets, dispersion and antenna response</p>
+</div></details>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Lossless plane waves and normal-incidence interface</span></summary><div class="details"><p><code>em.plane</code> · L2 · 18 statements</p>
+<p><strong>Scope:</strong> Actual first derivatives of arbitrary differentiable forward transverse plane waves satisfying the reduced lossless Faraday and Ampere-Maxwell equations, dispersion/impedance, unique normal-incidence electric coefficients, power conservation, GPR timing and axial dipole potential derivative</p><p><strong>Outside scope:</strong> Unrestricted vector Maxwell PDEs, source distributions, reflected wave derivative proof, conductive/dispersive media, full vector dipole field, antenna response and numerical solvers</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Full vector Maxwell equations, sources and boundaries</span></summary><div class="details"><p><code>em.maxwell</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Conductive and dispersive wave propagation</span></summary><div class="details"><p><code>em.lossy</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>GPR finite-offset hyperbolas, CMP and layers</span></summary><div class="details"><p><code>em.gpr-offset</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Antenna coupling, direct/air wave and time-zero removal</span></summary><div class="details"><p><code>em.gpr-antenna</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>GPR migration, deconvolution and permittivity imaging</span></summary><div class="details"><p><code>em.gpr-image</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>FDEM / Slingram low-induction and full models</span></summary><div class="details"><p><code>em.fdem</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>FDEM height, tilt, phase and coil geometries</span></summary><div class="details"><p><code>em.fdem-geometry</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>TEM layered earth, loops and arbitrary waveforms</span></summary><div class="details"><p><code>em.tem</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>2D/3D EM, airborne and borehole models</span></summary><div class="details"><p><code>em.em3</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>MT/AMT, impedance and apparent resistivity</span></summary><div class="details"><p><code>em.mt</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>VLF, RMT, CSAMT and controlled-source EM</span></summary><div class="details"><p><code>em.vlf</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Joint conductivity, susceptibility and permittivity inversion</span></summary><div class="details"><p><code>em.em-joint</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Radiometrics &amp; particle methods <span class="count">(9)</span></h2>
+<details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Decay, half-life and ideal count-mean inverse</span></summary><div class="details"><p><code>radiometry.rates</code> · L2 · 16 statements</p>
+<p><strong>Scope:</strong> constant-rate decay formula, half-life, rate recovery and ideal count-mean identifiability</p><p><strong>Outside scope:</strong> decay ODE derivation and uniqueness, Poisson distribution, detector transport, dead time</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Decay chains, equilibrium and abundance/activity</span></summary><div class="details"><p><code>radiometry.chains</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Photon transport, scattering and attenuation buildup</span></summary><div class="details"><p><code>radiometry.transport</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Energy calibration, resolution, efficiency and dead time</span></summary><div class="details"><p><code>radiometry.detector</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Gamma spectra, peak fitting and K/eU/eTh unmixing</span></summary><div class="details"><p><code>radiometry.spectra</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Airborne height, terrain, water/snow and radon corrections</span></summary><div class="details"><p><code>radiometry.airborne</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Full-spectrum inversion and spatial radiometric surveys</span></summary><div class="details"><p><code>radiometry.spectral-inverse</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Gamma-gamma, neutron, activation and cosmic-neutron methods</span></summary><div class="details"><p><code>radiometry.nuclear</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Muon transmission and density imaging</span></summary><div class="details"><p><code>radiometry.muon</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>NMR, hydrology, thermal &amp; geotechnical <span class="count">(12)</span></h2>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Surface/borehole NMR, Bloch and relaxation</span></summary><div class="details"><p><code>other.nmr</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>NMR coil sensitivity and multiexponential inversion</span></summary><div class="details"><p><code>other.nmr-inv</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Darcy flow, Richards equation and hydraulic properties</span></summary><div class="details"><p><code>other.hydro</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Advection, diffusion, tracers and reactive transport</span></summary><div class="details"><p><code>other.tracer</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Heat conduction, advection, temperature and geothermal</span></summary><div class="details"><p><code>other.thermal</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Freeze-thaw, thermal monitoring and borehole/DTS</span></summary><div class="details"><p><code>other.freeze</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Geomechanics, rock stress, poroelasticity and consolidation</span></summary><div class="details"><p><code>other.geotech</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Slope/fracture and coupled THMC models</span></summary><div class="details"><p><code>other.slope</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Borehole logs, geometry, fluid and formation properties</span></summary><div class="details"><p><code>other.borehole</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>GNSS, InSAR, LiDAR, tilt and strain</span></summary><div class="details"><p><code>other.geodesy</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Acoustic, ultrasonic, sonar and related sensing</span></summary><div class="details"><p><code>other.acoustic</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Optical, hyperspectral and microwave observations</span></summary><div class="details"><p><code>other.remote</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Signals, transforms &amp; deconvolution <span class="count">(12)</span></h2>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Discrete convolution, adjoint and boundary conventions</span></summary><div class="details"><p><code>signals.conv</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>DFT/FFT normalization, inverse and Parseval</span></summary><div class="details"><p><code>signals.dft</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>NUFFT, Lomb-Scargle and irregular sampling</span></summary><div class="details"><p><code>signals.nonuniform</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>STFT, wavelets and time-frequency analysis</span></summary><div class="details"><p><code>signals.tf</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>FIR/IIR, dewow, filters and stable transfer functions</span></summary><div class="details"><p><code>signals.filter</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Correlation, matched filters and delay estimation</span></summary><div class="details"><p><code>signals.corr</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Interpolation, resampling, anti-aliasing and gaps</span></summary><div class="details"><p><code>signals.resample</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Wiener, Tikhonov, sparse and blind deconvolution</span></summary><div class="details"><p><code>signals.deconv</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>PCA/SVD, low-rank and background removal</span></summary><div class="details"><p><code>signals.svd</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Peak, edge, change-point and waveform detection</span></summary><div class="details"><p><code>signals.picking</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Frequency-wavenumber and polarization analysis</span></summary><div class="details"><p><code>signals.fk</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Reproducible processing graph and raw-data provenance</span></summary><div class="details"><p><code>signals.provenance</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Numerical algorithms &amp; certified solvers <span class="count">(19)</span></h2>
+<details data-state="L3"><summary><span class="dot" style="background:#d97706;color:#ffffff" title="L3 Verified reference" aria-label="L3 Verified reference">3</span><span>Exact rational scalar solve and ridge reference</span></summary><div class="details"><p><code>numerical.rational</code> · L3 · 21 statements</p>
+<p><strong>Scope:</strong> Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection</p><p><strong>Outside scope:</strong> binary floating-point error, native correspondence, resource complexity, full mapping of list ridge to the real finite-index model, general matrix inversion</p>
+</div></details>
+<details data-state="L3"><summary><span class="dot" style="background:#d97706;color:#ffffff" title="L3 Verified reference" aria-label="L3 Verified reference">3</span><span>Exact rational bisection and root error</span></summary><div class="details"><p><code>numerical.bisect</code> · L3 · 14 statements</p>
+<p><strong>Scope:</strong> Executable rational sign-bracket bisection with validity, width contraction, retention and midpoint error for an existing rational root of a strictly increasing exact oracle</p><p><strong>Outside scope:</strong> existence of rational or real roots from sign brackets alone, interval-certified transcendental evaluation, finite precision, native execution</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Interval arithmetic and transcendental enclosures</span></summary><div class="details"><p><code>numerical.interval</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Certified numerical quadrature and integration error</span></summary><div class="details"><p><code>numerical.quad</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Bessel, Hankel, Legendre and special functions</span></summary><div class="details"><p><code>numerical.special</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>General dense/sparse linear system solvers</span></summary><div class="details"><p><code>numerical.linear</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Residual, conditioning and a posteriori error bounds</span></summary><div class="details"><p><code>numerical.residual</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Matrix-free CG, GMRES, MINRES and preconditioning</span></summary><div class="details"><p><code>numerical.krylov</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Grids, meshes, interpolation and boundary conditions</span></summary><div class="details"><p><code>numerical.grid</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Discrete gradients, divergence, curl and conservation</span></summary><div class="details"><p><code>numerical.diff</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Finite differences and FDTD</span></summary><div class="details"><p><code>numerical.fd</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Finite volume methods and conservative fluxes</span></summary><div class="details"><p><code>numerical.fv</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Finite elements and variational discretization</span></summary><div class="details"><p><code>numerical.fem</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Boundary elements and integral operators</span></summary><div class="details"><p><code>numerical.bem</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>ODE time integration and stability</span></summary><div class="details"><p><code>numerical.ode</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>PDE stability, consistency and convergence</span></summary><div class="details"><p><code>numerical.pde</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Adaptive discretization and multigrid</span></summary><div class="details"><p><code>numerical.adaptive</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Discrete adjoints, sensitivities and implicit differentiation</span></summary><div class="details"><p><code>numerical.adjoint</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Reference/native numerical error composition</span></summary><div class="details"><p><code>numerical.errors</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Axiom-family integration &amp; spatial inference <span class="count">(10)</span></h2>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>AxiomAD differentiation and gradient correspondence</span></summary><div class="details"><p><code>bayes.ad</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>AxiomInfer HMC/NUTS/RMHMC, SMC and VI integration</span></summary><div class="details"><p><code>bayes.infer</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Posterior, MAP, Laplace and model comparison</span></summary><div class="details"><p><code>bayes.posterior</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>AxiomGP spatial priors, kernels and kriging</span></summary><div class="details"><p><code>bayes.gp</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Random fields, SPDEs and stochastic geology</span></summary><div class="details"><p><code>bayes.random</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Filtering/smoothing and dynamic/ensemble inference</span></summary><div class="details"><p><code>bayes.filter</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Transdimensional layers, objects and model uncertainty</span></summary><div class="details"><p><code>bayes.transdim</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Hierarchical and joint calibration inference</span></summary><div class="details"><p><code>bayes.hier</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Posterior predictive, resolution and uncertainty propagation</span></summary><div class="details"><p><code>bayes.uq</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Surrogates, multifidelity and probabilistic numerics</span></summary><div class="details"><p><code>bayes.surrogate</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>GeoInverseDB, reference evidence &amp; validation <span class="count">(9)</span></h2>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Analytical and independent synthetic fixtures</span></summary><div class="details"><p><code>validation.analytic</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Worked textbook cases with provenance</span></summary><div class="details"><p><code>validation.textbook</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Mandatory non-identifiable benchmark families</span></summary><div class="details"><p><code>validation.nonid</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Calibration, noise, missing and adversarial datasets</span></summary><div class="details"><p><code>validation.noise</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Field datasets, licenses, metadata and ground truth</span></summary><div class="details"><p><code>validation.field</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Independent comparisons with existing solvers</span></summary><div class="details"><p><code>validation.cross</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Simulation-based calibration and coverage</span></summary><div class="details"><p><code>validation.sbc</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Scaling, memory and reproducible performance benchmarks</span></summary><div class="details"><p><code>validation.perf</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Proof inventory, audit receipts and scope regression gates</span></summary><div class="details"><p><code>validation.audit</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>Native implementation &amp; public interfaces <span class="count">(10)</span></h2>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Rust kernels and typed physical APIs</span></summary><div class="details"><p><code>native.rust</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Reference/native correspondence</span></summary><div class="details"><p><code>native.refinement</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>IEEE floating-point and special-function bounds</span></summary><div class="details"><p><code>native.float</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Parallel, streaming and deterministic reductions</span></summary><div class="details"><p><code>native.parallel</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Sparse data/mesh operators and memory efficiency</span></summary><div class="details"><p><code>native.sparse</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>GPU kernels and correspondence</span></summary><div class="details"><p><code>native.gpu</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Scientific formats, units and survey/mesh interchange</span></summary><div class="details"><p><code>native.io</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Python APIs, NumPy/xarray and Pint interop</span></summary><div class="details"><p><code>native.python</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Axiom-family versioning and stable interoperability</span></summary><div class="details"><p><code>native.interop</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Packaging, documentation and examples</span></summary><div class="details"><p><code>native.packaging</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+<section class="section"><h2>AxiomGeo Studio &amp; scientific exploration <span class="count">(8)</span></h2>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Signal, spectral and dispersion exploration</span></summary><div class="details"><p><code>studio.signals</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Maps, profiles, survey geometry and topography</span></summary><div class="details"><p><code>studio.maps</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Linked sections, drillholes and 2D/3D models</span></summary><div class="details"><p><code>studio.sections</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Uncertainty, residuals, sensitivity and resolution views</span></summary><div class="details"><p><code>studio.uncert</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Interactive inversion, convergence and model editing</span></summary><div class="details"><p><code>studio.live</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Survey design and time-lapse dashboards</span></summary><div class="details"><p><code>studio.design</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Offline/interactive WebGPU/WASM and native backend</span></summary><div class="details"><p><code>studio.webgpu</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Reproducible visual exports and reporting</span></summary><div class="details"><p><code>studio.export</code> · planned</p>
+<p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+</section>
+</div><footer>One circle per task. Task counts are not a weighted percentage of library completion. Green is reserved for verified L4; the current audit supports L2 and L3 only. Laboratory characterization is deferred.</footer></main>
+<script>
+const search=document.querySelector('#search'), level=document.querySelector('#level'), sections=[...document.querySelectorAll('.section')];
+function filter(){let n=0;const q=search.value.trim().toLowerCase();for(const section of sections){let m=0;for(const item of section.querySelectorAll('details')){const show=(level.value==='all'||item.dataset.state===level.value)&&(!q||(section.querySelector('h2').textContent+' '+item.textContent).toLowerCase().includes(q));item.hidden=!show;if(show)m++;}section.hidden=!m;n+=m;}document.querySelector('#visible').textContent=n+' tasks shown';}search.addEventListener('input',filter);level.addEventListener('change',filter);filter();
+</script></body></html>

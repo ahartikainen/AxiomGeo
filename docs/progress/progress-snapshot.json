@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "commit": "633f6aba45601dad1cbb1c0862793b37efc3f942",
+  "tree": "c4e73481736023b4c63a03ddbfb4a1282efc32db",
+  "run_id": "49469645888",
+  "run_attempt": "1",
+  "source": "github-actions-log-reviewed",
+  "proof_digest": "9b67d4683fec4035ace6c38bf63fd96bdfb485c18461f312ef33b4bf93b02fad",
+  "theorems": 319,
+  "benchmarks": 61,
+  "gate_tests": 8,
+  "groups": {
+    "Quantities": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "b8450d9fa1492722dee100b86d16cc06e0140a3eac15b30dbe18b9dd0e6ab722",
+      "theorems": 31,
+      "scope": "dimension algebra, linear and affine conversions, semantic tags and dimension identities",
+      "outside_scope": "affine point/vector type separation, general dimensioned calculus and typed method execution"
+    },
+    "Calibration": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "44e9e068eee1ca6e4d0ea635d5285acf54125f1a82ad5706909dc6300af23666",
+      "theorems": 12,
+      "scope": "invertible affine sensors, two-standard fitting and exact error propagation",
+      "outside_scope": "nonlinear sensors, uncertain calibration distributions and instrument-specific models"
+    },
+    "Inverse": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "5cf7b44368634b2a406b710efbc5c389b2a8046102a1a69be8e9dd9f256b6316",
+      "theorems": 15,
+      "scope": "observation equivalence, feature identifiability and scalar tolerance sets",
+      "outside_scope": "statistical likelihood, posterior inference, quantitative resolution and general inverse algorithms"
+    },
+    "DC": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "d9886dcb5f1218975a4cc63727ea697104eb1453a228573fb03b9203aeb97353",
+      "theorems": 11,
+      "scope": "homogeneous surface point-source law, superposition, reciprocal transfer and algebraic inverse",
+      "outside_scope": "continuum PDE and point-source boundary derivation, realizability of distance geometry, layered media"
+    },
+    "Gravity": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "ea1c16aa349708094e2f9f4e882a1c41b0f79ca5ddc8dd538d94fcc9586a8674",
+      "theorems": 14,
+      "scope": "assumed uniform exterior sphere law, mass and known-radius density recovery, ambiguity",
+      "outside_scope": "Newton potential integral derivation, general spatial density models and depth inference"
+    },
+    "GPR": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "378d462488347278caf71cb12a6ee054dd6ad940764a2a9cbd9b651eb4d58319",
+      "theorems": 11,
+      "scope": "assumed zero-offset travel-time law, calibrated inverse, timing ambiguity and differential depth",
+      "outside_scope": "Maxwell wave derivation, finite offsets, dispersion and antenna response"
+    },
+    "Magnetics": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "4683cea3e1b649b1a648204f9691001a2bde0f14f7ca0dd542d9c57fc3a2c560",
+      "theorems": 10,
+      "scope": "assumed ideal axial dipole law, moment recovery at known distance and scaled-moment identifiability",
+      "outside_scope": "vector dipole derivation, spatial surveys, distributed magnetization"
+    },
+    "Seismic": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "0eaf536a29e74162455c17927ad23163c0954563526523862e99a95df0151709",
+      "theorems": 11,
+      "scope": "assumed two-layer head-wave branch, positive critical factor, algebraic depth and branch intersection",
+      "outside_scope": "Snell-law ray derivation, minimum admissible head-wave offset, multilayer first-arrival selection"
+    },
+    "Radiometrics": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "088996ec75f6b1f72f48a55bde490813380f4fc3c49f2df19427f83bc8fccc41",
+      "theorems": 16,
+      "scope": "constant-rate decay formula, half-life, rate recovery and ideal count-mean identifiability",
+      "outside_scope": "decay ODE derivation and uniqueness, Poisson distribution, detector transport, dead time"
+    },
+    "Geometry": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "fa0d4d40379eae8f071d985a94043ea046406e831e6bfe3a3ec44460d5c7cc50",
+      "theorems": 25,
+      "scope": "Typed 3D points/vectors, dot products, Euclidean distance, tensor transpose and adjoint, inverse and composition of certified rigid frames; concrete checked z-axis quarter-turn",
+      "outside_scope": "general rotation construction, geodetic CRS, uncertainty in frames, dimensional tensor calculus"
+    },
+    "Survey": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "d1dfc23bacb3b9574d246756355fd9aaecbc8788124832b16cf32905cf72ba70",
+      "theorems": 8,
+      "scope": "Independent indexed sources and receivers, realizable separated four-electrode geometry, ideal DC invariance and reciprocal layouts, difference channels",
+      "outside_scope": "topography and non-planar DC boundaries, nonzero geometric coefficients, borehole trajectories, arbitrary sensor response"
+    },
+    "AffineQuantities": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "2f0c8caa2bbed54282377dfae88c93223bcfd468f1b893a68951f3793e2cf057",
+      "theorems": 5,
+      "scope": "Separate absolute coordinates and increments, reversible affine units and offset-free differences",
+      "outside_scope": "rational dimensions, logarithmic units and dimensioned differential operators"
+    },
+    "Noise": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "1db436e8a7af905eb86c3325b3f809704d38dd842942cabd72ba3904ed55e260",
+      "theorems": 19,
+      "scope": "Scalar Gaussian mean-dependent objective, scaling and shared covariance algebra, Poisson point probabilities, recurrence, zero-mean boundary and pooled exposure objective",
+      "outside_scope": "Gaussian and Poisson distribution normalization and moments, covariance matrices and full correlated likelihood, uncertain calibration probability model"
+    },
+    "LinearInverse": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "d1ad9975c06d54d54141099e00ed0c6641a19a967fec3f25a265110832084dd8",
+      "theorems": 17,
+      "scope": "Finite scalar weighted quadratic and centred ridge minimizer, exact loss gap and squared error certificate, positive-definite two-parameter quadratic minimizer; uniqueness of two-variable minimizer and scalar Gaussian kernel factorization",
+      "outside_scope": "arbitrary-dimensional solvers, rank deficiency, constrained minimizers, Gaussian posterior normalization and covariance"
+    },
+    "LinearIdentifiability": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "72038091436c3bc3ca974c0623b97c07a7c2fc6a5d33eeaebf15aab5786dbb37",
+      "theorems": 9,
+      "scope": "Finite linear forward operators, null-space equivalence, affine background invariance and identifiable measured features",
+      "outside_scope": "quantitative singular values, approximate identifiability, nonlinear and spatial resolution"
+    },
+    "CalibrationBounds": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "c28c88133021eb2260821ddc0515c0e85ed29391c919265a72ed7135fca094c3",
+      "theorems": 2,
+      "scope": "Exact correction error and deterministic absolute error envelope with uncertain gain and bias",
+      "outside_scope": "probability distributions of calibration parameters, lower bounds on estimated gain, correlated random calibration uncertainty"
+    },
+    "Potential": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "45cf99b30fbbdcf8a47e4b69dc26d0ac927e779f5f6862fec63f0b3aff09efe7",
+      "theorems": 17,
+      "scope": "Radial inverse-distance potential derivative and source-free conservative flux, hemispherical DC source normalization and uniqueness of its coefficient, insulating-plane normal derivative, uniform-ball interior Poisson radial source, surface matching and exterior vertical gravity gradient",
+      "outside_scope": "Full 3D differential-operator correspondence, distributional source and boundary-value uniqueness, integration of arbitrary density, terrain and anisotropy"
+    },
+    "SeismicRays": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "b33a846eb35c4afb4c65bb0e53a05bb82f75b2a2f29dbc07379f7c16bc92ef4e",
+      "theorems": 18,
+      "scope": "Positive critical direction, Snell horizontal slowness, upper-leg geometry, projection inequality and attained global minimum among broken paths along a planar interface, admissible head-wave offset and crossover, correspondence to existing ideal head-wave branch",
+      "outside_scope": "General eikonal derivation, rays not in this broken-path family, multilayer/dipping interfaces, full wave equations and mode conversion"
+    },
+    "EMWaves": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "61193d344a978d3272cd17ce5891645e8bbafb5959f3c575f040478f6d528ec5",
+      "theorems": 18,
+      "scope": "Actual first derivatives of arbitrary differentiable forward transverse plane waves satisfying the reduced lossless Faraday and Ampere-Maxwell equations, dispersion/impedance, unique normal-incidence electric coefficients, power conservation, GPR timing and axial dipole potential derivative",
+      "outside_scope": "Unrestricted vector Maxwell PDEs, source distributions, reflected wave derivative proof, conductive/dispersive media, full vector dipole field, antenna response and numerical solvers"
+    },
+    "DecayProbability": {
+      "level": 2,
+      "campaign": "008-011-l2-physics",
+      "signature": "38045e6f39eaa65fa354bc689e2e56dabf0c6915889e0f1372c9cd75bb03b2ff",
+      "theorems": 15,
+      "scope": "Constant-rate decay differential equation and global differentiable solution uniqueness, cumulative population balance, narrow-beam attenuation ODE and layer composition, Poisson real mass normalization and first raw moment via infinite series",
+      "outside_scope": "Decay chains, detector transport, dead time and pile-up, formal probability measure and independence model, variance and general moments, Gaussian normalization"
+    },
+    "ExactRational": {
+      "level": 3,
+      "campaign": "006-l3-exact-reference-pilot",
+      "signature": "75adbc8d4ab6e02ae63d3076ee58caf9f9fb841da57b6ffc0f41137bbdb463dd",
+      "theorems": 21,
+      "scope": "Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection",
+      "outside_scope": "binary floating-point error, native correspondence, resource complexity, full mapping of list ridge to the real finite-index model, general matrix inversion"
+    },
+    "Bisection": {
+      "level": 3,
+      "campaign": "006-l3-exact-reference-pilot",
+      "signature": "cde619ab963c603c4c860cba661635ba805d30e2e3c5414eabbfc3244763712c",
+      "theorems": 14,
+      "scope": "Executable rational sign-bracket bisection with validity, width contraction, retention and midpoint error for an existing rational root of a strictly increasing exact oracle",
+      "outside_scope": "existence of rational or real roots from sign brackets alone, interval-certified transcendental evaluation, finite precision, native execution"
+    }
+  }
+}

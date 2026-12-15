@@ -1,0 +1,916 @@
+{
+  "schema": 1,
+  "description": "Living catalogue of the agreed field-geophysics library. Future scope is a proposed work-item decomposition; laboratory characterization is deferred.",
+  "sections": [
+    {
+      "id": "foundations",
+      "title": "Quantities, geometry & data",
+      "items": [
+        {
+          "id": "foundations.units",
+          "title": "SI dimensions and linear/affine units",
+          "audit_group": "Quantities"
+        },
+        {
+          "id": "foundations.points",
+          "title": "Absolute quantities and increments",
+          "audit_group": "AffineQuantities"
+        },
+        {
+          "id": "foundations.geometry",
+          "title": "Points, vectors, tensors and rigid frames",
+          "audit_group": "Geometry"
+        },
+        {
+          "id": "foundations.survey",
+          "title": "Indexed surveys and electrode geometry",
+          "audit_group": "Survey"
+        },
+        {
+          "id": "foundations.rational-units",
+          "title": "Rational powers and logarithmic units"
+        },
+        {
+          "id": "foundations.dim-calculus",
+          "title": "Dimensioned differentiation, integration and Jacobians"
+        },
+        {
+          "id": "foundations.crs",
+          "title": "Geodetic CRS, map projections and general rotations"
+        },
+        {
+          "id": "foundations.terrain",
+          "title": "Terrain, borehole trajectories and irregular geometry"
+        },
+        {
+          "id": "foundations.data",
+          "title": "Typed observations, masks, covariance and provenance"
+        },
+        {
+          "id": "foundations.survey-ops",
+          "title": "General source/receiver observation operators"
+        },
+        {
+          "id": "foundations.time",
+          "title": "Time synchronization, coordinate and clock uncertainty"
+        }
+      ]
+    },
+    {
+      "id": "calibration",
+      "title": "Calibration & measurement",
+      "items": [
+        {
+          "id": "calibration.affine",
+          "title": "Affine calibration and two standards",
+          "audit_group": "Calibration"
+        },
+        {
+          "id": "calibration.bounds",
+          "title": "Deterministic gain/bias error envelope",
+          "audit_group": "CalibrationBounds"
+        },
+        {
+          "id": "calibration.nonlinear",
+          "title": "Nonlinear response and saturation"
+        },
+        {
+          "id": "calibration.drift",
+          "title": "Drift, temperature and time-dependent calibration"
+        },
+        {
+          "id": "calibration.transfer",
+          "title": "Instrument transfer functions, bandwidth and sampling"
+        },
+        {
+          "id": "calibration.timing",
+          "title": "Time-zero, triggering and sensor latency"
+        },
+        {
+          "id": "calibration.orientation",
+          "title": "Sensor position, tilt, orientation and calibration"
+        },
+        {
+          "id": "calibration.joint",
+          "title": "Joint/hierarchical calibration uncertainty"
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "title": "Probability, noise & uncertainty",
+      "items": [
+        {
+          "id": "probability.noise",
+          "title": "Scalar Gaussian objective and Poisson likelihood algebra",
+          "audit_group": "Noise"
+        },
+        {
+          "id": "probability.decay",
+          "title": "Decay ODE, attenuation and Poisson mass/moment",
+          "audit_group": "DecayProbability"
+        },
+        {
+          "id": "probability.gauss",
+          "title": "Normalized Gaussian models and moments"
+        },
+        {
+          "id": "probability.poisson",
+          "title": "Poisson variance, measures and independent counting"
+        },
+        {
+          "id": "probability.cov",
+          "title": "Full correlated likelihood and covariance matrices"
+        },
+        {
+          "id": "probability.robust",
+          "title": "Robust, censored, missing and outlier observations"
+        },
+        {
+          "id": "probability.complex",
+          "title": "Complex waveform and spectral likelihoods"
+        },
+        {
+          "id": "probability.uncertain",
+          "title": "Uncertain forward inputs and model discrepancy"
+        },
+        {
+          "id": "probability.diagnostics",
+          "title": "Calibration, predictive checks and uncertainty validation"
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "title": "Inverse problems & identifiability",
+      "items": [
+        {
+          "id": "inverse.equiv",
+          "title": "Exact observational equivalence and features",
+          "audit_group": "Inverse"
+        },
+        {
+          "id": "inverse.linear-id",
+          "title": "Linear null spaces and measured features",
+          "audit_group": "LinearIdentifiability"
+        },
+        {
+          "id": "inverse.ridge",
+          "title": "Scalar ridge and two-variable quadratic inversion",
+          "audit_group": "LinearInverse"
+        },
+        {
+          "id": "inverse.rank",
+          "title": "Numerical rank, SVD, resolution and approximate identifiability"
+        },
+        {
+          "id": "inverse.constraints",
+          "title": "Constrained inversion, bounds and NNLS"
+        },
+        {
+          "id": "inverse.regularize",
+          "title": "Smoothness, sparsity, TV and structural regularization"
+        },
+        {
+          "id": "inverse.nonlinear",
+          "title": "Gauss-Newton, LM and trust-region methods"
+        },
+        {
+          "id": "inverse.opt",
+          "title": "Gradient, quasi-Newton and proximal optimization"
+        },
+        {
+          "id": "inverse.initial",
+          "title": "Initialization, multistart and coarse-to-fine solves"
+        },
+        {
+          "id": "inverse.partial",
+          "title": "Partial identification, stability and uncertainty sets"
+        },
+        {
+          "id": "inverse.objects",
+          "title": "Layer/object/shape, topology and transdimensional inversion"
+        },
+        {
+          "id": "inverse.fingerprints",
+          "title": "Fingerprint detection and matched model families"
+        },
+        {
+          "id": "inverse.design",
+          "title": "Sensitivity, optimal survey design and active learning"
+        },
+        {
+          "id": "inverse.joint-inverse",
+          "title": "Joint and coupled multiphysics inversion"
+        },
+        {
+          "id": "inverse.time-lapse",
+          "title": "Time-lapse and dynamic inversion"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "Field equations & material physics",
+      "items": [
+        {
+          "id": "fields.radial",
+          "title": "Radial potential, DC flux and uniform sphere",
+          "audit_group": "Potential"
+        },
+        {
+          "id": "fields.vector",
+          "title": "Vector/tensor differential operators and integral identities"
+        },
+        {
+          "id": "fields.pde",
+          "title": "General Laplace/Poisson boundary and source problems"
+        },
+        {
+          "id": "fields.green",
+          "title": "Green functions, fundamental solutions and distributions"
+        },
+        {
+          "id": "fields.conserve",
+          "title": "Continuum conservation and constitutive laws"
+        },
+        {
+          "id": "fields.layered",
+          "title": "Layered-earth continuity and transfer matrices"
+        },
+        {
+          "id": "fields.elastic",
+          "title": "Elasticity, stress, strain and wave constitutive laws"
+        },
+        {
+          "id": "fields.porous",
+          "title": "Porosity, saturation and rock-physics mixing laws"
+        },
+        {
+          "id": "fields.archie",
+          "title": "Archie/Waxman-Smits and electrical petrophysics"
+        },
+        {
+          "id": "fields.em-mix",
+          "title": "Permittivity mixing, dispersion and effective media"
+        },
+        {
+          "id": "fields.moduli",
+          "title": "Elastic bounds, Gassmann and fluid substitution"
+        },
+        {
+          "id": "fields.anisotropy",
+          "title": "Anisotropic and heterogeneous materials"
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "title": "DC resistivity & induced polarization",
+      "items": [
+        {
+          "id": "electrical.dc",
+          "title": "Homogeneous four-electrode DC and inverse",
+          "audit_group": "DC"
+        },
+        {
+          "id": "electrical.dc-layers",
+          "title": "1D VES and layered DC forward/inverse"
+        },
+        {
+          "id": "electrical.ert2",
+          "title": "2D/2.5D ERT and topography"
+        },
+        {
+          "id": "electrical.ert3",
+          "title": "3D ERT, irregular and borehole surveys"
+        },
+        {
+          "id": "electrical.dc-anis",
+          "title": "Anisotropic DC and complex geometries"
+        },
+        {
+          "id": "electrical.ip-time",
+          "title": "Time-domain induced polarization"
+        },
+        {
+          "id": "electrical.ip-spec",
+          "title": "Spectral IP, complex resistivity and Cole-Cole/Debye"
+        },
+        {
+          "id": "electrical.sp",
+          "title": "Self-potential and electrokinetic sources"
+        },
+        {
+          "id": "electrical.dc-special",
+          "title": "Mise-a-la-masse and capacitive resistivity"
+        },
+        {
+          "id": "electrical.dc-tl",
+          "title": "Electrical time-lapse and monitoring"
+        }
+      ]
+    },
+    {
+      "id": "gravity",
+      "title": "Gravity & gravity gradiometry",
+      "items": [
+        {
+          "id": "gravity.sphere",
+          "title": "Exterior uniform sphere and mass ambiguity",
+          "audit_group": "Gravity"
+        },
+        {
+          "id": "gravity.analytic",
+          "title": "Slabs, cylinders, prisms, polygons and ellipsoids"
+        },
+        {
+          "id": "gravity.density",
+          "title": "Spatially varying density and tesseroids"
+        },
+        {
+          "id": "gravity.gradient",
+          "title": "Gravity vector, tensors and gradiometry"
+        },
+        {
+          "id": "gravity.correct",
+          "title": "Tides, drift, latitude, elevation and terrain corrections"
+        },
+        {
+          "id": "gravity.continue",
+          "title": "Continuation, regional/residual and equivalent sources"
+        },
+        {
+          "id": "gravity.invert",
+          "title": "2D/3D density, depth, shape and cavity inversion"
+        }
+      ]
+    },
+    {
+      "id": "magnetics",
+      "title": "Magnetics",
+      "items": [
+        {
+          "id": "magnetics.axial",
+          "title": "Axial dipole and scaled-moment ambiguity",
+          "audit_group": "Magnetics"
+        },
+        {
+          "id": "magnetics.vector",
+          "title": "Full vector dipole, arbitrary orientations and gradients"
+        },
+        {
+          "id": "magnetics.bodies",
+          "title": "Prisms, spheres and distributed magnetization"
+        },
+        {
+          "id": "magnetics.induced",
+          "title": "Induced and remanent magnetization, demagnetization"
+        },
+        {
+          "id": "magnetics.hyst",
+          "title": "Susceptibility, hysteresis, viscosity and frequency"
+        },
+        {
+          "id": "magnetics.correct",
+          "title": "Diurnal/background, orientation and platform corrections"
+        },
+        {
+          "id": "magnetics.invert",
+          "title": "TMI, vector/tensor and 3D magnetic inversion"
+        }
+      ]
+    },
+    {
+      "id": "seismic",
+      "title": "Seismic & elastic waves",
+      "items": [
+        {
+          "id": "seismic.head",
+          "title": "Ideal head-wave branch and intercept inverse",
+          "audit_group": "Seismic"
+        },
+        {
+          "id": "seismic.rays",
+          "title": "Snell geometry and two-layer minimum-time rays",
+          "audit_group": "SeismicRays"
+        },
+        {
+          "id": "seismic.multi",
+          "title": "Multilayer, dipping and anisotropic first arrivals"
+        },
+        {
+          "id": "seismic.pick",
+          "title": "Probabilistic first-arrival and phase picking"
+        },
+        {
+          "id": "seismic.tomography",
+          "title": "Ray/eikonal travel-time tomography"
+        },
+        {
+          "id": "seismic.reflection",
+          "title": "Reflection, transmission, AVO and mode conversion"
+        },
+        {
+          "id": "seismic.imaging",
+          "title": "NMO, stacking, migration and diffraction imaging"
+        },
+        {
+          "id": "seismic.wave",
+          "title": "Acoustic/elastic wave propagation and attenuation"
+        },
+        {
+          "id": "seismic.fwi",
+          "title": "Full waveform inversion and source estimation"
+        },
+        {
+          "id": "seismic.surface",
+          "title": "Rayleigh/Love dispersion, MASW/SASW/ReMi"
+        },
+        {
+          "id": "seismic.ambient",
+          "title": "Ambient noise, SPAC and HVSR"
+        },
+        {
+          "id": "seismic.borehole",
+          "title": "Downhole, crosshole, VSP and DAS"
+        },
+        {
+          "id": "seismic.coupled",
+          "title": "Seismoelectric and coupled-wave methods"
+        }
+      ]
+    },
+    {
+      "id": "em",
+      "title": "GPR & electromagnetic methods",
+      "items": [
+        {
+          "id": "em.gpr",
+          "title": "Ideal zero-offset GPR time and depth inverse",
+          "audit_group": "GPR"
+        },
+        {
+          "id": "em.plane",
+          "title": "Lossless plane waves and normal-incidence interface",
+          "audit_group": "EMWaves"
+        },
+        {
+          "id": "em.maxwell",
+          "title": "Full vector Maxwell equations, sources and boundaries"
+        },
+        {
+          "id": "em.lossy",
+          "title": "Conductive and dispersive wave propagation"
+        },
+        {
+          "id": "em.gpr-offset",
+          "title": "GPR finite-offset hyperbolas, CMP and layers"
+        },
+        {
+          "id": "em.gpr-antenna",
+          "title": "Antenna coupling, direct/air wave and time-zero removal"
+        },
+        {
+          "id": "em.gpr-image",
+          "title": "GPR migration, deconvolution and permittivity imaging"
+        },
+        {
+          "id": "em.fdem",
+          "title": "FDEM / Slingram low-induction and full models"
+        },
+        {
+          "id": "em.fdem-geometry",
+          "title": "FDEM height, tilt, phase and coil geometries"
+        },
+        {
+          "id": "em.tem",
+          "title": "TEM layered earth, loops and arbitrary waveforms"
+        },
+        {
+          "id": "em.em3",
+          "title": "2D/3D EM, airborne and borehole models"
+        },
+        {
+          "id": "em.mt",
+          "title": "MT/AMT, impedance and apparent resistivity"
+        },
+        {
+          "id": "em.vlf",
+          "title": "VLF, RMT, CSAMT and controlled-source EM"
+        },
+        {
+          "id": "em.em-joint",
+          "title": "Joint conductivity, susceptibility and permittivity inversion"
+        }
+      ]
+    },
+    {
+      "id": "radiometry",
+      "title": "Radiometrics & particle methods",
+      "items": [
+        {
+          "id": "radiometry.rates",
+          "title": "Decay, half-life and ideal count-mean inverse",
+          "audit_group": "Radiometrics"
+        },
+        {
+          "id": "radiometry.chains",
+          "title": "Decay chains, equilibrium and abundance/activity"
+        },
+        {
+          "id": "radiometry.transport",
+          "title": "Photon transport, scattering and attenuation buildup"
+        },
+        {
+          "id": "radiometry.detector",
+          "title": "Energy calibration, resolution, efficiency and dead time"
+        },
+        {
+          "id": "radiometry.spectra",
+          "title": "Gamma spectra, peak fitting and K/eU/eTh unmixing"
+        },
+        {
+          "id": "radiometry.airborne",
+          "title": "Airborne height, terrain, water/snow and radon corrections"
+        },
+        {
+          "id": "radiometry.spectral-inverse",
+          "title": "Full-spectrum inversion and spatial radiometric surveys"
+        },
+        {
+          "id": "radiometry.nuclear",
+          "title": "Gamma-gamma, neutron, activation and cosmic-neutron methods"
+        },
+        {
+          "id": "radiometry.muon",
+          "title": "Muon transmission and density imaging"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "NMR, hydrology, thermal & geotechnical",
+      "items": [
+        {
+          "id": "other.nmr",
+          "title": "Surface/borehole NMR, Bloch and relaxation"
+        },
+        {
+          "id": "other.nmr-inv",
+          "title": "NMR coil sensitivity and multiexponential inversion"
+        },
+        {
+          "id": "other.hydro",
+          "title": "Darcy flow, Richards equation and hydraulic properties"
+        },
+        {
+          "id": "other.tracer",
+          "title": "Advection, diffusion, tracers and reactive transport"
+        },
+        {
+          "id": "other.thermal",
+          "title": "Heat conduction, advection, temperature and geothermal"
+        },
+        {
+          "id": "other.freeze",
+          "title": "Freeze-thaw, thermal monitoring and borehole/DTS"
+        },
+        {
+          "id": "other.geotech",
+          "title": "Geomechanics, rock stress, poroelasticity and consolidation"
+        },
+        {
+          "id": "other.slope",
+          "title": "Slope/fracture and coupled THMC models"
+        },
+        {
+          "id": "other.borehole",
+          "title": "Borehole logs, geometry, fluid and formation properties"
+        },
+        {
+          "id": "other.geodesy",
+          "title": "GNSS, InSAR, LiDAR, tilt and strain"
+        },
+        {
+          "id": "other.acoustic",
+          "title": "Acoustic, ultrasonic, sonar and related sensing"
+        },
+        {
+          "id": "other.remote",
+          "title": "Optical, hyperspectral and microwave observations"
+        }
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "Signals, transforms & deconvolution",
+      "items": [
+        {
+          "id": "signals.conv",
+          "title": "Discrete convolution, adjoint and boundary conventions"
+        },
+        {
+          "id": "signals.dft",
+          "title": "DFT/FFT normalization, inverse and Parseval"
+        },
+        {
+          "id": "signals.nonuniform",
+          "title": "NUFFT, Lomb-Scargle and irregular sampling"
+        },
+        {
+          "id": "signals.tf",
+          "title": "STFT, wavelets and time-frequency analysis"
+        },
+        {
+          "id": "signals.filter",
+          "title": "FIR/IIR, dewow, filters and stable transfer functions"
+        },
+        {
+          "id": "signals.corr",
+          "title": "Correlation, matched filters and delay estimation"
+        },
+        {
+          "id": "signals.resample",
+          "title": "Interpolation, resampling, anti-aliasing and gaps"
+        },
+        {
+          "id": "signals.deconv",
+          "title": "Wiener, Tikhonov, sparse and blind deconvolution"
+        },
+        {
+          "id": "signals.svd",
+          "title": "PCA/SVD, low-rank and background removal"
+        },
+        {
+          "id": "signals.picking",
+          "title": "Peak, edge, change-point and waveform detection"
+        },
+        {
+          "id": "signals.fk",
+          "title": "Frequency-wavenumber and polarization analysis"
+        },
+        {
+          "id": "signals.provenance",
+          "title": "Reproducible processing graph and raw-data provenance"
+        }
+      ]
+    },
+    {
+      "id": "numerical",
+      "title": "Numerical algorithms & certified solvers",
+      "items": [
+        {
+          "id": "numerical.rational",
+          "title": "Exact rational scalar solve and ridge reference",
+          "audit_group": "ExactRational"
+        },
+        {
+          "id": "numerical.bisect",
+          "title": "Exact rational bisection and root error",
+          "audit_group": "Bisection"
+        },
+        {
+          "id": "numerical.interval",
+          "title": "Interval arithmetic and transcendental enclosures"
+        },
+        {
+          "id": "numerical.quad",
+          "title": "Certified numerical quadrature and integration error"
+        },
+        {
+          "id": "numerical.special",
+          "title": "Bessel, Hankel, Legendre and special functions"
+        },
+        {
+          "id": "numerical.linear",
+          "title": "General dense/sparse linear system solvers"
+        },
+        {
+          "id": "numerical.residual",
+          "title": "Residual, conditioning and a posteriori error bounds"
+        },
+        {
+          "id": "numerical.krylov",
+          "title": "Matrix-free CG, GMRES, MINRES and preconditioning"
+        },
+        {
+          "id": "numerical.grid",
+          "title": "Grids, meshes, interpolation and boundary conditions"
+        },
+        {
+          "id": "numerical.diff",
+          "title": "Discrete gradients, divergence, curl and conservation"
+        },
+        {
+          "id": "numerical.fd",
+          "title": "Finite differences and FDTD"
+        },
+        {
+          "id": "numerical.fv",
+          "title": "Finite volume methods and conservative fluxes"
+        },
+        {
+          "id": "numerical.fem",
+          "title": "Finite elements and variational discretization"
+        },
+        {
+          "id": "numerical.bem",
+          "title": "Boundary elements and integral operators"
+        },
+        {
+          "id": "numerical.ode",
+          "title": "ODE time integration and stability"
+        },
+        {
+          "id": "numerical.pde",
+          "title": "PDE stability, consistency and convergence"
+        },
+        {
+          "id": "numerical.adaptive",
+          "title": "Adaptive discretization and multigrid"
+        },
+        {
+          "id": "numerical.adjoint",
+          "title": "Discrete adjoints, sensitivities and implicit differentiation"
+        },
+        {
+          "id": "numerical.errors",
+          "title": "Reference/native numerical error composition"
+        }
+      ]
+    },
+    {
+      "id": "bayes",
+      "title": "Axiom-family integration & spatial inference",
+      "items": [
+        {
+          "id": "bayes.ad",
+          "title": "AxiomAD differentiation and gradient correspondence"
+        },
+        {
+          "id": "bayes.infer",
+          "title": "AxiomInfer HMC/NUTS/RMHMC, SMC and VI integration"
+        },
+        {
+          "id": "bayes.posterior",
+          "title": "Posterior, MAP, Laplace and model comparison"
+        },
+        {
+          "id": "bayes.gp",
+          "title": "AxiomGP spatial priors, kernels and kriging"
+        },
+        {
+          "id": "bayes.random",
+          "title": "Random fields, SPDEs and stochastic geology"
+        },
+        {
+          "id": "bayes.filter",
+          "title": "Filtering/smoothing and dynamic/ensemble inference"
+        },
+        {
+          "id": "bayes.transdim",
+          "title": "Transdimensional layers, objects and model uncertainty"
+        },
+        {
+          "id": "bayes.hier",
+          "title": "Hierarchical and joint calibration inference"
+        },
+        {
+          "id": "bayes.uq",
+          "title": "Posterior predictive, resolution and uncertainty propagation"
+        },
+        {
+          "id": "bayes.surrogate",
+          "title": "Surrogates, multifidelity and probabilistic numerics"
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "GeoInverseDB, reference evidence & validation",
+      "items": [
+        {
+          "id": "validation.analytic",
+          "title": "Analytical and independent synthetic fixtures"
+        },
+        {
+          "id": "validation.textbook",
+          "title": "Worked textbook cases with provenance"
+        },
+        {
+          "id": "validation.nonid",
+          "title": "Mandatory non-identifiable benchmark families"
+        },
+        {
+          "id": "validation.noise",
+          "title": "Calibration, noise, missing and adversarial datasets"
+        },
+        {
+          "id": "validation.field",
+          "title": "Field datasets, licenses, metadata and ground truth"
+        },
+        {
+          "id": "validation.cross",
+          "title": "Independent comparisons with existing solvers"
+        },
+        {
+          "id": "validation.sbc",
+          "title": "Simulation-based calibration and coverage"
+        },
+        {
+          "id": "validation.perf",
+          "title": "Scaling, memory and reproducible performance benchmarks"
+        },
+        {
+          "id": "validation.audit",
+          "title": "Proof inventory, audit receipts and scope regression gates"
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "title": "Native implementation & public interfaces",
+      "items": [
+        {
+          "id": "native.rust",
+          "title": "Rust kernels and typed physical APIs"
+        },
+        {
+          "id": "native.refinement",
+          "title": "Reference/native correspondence"
+        },
+        {
+          "id": "native.float",
+          "title": "IEEE floating-point and special-function bounds"
+        },
+        {
+          "id": "native.parallel",
+          "title": "Parallel, streaming and deterministic reductions"
+        },
+        {
+          "id": "native.sparse",
+          "title": "Sparse data/mesh operators and memory efficiency"
+        },
+        {
+          "id": "native.gpu",
+          "title": "GPU kernels and correspondence"
+        },
+        {
+          "id": "native.io",
+          "title": "Scientific formats, units and survey/mesh interchange"
+        },
+        {
+          "id": "native.python",
+          "title": "Python APIs, NumPy/xarray and Pint interop"
+        },
+        {
+          "id": "native.interop",
+          "title": "Axiom-family versioning and stable interoperability"
+        },
+        {
+          "id": "native.packaging",
+          "title": "Packaging, documentation and examples"
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "title": "AxiomGeo Studio & scientific exploration",
+      "items": [
+        {
+          "id": "studio.signals",
+          "title": "Signal, spectral and dispersion exploration"
+        },
+        {
+          "id": "studio.maps",
+          "title": "Maps, profiles, survey geometry and topography"
+        },
+        {
+          "id": "studio.sections",
+          "title": "Linked sections, drillholes and 2D/3D models"
+        },
+        {
+          "id": "studio.uncert",
+          "title": "Uncertainty, residuals, sensitivity and resolution views"
+        },
+        {
+          "id": "studio.live",
+          "title": "Interactive inversion, convergence and model editing"
+        },
+        {
+          "id": "studio.design",
+          "title": "Survey design and time-lapse dashboards"
+        },
+        {
+          "id": "studio.webgpu",
+          "title": "Offline/interactive WebGPU/WASM and native backend"
+        },
+        {
+          "id": "studio.export",
+          "title": "Reproducible visual exports and reporting"
+        }
+      ]
+    }
+  ]
+}

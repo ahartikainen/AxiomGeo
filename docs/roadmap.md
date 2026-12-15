@@ -197,3 +197,18 @@ Next: layered-earth and material-interface models (012), discrete signals
 and convolution (013), certified quadrature (014), exact/reference linear
 solvers and residual bounds (015). Subsequently build verified discrete
 operators, stability and convergence results before native implementation.
+
+
+## Living full-library verification map
+
+The historical audit of campaigns 008-011 passed on 15 December 2026 in run
+49469645888 (`633f6aba45601dad1cbb1c0862793b37efc3f942`): 319 audited statements,
+284 L2 and 35 L3, 61 benchmark fixtures and eight gate self-tests. Earlier
+pending language in this document records the state when those campaigns
+were proposed.
+
+The [progress inventory](progress/progress.md) decomposes the full planned
+field-geophysics library into stable scoped work items. It supplements this
+campaign history; it does not define proof obligations or replace the audit
+manifests. Every successful audit generates an updated evidence-backed map.
+See [refresh instructions](progress/UPDATE.md) for the procedure.

@@ -22,6 +22,8 @@ jobs:
         run: |
           mkdir -p verification-output
           git rev-parse HEAD > verification-output/commit.txt
+          printf '%s\n' "$GITHUB_RUN_ID" > verification-output/run-id.txt
+          printf '%s\n' "$GITHUB_RUN_ATTEMPT" > verification-output/run-attempt.txt
           cp lean-toolchain lakefile.toml verification/theorems.json verification/campaign-l2.json verification/campaign-l3.json benchmarks/cases.json verification-output/
           uname -a > verification-output/environment.txt
           python3 --version >> verification-output/environment.txt
@@ -33,6 +35,10 @@ jobs:
         run: |
           set -o pipefail
           python3 verification/test_campaign.py 2>&1 | tee verification-output/gate-self-test.log
+      - name: Test progress evidence and rendering
+        run: |
+          set -o pipefail
+          python3 verification/test_progress.py 2>&1 | tee verification-output/progress-self-test.log
       - name: Install Lean
         run: |
           set -euo pipefail
@@ -59,6 +65,9 @@ jobs:
       - name: Verify L2 coverage and gated L3 reference coverage
         run: |
           python3 verification/check_campaign.py verification-output
+      - name: Generate verified library progress
+        run: |
+          python3 verification/progress.py capture verification-output --ci --output verification-output/progress
       - name: Record final status
         if: always()
         env:
