@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from offline_l2_018 import verify as verify_offline_018
 from offline_l2_019 import verify as verify_offline_019
+from offline_l2_020 import verify as verify_offline_020
 
 
 def check(a, b):
@@ -15,6 +16,8 @@ def check(a, b):
 
 
 def verify(case):
+    if case["id"].startswith("OFF20-"):
+        return verify_offline_020(case)
     if case["id"].startswith("OFF19-"):
         return verify_offline_019(case)
     if case["id"].startswith("OFF18-"):

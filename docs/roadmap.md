@@ -377,3 +377,16 @@ Darcy flow, equal-rate decay, diagonal inverse filtering, matched templates,
 directional objective derivatives, trajectory segments and dipole geometry.
 The manifest and ledger record the precise assumptions and remaining parent
 obligations. No L3 extension or new verification promotion.
+
+
+## Offline campaign 020: method-specific and numerical contracts
+
+Continue the cumulative local branch with no GitHub push or CI dispatch.
+Add 147 scoped L2 candidates in 18 groups, with 21 independent fixtures.
+Retain all 878 earlier theorem names, 59 L3 obligations, and historical
+319-theorem evidence. The new group scopes explicitly distinguish reduced
+physical equations from unrestricted continuum PDEs, exact discrete
+operators from mesh-to-PDE convergence, and scalar/separable or supplied
+search-direction optimization from full coupled solver correctness. The
+complete inventory, parent mappings, and remaining obligations are in
+`l2-offline-campaign.md`. No proof-level promotion.

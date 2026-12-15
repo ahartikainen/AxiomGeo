@@ -4,12 +4,12 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px}h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.muted{color:var(--muted)}a{color:var(--accent)}.legend,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.legend span{display:inline-flex;align-items:center;gap:6px;font-size:13px}.dot{display:inline-grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-weight:700;font-size:14px}.filters input,.filters select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}.filters input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:16px;align-items:start}.section{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}summary{cursor:pointer;display:flex;align-items:center;gap:9px;list-style:none}summary::after{content:'+';margin-left:auto;color:var(--muted)}details[open] summary::after{content:'−'}summary::-webkit-details-marker{display:none}.details{padding-left:38px;font-size:14px;color:var(--muted)}code{overflow-wrap:anywhere;font-size:12px}[hidden]{display:none!important}.count{font-size:13px;font-weight:400;color:var(--muted)}footer{margin-top:24px;font-size:13px;color:var(--muted)}
 </style></head><body><main>
 <h1>AxiomGeo · verification map</h1>
-<p>267 scoped work items · 22 audited groups · 319 statements in last successful audit</p>
+<p>285 scoped work items · 22 audited groups · 319 statements in last successful audit</p>
 <p class="muted"><a href="https://github.com/ahartikainen/AxiomGeo/actions/runs/49520451174">Audit 49520451174 · f4955c2 · 61 fixtures · 8 gate tests</a></p>
 <p class="muted">Proof inputs differ from the last successful audit; levels are historical scope evidence. Click any item for scope and remaining work.</p>
 <div class="legend">
 <span><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span> Planned (173)</span>
-<span><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span> Awaiting audit (72)</span>
+<span><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span> Awaiting audit (90)</span>
 <span><span class="dot" style="background:#64748b;color:#ffffff" title="L0 Specification" aria-label="L0 Specification">0</span> L0 Specification (0)</span>
 <span><span class="dot" style="background:#805ad5;color:#ffffff" title="L1 Checked properties" aria-label="L1 Checked properties">1</span> L1 Checked properties (0)</span>
 <span><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span> L2 Scoped correctness (20)</span>
@@ -24,7 +24,7 @@
 <option value="L3">L3 Verified reference</option>
 <option value="L4">L4 Native + error guarantees</option>
 </select><span id="visible" aria-live="polite"></span></div><div class="grid">
-<section class="section"><h2>Quantities, geometry &amp; data <span class="count">(15)</span></h2>
+<section class="section"><h2>Quantities, geometry &amp; data <span class="count">(16)</span></h2>
 <details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>SI dimensions and linear/affine units</span></summary><div class="details"><p><code>foundations.units</code> · L2 · 31 statements</p>
 <p><strong>Scope:</strong> dimension algebra, linear and affine conversions, semantic tags and dimension identities</p><p><strong>Outside scope:</strong> affine point/vector type separation, general dimensioned calculus and typed method execution</p>
 </div></details>
@@ -69,6 +69,9 @@
 </div></details>
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Affine borehole trajectory segment geometry</span></summary><div class="details"><p><code>foundations.borehole-segments</code> · pending · 7 statements</p>
 <p><strong>Scope:</strong> Arbitrary finite Cartesian affine segment, start/end/reversal, coordinate interval bounds, exact squared displacement, consistent subsegment interpolation and injective nondegenerate parameterization.</p><p><strong>Outside scope:</strong> Measured-depth construction, curved and surveyed trajectories, orientation/deviation uncertainty, coordinate reference systems and logging tool response.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Affine unit-coordinate derivatives and logarithmic ratios</span></summary><div class="details"><p><code>foundations.unit-coordinate-derivatives</code> · pending · 7 statements</p>
+<p><strong>Scope:</strong> Actual scalar derivative transformation under affine input/output coordinates and nonzero scale recovery; logarithmic ratio coordinate/inverse round trips, common nonzero scale invariance and logarithmic derivative on the nonzero domain.</p><p><strong>Outside scope:</strong> Type-level dimensioned calculus for general functions/tensors, positive-domain unit policy, dimensional Jacobian matrices, logarithmic uncertainties and integration units.</p>
 </div></details>
 </section>
 <section class="section"><h2>Calibration &amp; measurement <span class="count">(10)</span></h2>
@@ -150,7 +153,7 @@
 <p><strong>Scope:</strong> Equal-precision independent real and imaginary residual density, rotation-invariant squared residual and density, positivity, conditional and iterated real Lebesgue integral normalization.</p><p><strong>Outside scope:</strong> Fubini/product-measure correspondence as a separate formal result, noncircular and correlated complex Gaussian laws, complex covariance and uncertain instrument phase.</p>
 </div></details>
 </section>
-<section class="section"><h2>Inverse problems &amp; identifiability <span class="count">(21)</span></h2>
+<section class="section"><h2>Inverse problems &amp; identifiability <span class="count">(24)</span></h2>
 <details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Exact observational equivalence and features</span></summary><div class="details"><p><code>inverse.equiv</code> · L2 · 15 statements</p>
 <p><strong>Scope:</strong> observation equivalence, feature identifiability and scalar tolerance sets</p><p><strong>Outside scope:</strong> statistical likelihood, posterior inference, quantitative resolution and general inverse algorithms</p>
 </div></details>
@@ -213,6 +216,15 @@
 </div></details>
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Nonlinear residual-model mismatch and decrease certificate</span></summary><div class="details"><p><code>inverse.nonlinear-model-bound</code> · pending · 5 statements</p>
 <p><strong>Scope:</strong> Finite weighted squared objective mismatch bound from supplied channelwise absolute remainder radii, guaranteed decrease, actual reduction bound and lower bound on positive predicted-reduction acceptance ratio.</p><p><strong>Outside scope:</strong> Deriving remainders for arbitrary forward maps, actual Gauss-Newton or LM step construction, trust-region update/convergence, nonsmooth and constrained nonlinear problems.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Exact soft thresholding and separable L1 proximal minimization</span></summary><div class="details"><p><code>inverse.soft-threshold</code> · pending · 10 statements</p>
+<p><strong>Scope:</strong> Exact real scalar soft thresholding with nonnegative penalty, subgradient certificate for positive penalty, squared-distance objective gap, unique minimizer, zero-penalty limit and separable finite-coordinate minimization.</p><p><strong>Outside scope:</strong> Coupled matrix L1 inverse, TV proximal map, ISTA/FISTA or ADMM convergence, complex/group sparsity, nonconvex regularizers.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Weighted finite-graph total variation</span></summary><div class="details"><p><code>inverse.graph-tv</code> · pending · 8 statements</p>
+<p><strong>Scope:</strong> Weighted graph anisotropic total variation, nonnegativity, orientation and translation invariance, absolute homogeneity, triangle inequality, convexity and zero variation iff edgewise constant for positive weights.</p><p><strong>Outside scope:</strong> Continuum isotropic TV, measure-valued derivatives, existence and convergence of TV solvers, adaptive mesh/refinement consistency.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Exact line search in general finite quadratic objective</span></summary><div class="details"><p><code>inverse.exact-quadratic-line</code> · pending · 9 statements</p>
+<p><strong>Scope:</strong> Scaling of finite data and regularizer operators, exact quadratic line restriction, stationary scalar step, curvature-weighted loss gap, strict decrease with nonzero cross term and global minimizer along a supplied positive-energy direction.</p><p><strong>Outside scope:</strong> Selection of the search direction, CG conjugacy/termination, nonlinear line search/trust region convergence, preconditioning and native arithmetic.</p>
 </div></details>
 </section>
 <section class="section"><h2>Field equations &amp; material physics <span class="count">(19)</span></h2>
@@ -373,7 +385,7 @@
 <p><strong>Scope:</strong> Ideal prescribed-axis point-dipole vector kernel, projected receiver coupling, reciprocity, axis reversal, axial and transverse limits, receiver null directions and inverse-cube scaling.</p><p><strong>Outside scope:</strong> Derivation from magnetostatic PDE and source distributions, finite coils and complex conductive secondary field, gradient tensor, distributed magnetization and inverse surveys.</p>
 </div></details>
 </section>
-<section class="section"><h2>Seismic &amp; elastic waves <span class="count">(16)</span></h2>
+<section class="section"><h2>Seismic &amp; elastic waves <span class="count">(18)</span></h2>
 <details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Ideal head-wave branch and intercept inverse</span></summary><div class="details"><p><code>seismic.head</code> · L2 · 11 statements</p>
 <p><strong>Scope:</strong> assumed two-layer head-wave branch, positive critical factor, algebraic depth and branch intersection</p><p><strong>Outside scope:</strong> Snell-law ray derivation, minimum admissible head-wave offset, multilayer first-arrival selection</p>
 </div></details>
@@ -422,8 +434,14 @@
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Multilayer planar-interface ray minimization</span></summary><div class="details"><p><code>seismic.multilayer-critical-rays</code> · pending · 6 statements</p>
 <p><strong>Scope:</strong> Finite leg family with shared horizontal slowness, lower bound and attained global minimum over the specified broken paths, physical admissibility and offset slope</p><p><strong>Outside scope:</strong> All ray branches, general eikonal fields, dipping/anisotropic layers, full wave modes, travel time selection and multilayer inversion</p>
 </div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Unique physical homogeneous Rayleigh secular root</span></summary><div class="details"><p><code>seismic.rayleigh-root</code> · pending · 9 statements</p>
+<p><strong>Scope:</strong> Existence and uniqueness of the nonzero subsonic Rayleigh secular root for the homogeneous isotropic model with squared shear/compressional speed ratio in [0,1/2], polynomial monotonicity and equivalence to the unsquared equation without extraneous zero/squared roots.</p><p><strong>Outside scope:</strong> Derivation from traction-free elastic half-space equations, layered/dispersive Rayleigh and Love modes, anisotropy, attenuation and inverse dispersion measurements.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Actual reduced elastic traveling-wave second derivatives</span></summary><div class="details"><p><code>seismic.elastic-plane-wave-pde</code> · pending · 9 statements</p>
+<p><strong>Scope:</strong> Positive isotropic longitudinal modulus, shear/compressional speed-squared formulas and modulus recovery with known density, actual first and second derivatives of a traveling differentiable profile, reduced 1D displacement wave equation with rho*v^2=M.</p><p><strong>Outside scope:</strong> Vector Navier equations, traction conditions, general elastic fields, mode conversion, source/receiver Green functions and FWI convergence.</p>
+</div></details>
 </section>
-<section class="section"><h2>GPR &amp; electromagnetic methods <span class="count">(19)</span></h2>
+<section class="section"><h2>GPR &amp; electromagnetic methods <span class="count">(21)</span></h2>
 <details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Ideal zero-offset GPR time and depth inverse</span></summary><div class="details"><p><code>em.gpr</code> · L2 · 11 statements</p>
 <p><strong>Scope:</strong> assumed zero-offset travel-time law, calibrated inverse, timing ambiguity and differential depth</p><p><strong>Outside scope:</strong> Maxwell wave derivation, finite offsets, dispersion and antenna response</p>
 </div></details>
@@ -481,8 +499,14 @@
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Passive conductive homogeneous dispersion branch</span></summary><div class="details"><p><code>em.conductive-dispersion</code> · pending · 10 statements</p>
 <p><strong>Scope:</strong> Nonnegative real and imaginary parts of the square-root dispersion branch for A+iB with B nonnegative; exact real and imaginary relations, phase at least attenuation for A nonnegative, lossless limit and passive exponential decay.</p><p><strong>Outside scope:</strong> Derivation of the dispersion relation from conductive Maxwell PDEs, complex field differentiation, dispersion across frequency and layers, full source and boundary problems.</p>
 </div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Complex two-wave layer-port transfer</span></summary><div class="details"><p><code>em.complex-layer-port</code> · pending · 10 statements</p>
+<p><strong>Scope:</strong> Complex homogeneous two-wave field-amplitude decomposition and reconstruction, reciprocal propagation factors, port transfer correspondence, unit determinant, matched wave and zero-thickness limits, and impedance transformation when the relevant denominator and load magnetic amplitude are nonzero.</p><p><strong>Outside scope:</strong> Full conductive Maxwell derivation, determination of impedance and exponential factors from physical frequency/thickness, stable long-stack recursion, passivity and arbitrary source/receiver coils.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Ideal low-induction cumulative depth weighting</span></summary><div class="details"><p><code>em.lin-depth-weights</code> · pending · 12 statements</p>
+<p><strong>Scope:</strong> Prescribed ideal vertical/horizontal dipole low-induction cumulative depth response functions on nonnegative normalized depth, positivity and monotonicity, layer weight nonnegativity, telescoping layer partition and homogeneous response with residual half-space weight.</p><p><strong>Outside scope:</strong> Derivation from conductive Maxwell/coil geometry, height and tilt, finite induction numbers, multifrequency complex response and inverse layered identifiability.</p>
+</div></details>
 </section>
-<section class="section"><h2>Radiometrics &amp; particle methods <span class="count">(14)</span></h2>
+<section class="section"><h2>Radiometrics &amp; particle methods <span class="count">(15)</span></h2>
 <details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Decay, half-life and ideal count-mean inverse</span></summary><div class="details"><p><code>radiometry.rates</code> · L2 · 16 statements</p>
 <p><strong>Scope:</strong> constant-rate decay formula, half-life, rate recovery and ideal count-mean identifiability</p><p><strong>Outside scope:</strong> decay ODE derivation and uniqueness, Poisson distribution, detector transport, dead time</p>
 </div></details>
@@ -525,8 +549,11 @@
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Equal-rate parent-daughter population ODE</span></summary><div class="details"><p><code>radiometry.equal-rate-decay</code> · pending · 6 statements</p>
 <p><strong>Scope:</strong> Analytic equal-rate daughter population, initial value, actual product-rule differential equation, nonnegative populations on physical domains, derivative of total population and degenerate zero-rate/parent limits.</p><p><strong>Outside scope:</strong> General branching decay networks, uniqueness of the coupled equal-rate system as a whole, long-chain equilibrium, stochastic decay counts and detector transport.</p>
 </div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Subprobability photon detector response matrix</span></summary><div class="details"><p><code>radiometry.single-event-response</code> · pending · 7 statements</p>
+<p><strong>Scope:</strong> Finite nonnegative response and source expectations, column efficiency, count loss balance and bound for single-event detection, perfect efficiency, invisible-source null direction and response/source scaling ambiguity.</p><p><strong>Outside scope:</strong> Physical photon transport, event independence, actual counting law after detection, energy-dependent efficiency calibration, pile-up, multiple counts and field detector validation.</p>
+</div></details>
 </section>
-<section class="section"><h2>NMR, hydrology, thermal &amp; geotechnical <span class="count">(15)</span></h2>
+<section class="section"><h2>NMR, hydrology, thermal &amp; geotechnical <span class="count">(19)</span></h2>
 <details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Surface/borehole NMR, Bloch and relaxation</span></summary><div class="details"><p><code>other.nmr</code> · planned</p>
 <p>Planned roadmap item; no audited scope yet.</p>
 </div></details>
@@ -572,8 +599,20 @@
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Confined homogeneous radial Darcy flow</span></summary><div class="details"><p><code>other.radial-darcy</code> · pending · 7 statements</p>
 <p><strong>Scope:</strong> Logarithmic head in a homogeneous confined aquifer, actual derivative away from zero radius, conservation of signed radial discharge, monotonicity on positive radii, transmissivity recovery and flow/transmissivity scale ambiguity.</p><p><strong>Outside scope:</strong> Transient well response, heterogeneous or unsaturated flow, source distribution, finite well geometry, groundwater transport PDEs and realistic uncertainty.</p>
 </div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Finite exponential relaxation mixtures and amplitude identifiability</span></summary><div class="details"><p><code>other.relaxation-spectrum</code> · pending · 8 statements</p>
+<p><strong>Scope:</strong> Finite nonnegative mixture decay and monotonicity for nonnegative rates, equal-rate aggregation, distinct fixed two-rate amplitude identifiability from zero and positive time samples, explicit equal-rate ambiguity.</p><p><strong>Outside scope:</strong> Unknown rates, continuous relaxation-time distributions, coil sensitivity, full Bloch equations and noise-dependent stability.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Homogeneous transverse Bloch precession</span></summary><div class="details"><p><code>other.bloch-precession</code> · pending · 9 statements</p>
+<p><strong>Scope:</strong> Actual scalar derivatives of homogeneous-field undamped transverse precession, initial conditions, signed rotation ODE, transverse squared-norm conservation, zero-frequency limit and composition of rotations.</p><p><strong>Outside scope:</strong> RF pulses, spatially varying field, rotating-frame conventions, joint T1/T2 relaxation and full vector Bloch solver.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Periodic half-space thermal response and heat equation</span></summary><div class="details"><p><code>other.thermal-harmonic</code> · pending · 8 statements</p>
+<p><strong>Scope:</strong> Prescribed real harmonic half-space temperature profile with actual time derivative, first and second spatial derivatives, reduced homogeneous heat equation when w=2*alpha*k^2, surface value and exponential amplitude envelope.</p><p><strong>Outside scope:</strong> Initial/boundary-value uniqueness, heterogeneity, transient conduction/advection, temperature-dependent properties, phase change and sensor geometry.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Cartesian baseline and line-of-sight identifiability</span></summary><div class="details"><p><code>other.cartesian-los-baseline</code> · pending · 6 statements</p>
+<p><strong>Scope:</strong> Finite Cartesian displacement baselines, common translation cancellation, reversal and chain identities, linear line-of-sight response, null-displacement ambiguity and affine observation-map baseline correspondence.</p><p><strong>Outside scope:</strong> Ellipsoid and CRS conversion, GNSS orbit/clock/atmosphere models, InSAR phase wrapping, uncertainty propagation, surface strain tensors and field displacement inversion.</p>
+</div></details>
 </section>
-<section class="section"><h2>Signals, transforms &amp; deconvolution <span class="count">(19)</span></h2>
+<section class="section"><h2>Signals, transforms &amp; deconvolution <span class="count">(20)</span></h2>
 <details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Discrete convolution, adjoint and boundary conventions</span></summary><div class="details"><p><code>signals.conv</code> · planned</p>
 <p>Planned roadmap item; no audited scope yet.</p>
 </div></details>
@@ -631,8 +670,11 @@
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Known-template least-squares amplitude and orthogonal residual</span></summary><div class="details"><p><code>signals.matched-template</code> · pending · 7 statements</p>
 <p><strong>Scope:</strong> Finite real template amplitude with nonzero squared norm, exact normal equation and loss gap, optimal amplitude, orthogonal residual, exact scaled-template recovery and Cauchy-Schwarz score bound.</p><p><strong>Outside scope:</strong> Unknown shift/phase or template family search, noise distribution and detection thresholds, multiple templates, blind deconvolution and probabilistic picking.</p>
 </div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Signed-lag finite-window correlation</span></summary><div class="details"><p><code>signals.signed-window-correlation</code> · pending · 7 statements</p>
+<p><strong>Scope:</strong> Finite signed-lag real correlation with externally zero-extended template, reflected-kernel convolution correspondence, bilinearity, shift identity, self zero-lag energy and invariance to constant data background for zero-sum shifted template.</p><p><strong>Outside scope:</strong> Normalized/complex correlation, stationary stochastic noise and false-alarm probabilities, delay estimation and sub-sample interpolation, unknown waveform alignment.</p>
+</div></details>
 </section>
-<section class="section"><h2>Numerical algorithms &amp; certified solvers <span class="count">(33)</span></h2>
+<section class="section"><h2>Numerical algorithms &amp; certified solvers <span class="count">(36)</span></h2>
 <details data-state="L3"><summary><span class="dot" style="background:#d97706;color:#ffffff" title="L3 Verified reference" aria-label="L3 Verified reference">3</span><span>Exact rational scalar solve and ridge reference</span></summary><div class="details"><p><code>numerical.rational</code> · L3 · 21 statements</p>
 <p><strong>Scope:</strong> Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection</p><p><strong>Outside scope:</strong> binary floating-point error, native correspondence, resource complexity, full mapping of list ridge to the real finite-index model, general matrix inversion</p>
 </div></details>
@@ -732,8 +774,17 @@
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Exact-real reciprocal and division enclosures</span></summary><div class="details"><p><code>numerical.interval-division</code> · pending · 6 statements</p>
 <p><strong>Scope:</strong> Exact-real centre-radius separation from zero, reciprocal difference identity, sound reciprocal radius and product-based division for a denominator ball with positive separation.</p><p><strong>Outside scope:</strong> Validated input rejection wrapper, outward rounded machine arithmetic, transcendental enclosures and native interval implementation; no soundness claim when the denominator ball includes zero.</p>
 </div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Conservative arbitrary finite control-volume exchange</span></summary><div class="details"><p><code>numerical.closed-volume-flux</code> · pending · 7 statements</p>
+<p><strong>Scope:</strong> Symmetric finite face conductances, exact cancellation of total exchange, capacity-weighted conservation for nonzero capacities, constant preservation, convex-form update and order/maximum principles under positive capacity and an explicit sufficient row CFL restriction.</p><p><strong>Outside scope:</strong> Geometric face quadrature, nonorthogonal diffusion, advective fluxes, boundaries/sources, temporal convergence and continuum consistency.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Commuting Cartesian differences and discrete curl/divergence</span></summary><div class="details"><p><code>numerical.cartesian-difference-complex</code> · pending · 7 statements</p>
+<p><strong>Scope:</strong> Scaled forward differences on the entire integer Cartesian lattice, mixed difference commutation, discrete curl of gradient and divergence of curl identities, constant and affine field consistency.</p><p><strong>Outside scope:</strong> Finite-domain boundary closures, staggered grids/DEC complexes, summation by parts, mesh-topology exactness, convergence and full electromagnetic time stepping.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Integrated P1 stiffness assembly and anchored uniqueness</span></summary><div class="details"><p><code>numerical.p1-global-assembly</code> · pending · 6 statements</p>
+<p><strong>Scope:</strong> Exact assembly of integrated local 1D affine element stiffness on arbitrary finite graph edges of positive length, weak action correspondence to weighted graph Laplacian, symmetry, nonnegative energy, edgewise nullspace and anchored boundary-value uniqueness.</p><p><strong>Outside scope:</strong> Multidimensional FEM bases, geometric mapping/Jacobians, mixed elements, existence, coercivity and mesh refinement error bounds.</p>
+</div></details>
 </section>
-<section class="section"><h2>Axiom-family integration &amp; spatial inference <span class="count">(13)</span></h2>
+<section class="section"><h2>Axiom-family integration &amp; spatial inference <span class="count">(14)</span></h2>
 <details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>AxiomAD differentiation and gradient correspondence</span></summary><div class="details"><p><code>bayes.ad</code> · planned</p>
 <p>Planned roadmap item; no audited scope yet.</p>
 </div></details>
@@ -772,6 +823,9 @@
 </div></details>
 <details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Actual directional derivatives and finite observation adjoints</span></summary><div class="details"><p><code>bayes.directional-objective</code> · pending · 6 statements</p>
 <p><strong>Scope:</strong> Actual HasDerivAt weighted residual derivative, finite sum derivative, linear observation-channel derivative and scalar composition chain rule; adjoint form of a transformed finite weighted squared objective along a differentiable parameter path.</p><p><strong>Outside scope:</strong> Full Frechet differentiability in arbitrary spaces, implicit/state-equation sensitivities, dimensional calculus and implementation correspondence to AxiomAD, native JVP/VJP or AD tapes.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Finite hierarchical joint posterior and model evidence</span></summary><div class="details"><p><code>bayes.finite-hierarchical-evidence</code> · pending · 8 statements</p>
+<p><strong>Scope:</strong> Finite model/state joint weights, nonnegative evidence and posterior masses for nonnegative inputs, model marginalization, normalization at nonzero total evidence, conditional factorization at nonzero model evidence and exclusion of zero prior/evidence model mass.</p><p><strong>Outside scope:</strong> Continuous and variable-dimensional measures, prior normalization policy, reversible-jump sampling, SMC evidence estimators, integration with actual AxiomInfer.</p>
 </div></details>
 </section>
 <section class="section"><h2>GeoInverseDB, reference evidence &amp; validation <span class="count">(9)</span></h2>

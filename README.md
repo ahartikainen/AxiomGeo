@@ -98,10 +98,17 @@ P1 element stiffness, finite-dimensional residual certificates, general
 regularization, nonlinear remainder bounds, reciprocal enclosures, conditional
 moments, complex observation density, conductive dispersion, passive reflection
 stacks, radial flow, decay, spectral inversion, template fitting, directional
-derivatives, borehole segments and dipole coupling. The library now contains
-878 theorem statements (819 L2 and 59 existing L3) and 157 independent
-fixtures. The historical verified baseline is still 319. New proof terms
-have not been elaborated or kernel-checked. No further L3 groups are added.
+derivatives, borehole segments and dipole coupling. Offline batch 020 adds
+147 more L2 candidates: sparse proximal minimization, graph TV and exact
+quadratic line search; conservative finite-volume updates, discrete vector
+identities, integrated element assembly, elastic plane waves, complex layer
+ports, the unique reduced Rayleigh root, harmonic heat flow, Bloch rotation,
+relaxation spectra, ideal induction weights, log/affine unit derivatives,
+finite model evidence, signed correlation, photon response and geodetic
+baseline contracts. The library now contains 1025 theorem statements
+(966 L2 and 59 existing L3) and 178 independent fixtures. The historical
+verified baseline is still 319. New proof terms have not been elaborated or
+kernel-checked. No further L3 groups are added.
 
 The development priority is **L2 first**. Accumulate local proof patches
 without pushing or launching Actions until the full candidate campaign is

@@ -10,7 +10,7 @@ fixtures and a complete Lean kernel/axiom receipt. Use the existing L2/L3
 campaign gate; retain the earlier L3 groups, but do not add new L3 work until
 this mathematical backlog is resolved or the user changes priorities.
 
-## Current offline campaign (019)
+## Current offline campaign (020)
 
 Audit #12 ([run 49626299642](https://github.com/ahartikainen/AxiomGeo/actions/runs/49626299642),
 commit `83c0e6fb0154db6c59f31adde44b3d3276735630`) failed during the build
@@ -20,10 +20,10 @@ use an explicit right-side inequality, balanced parentheses and the intended
 `FiniteOperators.inner` name. The previously audited historical baseline
 remains 319 statements (284 L2, 35 L3). No new evidence is asserted.
 
-The first two offline batches add 293 L2 theorem candidates in 37 scoped child
-groups. The inventory is now **878 statements: 819 L2 and 59 existing L3**.
-535 L2 and 24 L3 statements remain pending relative to audit #9. The 267
-catalogue items comprise 22 historically audited groups, 72 pending groups
+The first three offline batches add 440 L2 theorem candidates in 55 scoped child
+groups. The inventory is now **1025 statements: 966 L2 and 59 existing L3**.
+682 L2 and 24 L3 statements remain pending relative to audit #9. The 285
+catalogue items comprise 22 historically audited groups, 90 pending groups
 and 173 broad planned/ungraded items. These counts are not a percentage of
 scientific completion. See [offline campaign ledger](l2-offline-campaign.md)
 for the mapping from new proof groups to broad obligations. Every broad

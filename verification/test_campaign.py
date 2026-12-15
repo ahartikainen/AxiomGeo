@@ -125,5 +125,17 @@ class CampaignGateTests(unittest.TestCase):
         self.assertEqual(self.run_gate(), ["fail", "fail"])
 
 
+    def test_missing_offline_rayleigh_scope(self):
+        p = self.root / "verification/campaign-l2.json"
+        data = json.loads(p.read_text())
+        del data["groups"]["RayleighSecular"]
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+    def test_failed_offline_finite_volume_boundary_fixture(self):
+        next(row for row in self.bench["results"] if row["id"] == "OFF20-FV-002")["status"] = "fail"
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
