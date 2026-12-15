@@ -44,15 +44,25 @@ theorem electric_time_derivative (F : ℝ → ℝ) (v z t d : ℝ)
     (hf : HasDerivAt F d (t-z/v)) :
     HasDerivAt (electric F v z) d t := by
   have ha : HasDerivAt (fun s : ℝ => s-z/v) 1 t := (hasDerivAt_id' t).sub_const _
-  simpa only [electric, Function.comp_def, mul_one] using hf.comp t ha
+  have hfun : electric F v z = F ∘ (fun s : ℝ => s-z/v) := by
+    funext s
+    rfl
+  have hc := hf.comp t ha
+  rw [mul_one] at hc
+  rw [hfun]
+  exact hc
 
 theorem electric_space_derivative (F : ℝ → ℝ) (v z t d : ℝ)
     (hf : HasDerivAt F d (t-z/v)) :
     HasDerivAt (fun x : ℝ => electric F v x t) (-d/v) z := by
   have ha : HasDerivAt (fun x : ℝ => t-x/v) (-(1/v)) z :=
     ((hasDerivAt_id' z).div_const v).const_sub t
-  convert hf.comp z ha using 1
-  ring
+  have hfun : (fun x : ℝ => electric F v x t) = F ∘ (fun x : ℝ => t-x/v) := by
+    funext x
+    rfl
+  have hd : -d/v = d * -(1/v) := by ring
+  rw [hfun, hd]
+  exact hf.comp z ha
 
 theorem magnetic_time_derivative (F : ℝ → ℝ) (v Z z t d : ℝ)
     (hf : HasDerivAt F d (t-z/v)) :

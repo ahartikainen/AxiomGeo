@@ -13,11 +13,20 @@ theorem decay_derivative (initial rate t : ℝ) :
     HasDerivAt (Radiometrics.decay initial rate)
       (-rate * Radiometrics.decay initial rate t) t := by
   have hlin : HasDerivAt (fun x : ℝ => -(rate*x)) (-rate) t := by
-    simpa only [mul_one] using ((hasDerivAt_id' t).const_mul rate).neg
-  have he := (Real.hasDerivAt_exp (-(rate*t))).comp t hlin
-  unfold Radiometrics.decay
-  convert he.const_mul initial using 1
-  ring
+    simpa only [neg_mul, mul_one] using (hasDerivAt_id' t).const_mul (-rate)
+  have he : HasDerivAt (fun x : ℝ => Real.exp (-(rate*x)))
+      (Real.exp (-(rate*t)) * -rate) t :=
+    (Real.hasDerivAt_exp (-(rate*t))).comp t hlin
+  have hfun : Radiometrics.decay initial rate =
+      (fun x : ℝ => initial * Real.exp (-(rate*x))) := by
+    funext x
+    rfl
+  have hd : -rate * Radiometrics.decay initial rate t =
+      initial * (Real.exp (-(rate*t)) * -rate) := by
+    unfold Radiometrics.decay
+    ring
+  rw [hd, hfun]
+  exact he.const_mul initial
 
 theorem decay_ode (initial rate t : ℝ) :
     deriv (Radiometrics.decay initial rate) t =
@@ -105,8 +114,12 @@ theorem poisson_has_sum_one (mean : ℝ) : HasSum (Noise.poissonMass mean) 1 := 
     rw [Real.exp_eq_exp_ℝ]
     exact NormedSpace.expSeries_div_hasSum_exp mean
   have hp := hs.mul_left (Real.exp (-mean))
-  simpa only [Noise.poissonMass, mul_div_assoc, ← Real.exp_add, neg_add_cancel,
-    Real.exp_zero] using hp
+  have hfun : (fun n : ℕ => Real.exp (-mean) * (mean^n / (Nat.factorial n : ℝ))) =
+      Noise.poissonMass mean := by
+    funext n
+    simp only [Noise.poissonMass, mul_div_assoc]
+  rw [hfun, ← Real.exp_add, neg_add_cancel, Real.exp_zero] at hp
+  exact hp
 
 theorem poisson_normalized (mean : ℝ) : (∑' n : ℕ, Noise.poissonMass mean n) = 1 :=
   (poisson_has_sum_one mean).tsum_eq

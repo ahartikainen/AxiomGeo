@@ -28,8 +28,13 @@ theorem radial_flux_derivative (k r : ℝ) (hr : r ≠ 0) :
   have hpow : HasDerivAt (fun s : ℝ => s^2) (2*r) r := by
     convert (hasDerivAt_id' r).pow 2 using 1 <;> simp
   have hfield : HasDerivAt (radialField k) (k * (-(2*r) / (r^2)^2)) r := by
-    unfold radialField
-    simpa only [div_eq_mul_inv] using (hpow.inv (pow_ne_zero 2 hr)).const_mul k
+    have hi : HasDerivAt (fun s : ℝ => (s^2)⁻¹) (-(2*r) / (r^2)^2) r := by
+      convert hpow.inv (pow_ne_zero 2 hr) using 1 <;> first | rfl | (funext s; rfl)
+    have hfun : radialField k = (fun s : ℝ => k * (s^2)⁻¹) := by
+      funext s
+      simp only [radialField, div_eq_mul_inv]
+    rw [hfun]
+    exact hi.const_mul k
   convert hpow.mul hfield using 1
   unfold radialField
   field_simp [hr] <;> ring
@@ -75,7 +80,7 @@ theorem offset_potential_derivative (k x z : ℝ) (hq : 0 < x^2+z^2) :
   have hpoly : HasDerivAt (fun t : ℝ => x^2+t^2) (2*z) z := by
     have hpow : HasDerivAt (fun t : ℝ => t^2) (2*z) z := by
       convert (hasDerivAt_id' z).pow 2 using 1 <;> simp
-    simpa only [zero_add] using (hasDerivAt_const z (x^2)).add hpow
+    exact hpow.const_add (x^2)
   have hroot : HasDerivAt (fun t : ℝ => Real.sqrt (x^2+t^2))
       (1 / (2 * Real.sqrt (x^2+z^2)) * (2*z)) z := by
     exact (Real.hasDerivAt_sqrt (ne_of_gt hq)).comp z hpoly
