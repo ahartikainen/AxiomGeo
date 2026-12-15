@@ -1,7 +1,7 @@
 {
-  "campaign": "006-l3-exact-reference-pilot",
-  "scope": "L3 candidate scope: executable exact rational reference algorithms with checked algebraic correctness and applicable finite-iteration error bounds; not native or floating-point correspondence",
-  "requires_l2_campaign": "008-011-l2-physics",
+  "campaign": "012-015-l3-exact-reference-extension",
+  "scope": "Executable exact-rational reference algorithms with checked algebraic correctness, real correspondence and applicable conditional finite-iteration, quadrature or residual error bounds; not native or floating-point correspondence",
+  "requires_l2_campaign": "012-015-l2-layered-numerical-foundations",
   "groups": {
     "ExactRational": {
       "scope": "Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection",
@@ -56,6 +56,58 @@
       ],
       "requires_l2_groups": [
         "Inverse",
+        "LinearInverse"
+      ]
+    },
+    "ConvolutionReference": {
+      "scope": "Executable exact-rational finite-window convolution, real cast correspondence, empty input, delta and causal two-tap fixtures",
+      "outside_scope": "Optimized convolution, FFT correspondence, large-array storage/performance, floating-point/native implementation",
+      "theorems": [
+        "AxiomGeo.ConvolutionReference.real_correspondence",
+        "AxiomGeo.ConvolutionReference.rational_delta",
+        "AxiomGeo.ConvolutionReference.empty_input",
+        "AxiomGeo.ConvolutionReference.two_tap_first_fixture",
+        "AxiomGeo.ConvolutionReference.two_tap_second_fixture"
+      ],
+      "requires_l2_groups": [
+        "Convolution"
+      ]
+    },
+    "QuadratureReference": {
+      "scope": "Executable checked rational midpoint and panel estimate with nonnegative radius, input rejection, real correspondence and conditional real integral certificate given exact midpoint value and Lipschitz bound",
+      "outside_scope": "Computing certificates for arbitrary functions, composite/adaptive integration, transcendental enclosures and native error",
+      "theorems": [
+        "AxiomGeo.QuadratureReference.reject_reversed",
+        "AxiomGeo.QuadratureReference.reject_negative_bound",
+        "AxiomGeo.QuadratureReference.valid_estimate",
+        "AxiomGeo.QuadratureReference.accepted_inputs",
+        "AxiomGeo.QuadratureReference.accepted_values",
+        "AxiomGeo.QuadratureReference.nonnegative_error",
+        "AxiomGeo.QuadratureReference.midpoint_correspondence",
+        "AxiomGeo.QuadratureReference.integral_certificate",
+        "AxiomGeo.QuadratureReference.zero_width_fixture"
+      ],
+      "requires_l2_groups": [
+        "MidpointBound"
+      ]
+    },
+    "Linear2Reference": {
+      "scope": "Executable exact-rational nonsingular 2x2 solve with singular rejection, soundness/completeness, cast correspondence and real componentwise residual certificates",
+      "outside_scope": "General dense/sparse factorizations, near-singular input perturbations, numerical complexity, binary floating point and native refinement",
+      "theorems": [
+        "AxiomGeo.Linear2Reference.singular_rejected",
+        "AxiomGeo.Linear2Reference.nonsingular_result",
+        "AxiomGeo.Linear2Reference.accepted_nonsingular",
+        "AxiomGeo.Linear2Reference.solve_sound",
+        "AxiomGeo.Linear2Reference.solve_complete",
+        "AxiomGeo.Linear2Reference.real_correspondence",
+        "AxiomGeo.Linear2Reference.real_nonsingular",
+        "AxiomGeo.Linear2Reference.real_error_certificate",
+        "AxiomGeo.Linear2Reference.exact_fixture",
+        "AxiomGeo.Linear2Reference.singular_fixture"
+      ],
+      "requires_l2_groups": [
+        "Linear2",
         "LinearInverse"
       ]
     }

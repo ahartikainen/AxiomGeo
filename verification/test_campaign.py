@@ -67,6 +67,24 @@ class CampaignGateTests(unittest.TestCase):
         p.write_text(json.dumps(data))
         self.assertEqual(self.run_gate(), ["fail", "fail"])
 
+    def test_missing_numerical_group(self):
+        p = self.root / "verification/campaign-l3.json"
+        data = json.loads(p.read_text())
+        del data["groups"]["QuadratureReference"]
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+    def test_failed_new_reference_fixture(self):
+        next(row for row in self.bench["results"] if row["id"] == "LIN2-004")["status"] = "fail"
+        self.assertEqual(self.run_gate(), ["fail", "fail"])
+
+    def test_invalid_new_reference_prerequisite(self):
+        p = self.root / "verification/campaign-l3.json"
+        data = json.loads(p.read_text())
+        data["groups"]["ConvolutionReference"]["requires_l2_groups"] = ["NoSuchGroup"]
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.run_gate(), ["pass", "fail"])
+
     def test_failed_physics_fixture(self):
         next(row for row in self.bench["results"] if row["id"] == "DEC-003")["status"] = "fail"
         self.assertEqual(self.run_gate(), ["fail", "fail"])

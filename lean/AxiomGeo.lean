@@ -29,3 +29,10 @@ import AxiomGeo.Physics.Potential
 import AxiomGeo.Physics.SeismicRays
 import AxiomGeo.Physics.EMWaves
 import AxiomGeo.Physics.DecayProbability
+import AxiomGeo.Physics.Layered
+import AxiomGeo.L2.Convolution
+import AxiomGeo.L2.MidpointBound
+import AxiomGeo.L2.Linear2
+import AxiomGeo.L3.ConvolutionReference
+import AxiomGeo.L3.QuadratureReference
+import AxiomGeo.L3.Linear2Reference

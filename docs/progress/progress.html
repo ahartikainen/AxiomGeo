@@ -4,12 +4,12 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px}h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}.muted{color:var(--muted)}a{color:var(--accent)}.legend,.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}.legend span{display:inline-flex;align-items:center;gap:6px;font-size:13px}.dot{display:inline-grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-weight:700;font-size:14px}.filters input,.filters select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}.filters input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:16px;align-items:start}.section{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}summary{cursor:pointer;display:flex;align-items:center;gap:9px;list-style:none}summary::after{content:'+';margin-left:auto;color:var(--muted)}details[open] summary::after{content:'−'}summary::-webkit-details-marker{display:none}.details{padding-left:38px;font-size:14px;color:var(--muted)}code{overflow-wrap:anywhere;font-size:12px}[hidden]{display:none!important}.count{font-size:13px;font-weight:400;color:var(--muted)}footer{margin-top:24px;font-size:13px;color:var(--muted)}
 </style></head><body><main>
 <h1>AxiomGeo · verification map</h1>
-<p>195 scoped work items · 22 audited groups · 319 statements in last successful audit</p>
-<p class="muted"><a href="https://github.com/ahartikainen/AxiomGeo/actions/runs/49469645888">Audit 49469645888 · 633f6ab · 61 fixtures · 8 gate tests</a></p>
-<p class="muted">Levels refer to restricted audited scopes, not whole methods or current-HEAD certification. Click any item for scope and remaining work.</p>
+<p>202 scoped work items · 22 audited groups · 319 statements in last successful audit</p>
+<p class="muted"><a href="https://github.com/ahartikainen/AxiomGeo/actions/runs/49520451174">Audit 49520451174 · f4955c2 · 61 fixtures · 8 gate tests</a></p>
+<p class="muted">Proof inputs differ from the last successful audit; levels are historical scope evidence. Click any item for scope and remaining work.</p>
 <div class="legend">
 <span><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span> Planned (173)</span>
-<span><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span> Awaiting audit (0)</span>
+<span><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span> Awaiting audit (7)</span>
 <span><span class="dot" style="background:#64748b;color:#ffffff" title="L0 Specification" aria-label="L0 Specification">0</span> L0 Specification (0)</span>
 <span><span class="dot" style="background:#805ad5;color:#ffffff" title="L1 Checked properties" aria-label="L1 Checked properties">1</span> L1 Checked properties (0)</span>
 <span><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span> L2 Scoped correctness (20)</span>
@@ -161,7 +161,7 @@
 <p>Planned roadmap item; no audited scope yet.</p>
 </div></details>
 </section>
-<section class="section"><h2>Field equations &amp; material physics <span class="count">(12)</span></h2>
+<section class="section"><h2>Field equations &amp; material physics <span class="count">(13)</span></h2>
 <details data-state="L2"><summary><span class="dot" style="background:#2563eb;color:#ffffff" title="L2 Scoped correctness" aria-label="L2 Scoped correctness">2</span><span>Radial potential, DC flux and uniform sphere</span></summary><div class="details"><p><code>fields.radial</code> · L2 · 17 statements</p>
 <p><strong>Scope:</strong> Radial inverse-distance potential derivative and source-free conservative flux, hemispherical DC source normalization and uniqueness of its coefficient, insulating-plane normal derivative, uniform-ball interior Poisson radial source, surface matching and exterior vertical gravity gradient</p><p><strong>Outside scope:</strong> Full 3D differential-operator correspondence, distributional source and boundary-value uniqueness, integration of arbitrary density, terrain and anisotropy</p>
 </div></details>
@@ -197,6 +197,9 @@
 </div></details>
 <details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Anisotropic and heterogeneous materials</span></summary><div class="details"><p><code>fields.anisotropy</code> · planned</p>
 <p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Two-slab effective resistivity and normal-time ambiguity</span></summary><div class="details"><p><code>fields.slab-effective</code> · pending · 15 statements</p>
+<p><strong>Scope:</strong> Uniform-current normal and uniform-field tangential two-slab resistivity, positive series/sheet coefficients, effective-resistivity contrast/order, homogeneous limit, normal travel time and thickness/slowness ambiguity</p><p><strong>Outside scope:</strong> Surface-electrode VES, arbitrary layers, transfer matrices, lateral fields and full 3D boundary-value uniqueness</p>
 </div></details>
 </section>
 <section class="section"><h2>DC resistivity &amp; induced polarization <span class="count">(10)</span></h2>
@@ -429,7 +432,7 @@
 <p>Planned roadmap item; no audited scope yet.</p>
 </div></details>
 </section>
-<section class="section"><h2>Signals, transforms &amp; deconvolution <span class="count">(12)</span></h2>
+<section class="section"><h2>Signals, transforms &amp; deconvolution <span class="count">(14)</span></h2>
 <details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Discrete convolution, adjoint and boundary conventions</span></summary><div class="details"><p><code>signals.conv</code> · planned</p>
 <p>Planned roadmap item; no audited scope yet.</p>
 </div></details>
@@ -466,8 +469,14 @@
 <details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Reproducible processing graph and raw-data provenance</span></summary><div class="details"><p><code>signals.provenance</code> · planned</p>
 <p>Planned roadmap item; no audited scope yet.</p>
 </div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Finite-window convolution, adjoint and zero-loss ambiguity</span></summary><div class="details"><p><code>signals.conv-window</code> · pending · 14 statements</p>
+<p><strong>Scope:</strong> Finite rectangular zero-padded signed-lag convolution, linearity, delta identity, causal support, reflected-kernel transpose, null-direction ambiguity and positive-penalty zero-loss uniqueness</p><p><strong>Outside scope:</strong> Circular/full FFT conventions, arbitrary-grid signals, general regularized minimizer existence/solution, blind deconvolution and floating-point bounds</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Exact-rational finite-window convolution reference</span></summary><div class="details"><p><code>signals.conv-rational</code> · pending · 5 statements</p>
+<p><strong>Scope:</strong> Executable exact-rational finite-window convolution, real cast correspondence, empty input, delta and causal two-tap fixtures</p><p><strong>Outside scope:</strong> Optimized convolution, FFT correspondence, large-array storage/performance, floating-point/native implementation</p>
+</div></details>
 </section>
-<section class="section"><h2>Numerical algorithms &amp; certified solvers <span class="count">(19)</span></h2>
+<section class="section"><h2>Numerical algorithms &amp; certified solvers <span class="count">(23)</span></h2>
 <details data-state="L3"><summary><span class="dot" style="background:#d97706;color:#ffffff" title="L3 Verified reference" aria-label="L3 Verified reference">3</span><span>Exact rational scalar solve and ridge reference</span></summary><div class="details"><p><code>numerical.rational</code> · L3 · 21 statements</p>
 <p><strong>Scope:</strong> Executable checked rational linear/affine solve, real linear equation correspondence, bounded correction error, list sufficient statistics and exact unique scalar ridge minimizer with input rejection</p><p><strong>Outside scope:</strong> binary floating-point error, native correspondence, resource complexity, full mapping of list ridge to the real finite-index model, general matrix inversion</p>
 </div></details>
@@ -524,6 +533,18 @@
 </div></details>
 <details data-state="planned"><summary><span class="dot" style="background:#e2e8f0;color:#475569" title="Planned" aria-label="Planned">·</span><span>Reference/native numerical error composition</span></summary><div class="details"><p><code>numerical.errors</code> · planned</p>
 <p>Planned roadmap item; no audited scope yet.</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Real midpoint integral error and sample-error bounds</span></summary><div class="details"><p><code>numerical.midpoint-bound</code> · pending · 6 statements</p>
+<p><strong>Scope:</strong> Real interval integral midpoint panel with certified Lipschitz pointwise bound, conservative L*(b-a)^2/2 radius, exact constants and sample-error propagation</p><p><strong>Outside scope:</strong> Composite/adaptive quadrature, sharper Lipschitz constants, certified derivative and transcendental oracles, general nonintegrable inputs</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Two-by-two algebraic solve and residual bounds</span></summary><div class="details"><p><code>numerical.linear2</code> · pending · 7 statements</p>
+<p><strong>Scope:</strong> Nonsingular two-by-two Cramer equations over a field, uniqueness, residual identities and componentwise real a posteriori bounds</p><p><strong>Outside scope:</strong> Arbitrary-dimensional/sparse systems, rank-deficient solution sets, normwise conditioning and floating-point analysis</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Exact-rational certified midpoint panel</span></summary><div class="details"><p><code>numerical.midpoint-reference</code> · pending · 9 statements</p>
+<p><strong>Scope:</strong> Executable checked rational midpoint and panel estimate with nonnegative radius, input rejection, real correspondence and conditional real integral certificate given exact midpoint value and Lipschitz bound</p><p><strong>Outside scope:</strong> Computing certificates for arbitrary functions, composite/adaptive integration, transcendental enclosures and native error</p>
+</div></details>
+<details data-state="pending"><summary><span class="dot" style="background:#f1f5f9;color:#475569" title="Awaiting audit" aria-label="Awaiting audit">?</span><span>Exact-rational two-by-two solve and error certificate</span></summary><div class="details"><p><code>numerical.linear2-reference</code> · pending · 10 statements</p>
+<p><strong>Scope:</strong> Executable exact-rational nonsingular 2x2 solve with singular rejection, soundness/completeness, cast correspondence and real componentwise residual certificates</p><p><strong>Outside scope:</strong> General dense/sparse factorizations, near-singular input perturbations, numerical complexity, binary floating point and native refinement</p>
 </div></details>
 </section>
 <section class="section"><h2>Axiom-family integration &amp; spatial inference <span class="count">(10)</span></h2>

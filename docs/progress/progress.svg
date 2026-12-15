@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1995" viewBox="0 0 840 1995" role="img" aria-labelledby="map-title map-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="2031" viewBox="0 0 840 2031" role="img" aria-labelledby="map-title map-desc">
 <title id="map-title">AxiomGeo library verification map</title>
-<desc id="map-desc">195 scoped work items · 22 audited groups · 319 statements in last successful audit. Each circle is a scoped roadmap item. Levels refer to restricted audited scopes, not whole methods or current-HEAD certification.</desc>
+<desc id="map-desc">202 scoped work items · 22 audited groups · 319 statements in last successful audit. Each circle is a scoped roadmap item. Proof inputs differ from the last successful audit; levels are historical scope evidence.</desc>
 <style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.heading{font-weight:700;fill:#0f172a}.meta{fill:#475569}.circle-text{font-weight:700;text-anchor:middle;dominant-baseline:central}</style>
-<rect width="840" height="1995" rx="14" fill="#f8fafc"/>
+<rect width="840" height="2031" rx="14" fill="#f8fafc"/>
 <text x="30" y="42" class="heading" font-size="29">AxiomGeo · verification map</text>
-<text x="30" y="72" class="meta" font-size="18">195 scoped work items · 22 audited groups · 319 statements in last successful audit</text>
-<text x="30" y="98" class="meta" font-size="15">Audit 49469645888 · 633f6ab · 61 fixtures · 8 gate tests</text>
+<text x="30" y="72" class="meta" font-size="18">202 scoped work items · 22 audited groups · 319 statements in last successful audit</text>
+<text x="30" y="98" class="meta" font-size="15">Audit 49520451174 · f4955c2 · 61 fixtures · 8 gate tests</text>
 <g><title>Planned: 173</title><circle cx="42" cy="126" r="12" fill="#e2e8f0" stroke="#94a3b8"/><text x="42" y="126" font-size="13" fill="#475569" class="circle-text">·</text></g>
 <text x="60" y="131" class="meta" font-size="15">Planned (173)</text>
-<g><title>Pending: 0</title><circle cx="237" cy="126" r="12" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="237" y="126" font-size="13" fill="#475569" class="circle-text">?</text></g>
-<text x="255" y="131" class="meta" font-size="15">Pending (0)</text>
+<g><title>Pending: 7</title><circle cx="237" cy="126" r="12" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="237" y="126" font-size="13" fill="#475569" class="circle-text">?</text></g>
+<text x="255" y="131" class="meta" font-size="15">Pending (7)</text>
 <g><title>L0 Spec: 0</title><circle cx="432" cy="126" r="12" fill="#64748b" stroke="#64748b"/><text x="432" y="126" font-size="13" fill="#ffffff" class="circle-text">0</text></g>
 <text x="450" y="131" class="meta" font-size="15">L0 Spec (0)</text>
 <g><title>L1 Properties: 0</title><circle cx="627" cy="126" r="12" fill="#805ad5" stroke="#805ad5"/><text x="627" y="126" font-size="13" fill="#ffffff" class="circle-text">1</text></g>
@@ -77,7 +77,7 @@
 <g><title>inverse.time-lapse: Time-lapse and dynamic inversion — planned</title><circle cx="549" cy="544" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="549" y="544" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <rect x="20" y="590" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="617" class="heading" font-size="19">Field equations &amp; material physics</text>
-<text x="805" y="617" text-anchor="end" class="meta" font-size="15">1/12 audited</text>
+<text x="805" y="617" text-anchor="end" class="meta" font-size="15">1/13 audited</text>
 <g><title>fields.radial: Radial potential, DC flux and uniform sphere — L2 · 17 statements</title><circle cx="45" cy="640" r="14" fill="#2563eb" stroke="#2563eb"/><text x="45" y="640" font-size="15" fill="#ffffff" class="circle-text">2</text></g>
 <g><title>fields.vector: Vector/tensor differential operators and integral identities — planned</title><circle cx="81" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>fields.pde: General Laplace/Poisson boundary and source problems — planned</title><circle cx="117" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -90,6 +90,7 @@
 <g><title>fields.em-mix: Permittivity mixing, dispersion and effective media — planned</title><circle cx="369" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>fields.moduli: Elastic bounds, Gassmann and fluid substitution — planned</title><circle cx="405" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="405" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>fields.anisotropy: Anisotropic and heterogeneous materials — planned</title><circle cx="441" cy="640" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="640" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>fields.slab-effective: Two-slab effective resistivity and normal-time ambiguity — pending · 15 statements</title><circle cx="477" cy="640" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="477" y="640" font-size="15" fill="#475569" class="circle-text">?</text></g>
 <rect x="20" y="686" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="713" class="heading" font-size="19">DC resistivity &amp; induced polarization</text>
 <text x="805" y="713" text-anchor="end" class="meta" font-size="15">1/10 audited</text>
@@ -185,7 +186,7 @@
 <g><title>other.remote: Optical, hyperspectral and microwave observations — planned</title><circle cx="441" cy="1312" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="1312" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <rect x="20" y="1358" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1385" class="heading" font-size="19">Signals, transforms &amp; deconvolution</text>
-<text x="805" y="1385" text-anchor="end" class="meta" font-size="15">0/12 audited</text>
+<text x="805" y="1385" text-anchor="end" class="meta" font-size="15">0/14 audited</text>
 <g><title>signals.conv: Discrete convolution, adjoint and boundary conventions — planned</title><circle cx="45" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>signals.dft: DFT/FFT normalization, inverse and Parseval — planned</title><circle cx="81" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>signals.nonuniform: NUFFT, Lomb-Scargle and irregular sampling — planned</title><circle cx="117" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -198,9 +199,11 @@
 <g><title>signals.picking: Peak, edge, change-point and waveform detection — planned</title><circle cx="369" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>signals.fk: Frequency-wavenumber and polarization analysis — planned</title><circle cx="405" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="405" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>signals.provenance: Reproducible processing graph and raw-data provenance — planned</title><circle cx="441" cy="1408" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="441" y="1408" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<rect x="20" y="1454" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
+<g><title>signals.conv-window: Finite-window convolution, adjoint and zero-loss ambiguity — pending · 14 statements</title><circle cx="477" cy="1408" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="477" y="1408" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>signals.conv-rational: Exact-rational finite-window convolution reference — pending · 5 statements</title><circle cx="513" cy="1408" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="513" y="1408" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<rect x="20" y="1454" width="800" height="122" rx="9" fill="white" stroke="#e2e8f0"/>
 <text x="30" y="1481" class="heading" font-size="19">Numerical algorithms &amp; certified solvers</text>
-<text x="805" y="1481" text-anchor="end" class="meta" font-size="15">2/19 audited</text>
+<text x="805" y="1481" text-anchor="end" class="meta" font-size="15">2/23 audited</text>
 <g><title>numerical.rational: Exact rational scalar solve and ridge reference — L3 · 21 statements</title><circle cx="45" cy="1504" r="14" fill="#d97706" stroke="#d97706"/><text x="45" y="1504" font-size="15" fill="#ffffff" class="circle-text">3</text></g>
 <g><title>numerical.bisect: Exact rational bisection and root error — L3 · 14 statements</title><circle cx="81" cy="1504" r="14" fill="#d97706" stroke="#d97706"/><text x="81" y="1504" font-size="15" fill="#ffffff" class="circle-text">3</text></g>
 <g><title>numerical.interval: Interval arithmetic and transcendental enclosures — planned</title><circle cx="117" cy="1504" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1504" font-size="15" fill="#475569" class="circle-text">·</text></g>
@@ -220,55 +223,59 @@
 <g><title>numerical.adaptive: Adaptive discretization and multigrid — planned</title><circle cx="621" cy="1504" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="621" y="1504" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>numerical.adjoint: Discrete adjoints, sensitivities and implicit differentiation — planned</title><circle cx="657" cy="1504" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="657" y="1504" font-size="15" fill="#475569" class="circle-text">·</text></g>
 <g><title>numerical.errors: Reference/native numerical error composition — planned</title><circle cx="693" cy="1504" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="693" y="1504" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<rect x="20" y="1550" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
-<text x="30" y="1577" class="heading" font-size="19">Axiom-family integration &amp; spatial inference</text>
-<text x="805" y="1577" text-anchor="end" class="meta" font-size="15">0/10 audited</text>
-<g><title>bayes.ad: AxiomAD differentiation and gradient correspondence — planned</title><circle cx="45" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.infer: AxiomInfer HMC/NUTS/RMHMC, SMC and VI integration — planned</title><circle cx="81" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.posterior: Posterior, MAP, Laplace and model comparison — planned</title><circle cx="117" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.gp: AxiomGP spatial priors, kernels and kriging — planned</title><circle cx="153" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.random: Random fields, SPDEs and stochastic geology — planned</title><circle cx="189" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.filter: Filtering/smoothing and dynamic/ensemble inference — planned</title><circle cx="225" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.transdim: Transdimensional layers, objects and model uncertainty — planned</title><circle cx="261" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.hier: Hierarchical and joint calibration inference — planned</title><circle cx="297" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.uq: Posterior predictive, resolution and uncertainty propagation — planned</title><circle cx="333" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>bayes.surrogate: Surrogates, multifidelity and probabilistic numerics — planned</title><circle cx="369" cy="1600" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="1600" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<rect x="20" y="1646" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
-<text x="30" y="1673" class="heading" font-size="19">GeoInverseDB, reference evidence &amp; validation</text>
-<text x="805" y="1673" text-anchor="end" class="meta" font-size="15">0/9 audited</text>
-<g><title>validation.analytic: Analytical and independent synthetic fixtures — planned</title><circle cx="45" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.textbook: Worked textbook cases with provenance — planned</title><circle cx="81" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.nonid: Mandatory non-identifiable benchmark families — planned</title><circle cx="117" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.noise: Calibration, noise, missing and adversarial datasets — planned</title><circle cx="153" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.field: Field datasets, licenses, metadata and ground truth — planned</title><circle cx="189" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.cross: Independent comparisons with existing solvers — planned</title><circle cx="225" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.sbc: Simulation-based calibration and coverage — planned</title><circle cx="261" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.perf: Scaling, memory and reproducible performance benchmarks — planned</title><circle cx="297" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>validation.audit: Proof inventory, audit receipts and scope regression gates — planned</title><circle cx="333" cy="1696" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="1696" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<rect x="20" y="1742" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
-<text x="30" y="1769" class="heading" font-size="19">Native implementation &amp; public interfaces</text>
-<text x="805" y="1769" text-anchor="end" class="meta" font-size="15">0/10 audited</text>
-<g><title>native.rust: Rust kernels and typed physical APIs — planned</title><circle cx="45" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.refinement: Reference/native correspondence — planned</title><circle cx="81" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.float: IEEE floating-point and special-function bounds — planned</title><circle cx="117" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.parallel: Parallel, streaming and deterministic reductions — planned</title><circle cx="153" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.sparse: Sparse data/mesh operators and memory efficiency — planned</title><circle cx="189" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.gpu: GPU kernels and correspondence — planned</title><circle cx="225" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.io: Scientific formats, units and survey/mesh interchange — planned</title><circle cx="261" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.python: Python APIs, NumPy/xarray and Pint interop — planned</title><circle cx="297" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.interop: Axiom-family versioning and stable interoperability — planned</title><circle cx="333" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>native.packaging: Packaging, documentation and examples — planned</title><circle cx="369" cy="1792" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="1792" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<rect x="20" y="1838" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
-<text x="30" y="1865" class="heading" font-size="19">AxiomGeo Studio &amp; scientific exploration</text>
-<text x="805" y="1865" text-anchor="end" class="meta" font-size="15">0/8 audited</text>
-<g><title>studio.signals: Signal, spectral and dispersion exploration — planned</title><circle cx="45" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>studio.maps: Maps, profiles, survey geometry and topography — planned</title><circle cx="81" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>studio.sections: Linked sections, drillholes and 2D/3D models — planned</title><circle cx="117" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>studio.uncert: Uncertainty, residuals, sensitivity and resolution views — planned</title><circle cx="153" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>studio.live: Interactive inversion, convergence and model editing — planned</title><circle cx="189" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>studio.design: Survey design and time-lapse dashboards — planned</title><circle cx="225" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>studio.webgpu: Offline/interactive WebGPU/WASM and native backend — planned</title><circle cx="261" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<g><title>studio.export: Reproducible visual exports and reporting — planned</title><circle cx="297" cy="1888" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1888" font-size="15" fill="#475569" class="circle-text">·</text></g>
-<text x="30" y="1960" class="meta" font-size="14">Levels refer to restricted audited scopes, not whole methods or current-HEAD certification.</text>
-<text x="30" y="1981" class="meta" font-size="14">One circle per item. See the full inventory for exact scope and outstanding obligations.</text>
+<g><title>numerical.midpoint-bound: Real midpoint integral error and sample-error bounds — pending · 6 statements</title><circle cx="729" cy="1504" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="729" y="1504" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>numerical.linear2: Two-by-two algebraic solve and residual bounds — pending · 7 statements</title><circle cx="765" cy="1504" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="765" y="1504" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>numerical.midpoint-reference: Exact-rational certified midpoint panel — pending · 9 statements</title><circle cx="45" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="45" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<g><title>numerical.linear2-reference: Exact-rational two-by-two solve and error certificate — pending · 10 statements</title><circle cx="81" cy="1540" r="14" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/><text x="81" y="1540" font-size="15" fill="#475569" class="circle-text">?</text></g>
+<rect x="20" y="1586" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
+<text x="30" y="1613" class="heading" font-size="19">Axiom-family integration &amp; spatial inference</text>
+<text x="805" y="1613" text-anchor="end" class="meta" font-size="15">0/10 audited</text>
+<g><title>bayes.ad: AxiomAD differentiation and gradient correspondence — planned</title><circle cx="45" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.infer: AxiomInfer HMC/NUTS/RMHMC, SMC and VI integration — planned</title><circle cx="81" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.posterior: Posterior, MAP, Laplace and model comparison — planned</title><circle cx="117" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.gp: AxiomGP spatial priors, kernels and kriging — planned</title><circle cx="153" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.random: Random fields, SPDEs and stochastic geology — planned</title><circle cx="189" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.filter: Filtering/smoothing and dynamic/ensemble inference — planned</title><circle cx="225" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.transdim: Transdimensional layers, objects and model uncertainty — planned</title><circle cx="261" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.hier: Hierarchical and joint calibration inference — planned</title><circle cx="297" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.uq: Posterior predictive, resolution and uncertainty propagation — planned</title><circle cx="333" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>bayes.surrogate: Surrogates, multifidelity and probabilistic numerics — planned</title><circle cx="369" cy="1636" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="1636" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<rect x="20" y="1682" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
+<text x="30" y="1709" class="heading" font-size="19">GeoInverseDB, reference evidence &amp; validation</text>
+<text x="805" y="1709" text-anchor="end" class="meta" font-size="15">0/9 audited</text>
+<g><title>validation.analytic: Analytical and independent synthetic fixtures — planned</title><circle cx="45" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.textbook: Worked textbook cases with provenance — planned</title><circle cx="81" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.nonid: Mandatory non-identifiable benchmark families — planned</title><circle cx="117" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.noise: Calibration, noise, missing and adversarial datasets — planned</title><circle cx="153" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.field: Field datasets, licenses, metadata and ground truth — planned</title><circle cx="189" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.cross: Independent comparisons with existing solvers — planned</title><circle cx="225" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.sbc: Simulation-based calibration and coverage — planned</title><circle cx="261" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.perf: Scaling, memory and reproducible performance benchmarks — planned</title><circle cx="297" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>validation.audit: Proof inventory, audit receipts and scope regression gates — planned</title><circle cx="333" cy="1732" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="1732" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<rect x="20" y="1778" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
+<text x="30" y="1805" class="heading" font-size="19">Native implementation &amp; public interfaces</text>
+<text x="805" y="1805" text-anchor="end" class="meta" font-size="15">0/10 audited</text>
+<g><title>native.rust: Rust kernels and typed physical APIs — planned</title><circle cx="45" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.refinement: Reference/native correspondence — planned</title><circle cx="81" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.float: IEEE floating-point and special-function bounds — planned</title><circle cx="117" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.parallel: Parallel, streaming and deterministic reductions — planned</title><circle cx="153" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.sparse: Sparse data/mesh operators and memory efficiency — planned</title><circle cx="189" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.gpu: GPU kernels and correspondence — planned</title><circle cx="225" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.io: Scientific formats, units and survey/mesh interchange — planned</title><circle cx="261" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.python: Python APIs, NumPy/xarray and Pint interop — planned</title><circle cx="297" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.interop: Axiom-family versioning and stable interoperability — planned</title><circle cx="333" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="333" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>native.packaging: Packaging, documentation and examples — planned</title><circle cx="369" cy="1828" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="369" y="1828" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<rect x="20" y="1874" width="800" height="86" rx="9" fill="white" stroke="#e2e8f0"/>
+<text x="30" y="1901" class="heading" font-size="19">AxiomGeo Studio &amp; scientific exploration</text>
+<text x="805" y="1901" text-anchor="end" class="meta" font-size="15">0/8 audited</text>
+<g><title>studio.signals: Signal, spectral and dispersion exploration — planned</title><circle cx="45" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="45" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>studio.maps: Maps, profiles, survey geometry and topography — planned</title><circle cx="81" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="81" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>studio.sections: Linked sections, drillholes and 2D/3D models — planned</title><circle cx="117" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="117" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>studio.uncert: Uncertainty, residuals, sensitivity and resolution views — planned</title><circle cx="153" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="153" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>studio.live: Interactive inversion, convergence and model editing — planned</title><circle cx="189" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="189" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>studio.design: Survey design and time-lapse dashboards — planned</title><circle cx="225" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="225" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>studio.webgpu: Offline/interactive WebGPU/WASM and native backend — planned</title><circle cx="261" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="261" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<g><title>studio.export: Reproducible visual exports and reporting — planned</title><circle cx="297" cy="1924" r="14" fill="#e2e8f0" stroke="#94a3b8"/><text x="297" y="1924" font-size="15" fill="#475569" class="circle-text">·</text></g>
+<text x="30" y="1996" class="meta" font-size="14">Proof inputs differ from the last successful audit; levels are historical scope evidence.</text>
+<text x="30" y="2017" class="meta" font-size="14">One circle per item. See the full inventory for exact scope and outstanding obligations.</text>
 </svg>

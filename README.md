@@ -76,6 +76,18 @@ not a formal measure-theoretic detector model. The exact-rational L3 pilot
 remains unchanged. No native correspondence, floating-point L4 or full-physics
 certification is claimed.
 
+Campaigns 012-015 add 66 pending theorem statements: two-slab directional
+resistivity and travel-time ambiguity, rectangular zero-padded convolution
+and its adjoint, conditional real-integral midpoint error certificates, and
+exact nonsingular 2x2 linear solves with real residual bounds. The new exact
+rational references are scoped L3 candidates, not general sparse/PDE solvers.
+The last successful audit (#9, run 49520451174) still covers 319 statements;
+the next audit will target 385 statements (326 L2 and 59 L3), 81 independent
+fixtures and eleven gate self-tests. Pending circles explicitly distinguish
+new scopes from historical successful evidence. General layered VES,
+composite/adaptive quadrature, unrestricted deconvolution and larger
+linear algebra are still planned.
+
 See `docs/roadmap.md` for the campaign sequence and `docs/research/` for
 scientific provenance. The source files use independent definitions and proofs
 without embedded literature citations.

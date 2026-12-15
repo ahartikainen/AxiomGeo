@@ -1,6 +1,6 @@
 {
-  "campaign": "008-011-l2-physics",
-  "scope": "L2 of specified analytical, mathematical and reduced physical models, conditional on explicit model assumptions and physical domains",
+  "campaign": "012-015-l2-layered-numerical-foundations",
+  "scope": "L2 of specified analytical, mathematical and reduced physical models, including finite-window signals and numerical foundations, conditional on explicit assumptions and physical domains",
   "groups": {
     "Quantities": {
       "scope": "dimension algebra, linear and affine conversions, semantic tags and dimension identities",
@@ -404,6 +404,72 @@
         "AxiomGeo.DecayProbability.poisson_valid_mass",
         "AxiomGeo.DecayProbability.poisson_first_moment_has_sum",
         "AxiomGeo.DecayProbability.poisson_first_moment"
+      ]
+    },
+    "Layered": {
+      "scope": "Uniform-current normal and uniform-field tangential two-slab resistivity, positive series/sheet coefficients, effective-resistivity contrast/order, homogeneous limit, normal travel time and thickness/slowness ambiguity",
+      "outside_scope": "Surface-electrode VES, arbitrary layers, transfer matrices, lateral fields and full 3D boundary-value uniqueness",
+      "theorems": [
+        "AxiomGeo.Layered.normal_voltage_sum",
+        "AxiomGeo.Layered.tangential_current_sum",
+        "AxiomGeo.Layered.series_positive",
+        "AxiomGeo.Layered.sheet_positive",
+        "AxiomGeo.Layered.perpendicular_homogeneous",
+        "AxiomGeo.Layered.parallel_homogeneous",
+        "AxiomGeo.Layered.perpendicular_swap",
+        "AxiomGeo.Layered.parallel_swap",
+        "AxiomGeo.Layered.contrast_identity",
+        "AxiomGeo.Layered.directional_order",
+        "AxiomGeo.Layered.normal_time_split",
+        "AxiomGeo.Layered.normal_time_swap",
+        "AxiomGeo.Layered.round_trip_positive",
+        "AxiomGeo.Layered.normal_time_scale_ambiguity",
+        "AxiomGeo.Layered.thickness_from_total_time"
+      ]
+    },
+    "Convolution": {
+      "scope": "Finite rectangular zero-padded signed-lag convolution, linearity, delta identity, causal support, reflected-kernel transpose, null-direction ambiguity and positive-penalty zero-loss uniqueness",
+      "outside_scope": "Circular/full FFT conventions, arbitrary-grid signals, general regularized minimizer existence/solution, blind deconvolution and floating-point bounds",
+      "theorems": [
+        "AxiomGeo.Convolution.lag_reverse",
+        "AxiomGeo.Convolution.window_add",
+        "AxiomGeo.Convolution.window_scale",
+        "AxiomGeo.Convolution.window_zero",
+        "AxiomGeo.Convolution.kernel_add",
+        "AxiomGeo.Convolution.delta_identity",
+        "AxiomGeo.Convolution.causal_term",
+        "AxiomGeo.Convolution.window_adjoint",
+        "AxiomGeo.Convolution.null_ambiguity",
+        "AxiomGeo.Convolution.square_norm_nonnegative",
+        "AxiomGeo.Convolution.square_norm_coordinate",
+        "AxiomGeo.Convolution.regularized_nonnegative",
+        "AxiomGeo.Convolution.exact_prior_zero_loss",
+        "AxiomGeo.Convolution.zero_loss_unique"
+      ]
+    },
+    "MidpointBound": {
+      "scope": "Real interval integral midpoint panel with certified Lipschitz pointwise bound, conservative L*(b-a)^2/2 radius, exact constants and sample-error propagation",
+      "outside_scope": "Composite/adaptive quadrature, sharper Lipschitz constants, certified derivative and transcendental oracles, general nonintegrable inputs",
+      "theorems": [
+        "AxiomGeo.MidpointBound.midpoint_in_interval",
+        "AxiomGeo.MidpointBound.distance_from_midpoint",
+        "AxiomGeo.MidpointBound.radius_nonnegative",
+        "AxiomGeo.MidpointBound.midpoint_integral_bound",
+        "AxiomGeo.MidpointBound.constant_panel_exact",
+        "AxiomGeo.MidpointBound.sample_error"
+      ]
+    },
+    "Linear2": {
+      "scope": "Nonsingular two-by-two Cramer equations over a field, uniqueness, residual identities and componentwise real a posteriori bounds",
+      "outside_scope": "Arbitrary-dimensional/sparse systems, rank-deficient solution sets, normwise conditioning and floating-point analysis",
+      "theorems": [
+        "AxiomGeo.Linear2.first_equation",
+        "AxiomGeo.Linear2.second_equation",
+        "AxiomGeo.Linear2.first_residual_identity",
+        "AxiomGeo.Linear2.second_residual_identity",
+        "AxiomGeo.Linear2.unique_solution",
+        "AxiomGeo.Linear2.first_error_bound",
+        "AxiomGeo.Linear2.second_error_bound"
       ]
     }
   }

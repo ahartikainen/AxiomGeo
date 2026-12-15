@@ -212,3 +212,63 @@ field-geophysics library into stable scoped work items. It supplements this
 campaign history; it does not define proof obligations or replace the audit
 manifests. Every successful audit generates an updated evidence-backed map.
 See [refresh instructions](progress/UPDATE.md) for the procedure.
+
+## Campaigns 012-015: layered physics and numerical reference extensions
+
+Audit #9 ([run 49520451174](https://github.com/ahartikainen/AxiomGeo/actions/runs/49520451174),
+commit `f4955c2fdf1d26f4cd675960a76bd9a7cca89d28`) passed the full 319-theorem
+build and axiom gate (284 L2, 35 L3), all 61 independent fixtures, eight gate
+self-tests, 14 progress self-tests and CI progress generation. Its audited
+proof inputs equal audit #8's inputs. The committed progress snapshot records
+this successful run, while the following new scopes are pending Lean CI.
+
+| Campaign | Audit group | Level | New statements | Scope |
+|---|---|---|---:|---|
+| 012 | Layered | L2 | 15 | Uniform-current normal and uniform-field tangential two-slab resistivity, normal travel times and scaling ambiguity |
+| 013 | Convolution | L2 | 14 | Rectangular zero-padded convolution, adjoint, null directions and zero-loss prior uniqueness |
+| 013 | ConvolutionReference | L3 | 5 | Executable rational convolution, real correspondence and exact fixtures |
+| 014 | MidpointBound | L2 | 6 | Actual real integral panel error given a midpoint-relative Lipschitz bound and interval integrability |
+| 014 | QuadratureReference | L3 | 9 | Checked rational panel values/radius and real integral correspondence under certified sample assumptions |
+| 015 | Linear2 | L2 | 7 | Nonsingular two-by-two solve equations, uniqueness and real residual bounds |
+| 015 | Linear2Reference | L3 | 10 | Exact rational two-by-two solve, singular rejection and real residual certificates |
+
+Scope conventions:
+
+- Slabs: all directional inequalities require positive layer thicknesses and
+  resistivities; normal and tangential fields have different averaging rules.
+  The area-specific resistance R*A is sum(h_i*rho_i); sheet
+  conductance is sum(h_i/rho_i). This is not the layered surface-electrode
+  apparent-resistivity forward map. The two-layer normal-time inversion
+  assumes known total thickness and distinct known slownesses. Scaling both
+  thicknesses and inversely scaling slownesses demonstrates non-identifiability.
+- Signals: a signed-lag finite kernel maps an input window to an arbitrary
+  output window with the same zero index origin. Values beyond the input
+  are zero; convolution is not cyclic. Its adjoint swaps the input and
+  output domains and reflects the kernel. A nonzero null direction gives
+  observational equivalence. A positive-penalty zero-loss prior is unique,
+  but no general Tikhonov, sparse or blind deconvolution solver is certified.
+- Quadrature: one ordered interval, an integrable real function, an exact
+  rational midpoint sample matching the real function, and a certified
+  nonnegative Lipschitz bound relative to that midpoint. The conservative
+  radius L*(b-a)^2/2 follows from the actual interval integral; it is not a
+  numerical convergence heuristic. Zero width is supported. A wrong sample
+  or unproved Lipschitz bound invalidates the certificate. Composite/adaptive
+  quadrature, certified evaluation of transcendental functions and tighter
+  error bounds remain separate tasks.
+- Linear solve: exact 2x2 nonsingular systems, including zero leading pivot
+  and negative determinant. Singular matrices are rejected, not assigned a
+  pseudoinverse. Residual bounds divide by the absolute determinant; poor
+  conditioning can amplify small residuals. General matrices, pivoted
+  factorization correctness, sparse solvers and native floating point remain
+  open. No Rust correspondence or L4 claims are introduced.
+
+The manifests now partition 385 statements (326 L2, 59 L3), of which 66
+are new candidates. Twenty independent cases bring the fixture count to 81;
+three additional gate tests exercise new-group omission, failed fixtures and
+invalid L3 prerequisites. The roadmap adds seven explicitly scoped circles
+without replacing the broader still-planned items. The last successful
+snapshot remains 319 statements until a successful matching audit advances it.
+
+Next: composite certified integration and general exact linear algebra,
+then discrete gradient/divergence and conservation (016), consistency,
+stability and convergence (017), and adjoint sensitivities (018).

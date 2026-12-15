@@ -1,17 +1,17 @@
 # AxiomGeo full progress inventory
 
-195 scoped work items · 22 audited groups · 319 statements in last successful audit
+202 scoped work items · 22 audited groups · 319 statements in last successful audit
 
-Last successful [audit 49469645888](https://github.com/ahartikainen/AxiomGeo/actions/runs/49469645888): `633f6aba45601dad1cbb1c0862793b37efc3f942`. 61 fixtures, 8 gate tests.
+Last successful [audit 49520451174](https://github.com/ahartikainen/AxiomGeo/actions/runs/49520451174): `f4955c2fdf1d26f4cd675960a76bd9a7cca89d28`. 61 fixtures, 8 gate tests.
 
-Levels refer to restricted audited scopes, not whole methods or current-HEAD certification.
+Proof inputs differ from the last successful audit; levels are historical scope evidence.
 
 Each row is a scoped task, not a weighted fraction of the entire project. Planned means not yet audited; no L4 status is inferred from L2/L3 receipts.
 
 | State | Items | Meaning |
 |---|---:|---|
 | planned | 173 | Planned |
-| pending | 0 | Awaiting audit |
+| pending | 7 | Awaiting audit |
 | L0 | 0 | L0 Specification |
 | L1 | 0 | L1 Checked properties |
 | L2 | 20 | L2 Scoped correctness |
@@ -97,6 +97,7 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Permittivity mixing, dispersion and effective media (`fields.em-mix`) | planned | Planned work item; no audited scope yet. |
 | Elastic bounds, Gassmann and fluid substitution (`fields.moduli`) | planned | Planned work item; no audited scope yet. |
 | Anisotropic and heterogeneous materials (`fields.anisotropy`) | planned | Planned work item; no audited scope yet. |
+| Two-slab effective resistivity and normal-time ambiguity (`fields.slab-effective`) | pending · 15 statements | Uniform-current normal and uniform-field tangential two-slab resistivity, positive series/sheet coefficients, effective-resistivity contrast/order, homogeneous limit, normal travel time and thickness/slowness ambiguity. **Outside this scope:** Surface-electrode VES, arbitrary layers, transfer matrices, lateral fields and full 3D boundary-value uniqueness. |
 
 ## DC resistivity & induced polarization
 
@@ -221,6 +222,8 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Peak, edge, change-point and waveform detection (`signals.picking`) | planned | Planned work item; no audited scope yet. |
 | Frequency-wavenumber and polarization analysis (`signals.fk`) | planned | Planned work item; no audited scope yet. |
 | Reproducible processing graph and raw-data provenance (`signals.provenance`) | planned | Planned work item; no audited scope yet. |
+| Finite-window convolution, adjoint and zero-loss ambiguity (`signals.conv-window`) | pending · 14 statements | Finite rectangular zero-padded signed-lag convolution, linearity, delta identity, causal support, reflected-kernel transpose, null-direction ambiguity and positive-penalty zero-loss uniqueness. **Outside this scope:** Circular/full FFT conventions, arbitrary-grid signals, general regularized minimizer existence/solution, blind deconvolution and floating-point bounds. |
+| Exact-rational finite-window convolution reference (`signals.conv-rational`) | pending · 5 statements | Executable exact-rational finite-window convolution, real cast correspondence, empty input, delta and causal two-tap fixtures. **Outside this scope:** Optimized convolution, FFT correspondence, large-array storage/performance, floating-point/native implementation. |
 
 ## Numerical algorithms & certified solvers
 
@@ -245,6 +248,10 @@ Each row is a scoped task, not a weighted fraction of the entire project. Planne
 | Adaptive discretization and multigrid (`numerical.adaptive`) | planned | Planned work item; no audited scope yet. |
 | Discrete adjoints, sensitivities and implicit differentiation (`numerical.adjoint`) | planned | Planned work item; no audited scope yet. |
 | Reference/native numerical error composition (`numerical.errors`) | planned | Planned work item; no audited scope yet. |
+| Real midpoint integral error and sample-error bounds (`numerical.midpoint-bound`) | pending · 6 statements | Real interval integral midpoint panel with certified Lipschitz pointwise bound, conservative L*(b-a)^2/2 radius, exact constants and sample-error propagation. **Outside this scope:** Composite/adaptive quadrature, sharper Lipschitz constants, certified derivative and transcendental oracles, general nonintegrable inputs. |
+| Two-by-two algebraic solve and residual bounds (`numerical.linear2`) | pending · 7 statements | Nonsingular two-by-two Cramer equations over a field, uniqueness, residual identities and componentwise real a posteriori bounds. **Outside this scope:** Arbitrary-dimensional/sparse systems, rank-deficient solution sets, normwise conditioning and floating-point analysis. |
+| Exact-rational certified midpoint panel (`numerical.midpoint-reference`) | pending · 9 statements | Executable checked rational midpoint and panel estimate with nonnegative radius, input rejection, real correspondence and conditional real integral certificate given exact midpoint value and Lipschitz bound. **Outside this scope:** Computing certificates for arbitrary functions, composite/adaptive integration, transcendental enclosures and native error. |
+| Exact-rational two-by-two solve and error certificate (`numerical.linear2-reference`) | pending · 10 statements | Executable exact-rational nonsingular 2x2 solve with singular rejection, soundness/completeness, cast correspondence and real componentwise residual certificates. **Outside this scope:** General dense/sparse factorizations, near-singular input perturbations, numerical complexity, binary floating point and native refinement. |
 
 ## Axiom-family integration & spatial inference
 

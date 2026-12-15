@@ -261,6 +261,11 @@
         {
           "id": "fields.anisotropy",
           "title": "Anisotropic and heterogeneous materials"
+        },
+        {
+          "id": "fields.slab-effective",
+          "title": "Two-slab effective resistivity and normal-time ambiguity",
+          "audit_group": "Layered"
         }
       ]
     },
@@ -653,6 +658,16 @@
         {
           "id": "signals.provenance",
           "title": "Reproducible processing graph and raw-data provenance"
+        },
+        {
+          "id": "signals.conv-window",
+          "title": "Finite-window convolution, adjoint and zero-loss ambiguity",
+          "audit_group": "Convolution"
+        },
+        {
+          "id": "signals.conv-rational",
+          "title": "Exact-rational finite-window convolution reference",
+          "audit_group": "ConvolutionReference"
         }
       ]
     },
@@ -737,6 +752,26 @@
         {
           "id": "numerical.errors",
           "title": "Reference/native numerical error composition"
+        },
+        {
+          "id": "numerical.midpoint-bound",
+          "title": "Real midpoint integral error and sample-error bounds",
+          "audit_group": "MidpointBound"
+        },
+        {
+          "id": "numerical.linear2",
+          "title": "Two-by-two algebraic solve and residual bounds",
+          "audit_group": "Linear2"
+        },
+        {
+          "id": "numerical.midpoint-reference",
+          "title": "Exact-rational certified midpoint panel",
+          "audit_group": "QuadratureReference"
+        },
+        {
+          "id": "numerical.linear2-reference",
+          "title": "Exact-rational two-by-two solve and error certificate",
+          "audit_group": "Linear2Reference"
         }
       ]
     },

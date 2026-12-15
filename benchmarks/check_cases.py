@@ -365,6 +365,115 @@ def verify(case):
                 assert all(x>=0 for x in probs)
                 check(math.fsum(probs),case["expected_mass"])
                 check(math.fsum(k*x for k,x in enumerate(probs)),mean)
+        case "LAY-001" | "LAY-002" | "LAY-003":
+            h1, h2 = map(Fraction, p["h"])
+            r1, r2 = map(Fraction, p["rho"])
+            assert min(h1, h2, r1, r2) > 0
+            # Independently integrate voltage drop and tangential current
+            # density in each uniform slab, then infer bulk resistivity.
+            H = h1+h2
+            j, e = Fraction(p["j"]), Fraction(p["e"])
+            drop = h1*r1*j+h2*r2*j
+            current = h1*e/r1+h2*e/r2
+            perp = drop/(j*H)
+            tang = e*H/current
+            assert perp == Fraction(case["expected_perpendicular"])
+            assert tang == Fraction(case["expected_tangential"])
+            assert drop == Fraction(case["expected_drop"])
+            assert current == Fraction(case["expected_sheet_current"])
+            assert min(r1, r2) <= tang <= perp <= max(r1, r2)
+            assert (h1*r1+h2*r2)*(h1/r1+h2/r2)-H**2 == h1*h2*(r1-r2)**2/(r1*r2)
+        case "LAY-004":
+            h = list(map(Fraction, p["h"]))
+            slow = list(map(Fraction, p["p"]))
+            scale = Fraction(p["scale"])
+            # Time is independently calculated using thickness / velocity.
+            v = [1/s for s in slow]
+            t = sum(d/speed for d, speed in zip(h, v))
+            assert t == Fraction(case["expected_time"])
+            assert 2*t == Fraction(case["expected_round_trip"])
+            assert sum(scale*d/(scale*speed) for d,speed in zip(h,v)) == t
+            assert (t-sum(h)*slow[1])/(slow[0]-slow[1]) == Fraction(case["expected_h1"])
+        case "CON-001" | "CON-002" | "CON-003" | "CON-004" | "CON-005" | "CON-006":
+            k = {int(l): Fraction(w) for l,w in p["kernel"].items()}
+            x = list(map(Fraction,p["x"]))
+            m = len(p["y"]) if "y" in p else p["m"]
+            # Scatter each shifted kernel tap onto the output window,
+            # independently of Lean's gather-style finite sum.
+            def scatter(kernel, samples, size):
+                out = [Fraction(0) for _ in range(size)]
+                for j, value in enumerate(samples):
+                    for l, w in kernel.items():
+                        i = j+l
+                        if 0 <= i < size:
+                            out[i] += w*value
+                return out
+            out = scatter(k,x,m)
+            if "expected" in case:
+                assert out == list(map(Fraction,case["expected"]))
+            elif "y" in p:
+                y = list(map(Fraction,p["y"]))
+                adj = scatter({-l:w for l,w in k.items()},y,len(x))
+                lhs = sum(a*b for a,b in zip(out,y))
+                rhs = sum(a*b for a,b in zip(x,adj))
+                assert lhs == rhs == Fraction(case["expected_dot"])
+            else:
+                v = list(map(Fraction,p["v"]))
+                assert any(v)
+                perturbed = [a+b for a,b in zip(x,v)]
+                assert scatter(k,perturbed,m) == out == list(map(Fraction,case["expected_measurement"]))
+                assert Fraction(p["penalty"])*sum(z*z for z in v) == Fraction(case["expected_penalty"])
+        case "QUAD-001" | "QUAD-002" | "QUAD-003" | "QUAD-004" | "QUAD-005" | "QUAD-006":
+            a,b,L = (Fraction(p[z]) for z in ("a","b","L"))
+            if a>b or L<0:
+                assert case.get("expected_reject") is True
+            else:
+                assert not case.get("expected_reject",False)
+                c0,c1,c2 = map(Fraction,p["coeff"])
+                f = lambda t: c0+c1*t+c2*t*t
+                antiderivative = lambda t: c0*t+c1*t*t/2+c2*t*t*t/3
+                # The derivative is affine, so the endpoint maximum is a
+                # rigorous Lipschitz bound for this benchmark polynomial.
+                assert max(abs(c1+2*c2*a),abs(c1+2*c2*b)) <= L
+                exact = antiderivative(b)-antiderivative(a)
+                mid = (a+b)/2
+                estimate = (b-a)*f(mid)
+                radius = L*(b-a)**2/2
+                assert estimate == Fraction(case["expected_value"])
+                assert radius == Fraction(case["expected_radius"])
+                assert exact == Fraction(case["expected_integral"])
+                assert abs(exact-estimate) <= radius
+        case "LIN2-001" | "LIN2-002" | "LIN2-003" | "LIN2-004":
+            A = [list(map(Fraction,row)) for row in p["A"]]
+            rhs = list(map(Fraction,p["rhs"]))
+            a,b = A[0]; c,d = A[1]
+            # Independent exact Gaussian elimination with row pivoting,
+            # rather than the determinant formula in the Lean reference.
+            rows = [A[0]+[rhs[0]], A[1]+[rhs[1]]]
+            if rows[0][0] == 0:
+                rows.reverse()
+            if rows[0][0] == 0:
+                result = None
+            else:
+                factor = rows[1][0]/rows[0][0]
+                rows[1] = [z-factor*w for z,w in zip(rows[1],rows[0])]
+                if rows[1][1] == 0:
+                    result = None
+                else:
+                    v = rows[1][2]/rows[1][1]
+                    u = (rows[0][2]-rows[0][1]*v)/rows[0][0]
+                    result = [u,v]
+            if result is None:
+                assert case.get("expected_reject") is True
+            else:
+                assert result == list(map(Fraction,case["expected_solution"]))
+                x,y = map(Fraction,p["candidate"])
+                u,v = result
+                r = a*x+b*y-rhs[0]
+                s = c*x+d*y-rhs[1]
+                det = abs(a*d-b*c)
+                assert abs(x-u) <= (abs(d)*abs(r)+abs(b)*abs(s))/det
+                assert abs(y-v) <= (abs(c)*abs(r)+abs(a)*abs(s))/det
         case _:
             raise ValueError(f"unrecognized case {case['id']}")
 

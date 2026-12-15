@@ -321,3 +321,76 @@ import AxiomGeo
 #print axioms AxiomGeo.DecayProbability.poisson_valid_mass
 #print axioms AxiomGeo.DecayProbability.poisson_first_moment_has_sum
 #print axioms AxiomGeo.DecayProbability.poisson_first_moment
+
+#print axioms AxiomGeo.Layered.normal_voltage_sum
+#print axioms AxiomGeo.Layered.tangential_current_sum
+#print axioms AxiomGeo.Layered.series_positive
+#print axioms AxiomGeo.Layered.sheet_positive
+#print axioms AxiomGeo.Layered.perpendicular_homogeneous
+#print axioms AxiomGeo.Layered.parallel_homogeneous
+#print axioms AxiomGeo.Layered.perpendicular_swap
+#print axioms AxiomGeo.Layered.parallel_swap
+#print axioms AxiomGeo.Layered.contrast_identity
+#print axioms AxiomGeo.Layered.directional_order
+#print axioms AxiomGeo.Layered.normal_time_split
+#print axioms AxiomGeo.Layered.normal_time_swap
+#print axioms AxiomGeo.Layered.round_trip_positive
+#print axioms AxiomGeo.Layered.normal_time_scale_ambiguity
+#print axioms AxiomGeo.Layered.thickness_from_total_time
+
+#print axioms AxiomGeo.Convolution.lag_reverse
+#print axioms AxiomGeo.Convolution.window_add
+#print axioms AxiomGeo.Convolution.window_scale
+#print axioms AxiomGeo.Convolution.window_zero
+#print axioms AxiomGeo.Convolution.kernel_add
+#print axioms AxiomGeo.Convolution.delta_identity
+#print axioms AxiomGeo.Convolution.causal_term
+#print axioms AxiomGeo.Convolution.window_adjoint
+#print axioms AxiomGeo.Convolution.null_ambiguity
+#print axioms AxiomGeo.Convolution.square_norm_nonnegative
+#print axioms AxiomGeo.Convolution.square_norm_coordinate
+#print axioms AxiomGeo.Convolution.regularized_nonnegative
+#print axioms AxiomGeo.Convolution.exact_prior_zero_loss
+#print axioms AxiomGeo.Convolution.zero_loss_unique
+
+#print axioms AxiomGeo.MidpointBound.midpoint_in_interval
+#print axioms AxiomGeo.MidpointBound.distance_from_midpoint
+#print axioms AxiomGeo.MidpointBound.radius_nonnegative
+#print axioms AxiomGeo.MidpointBound.midpoint_integral_bound
+#print axioms AxiomGeo.MidpointBound.constant_panel_exact
+#print axioms AxiomGeo.MidpointBound.sample_error
+
+#print axioms AxiomGeo.Linear2.first_equation
+#print axioms AxiomGeo.Linear2.second_equation
+#print axioms AxiomGeo.Linear2.first_residual_identity
+#print axioms AxiomGeo.Linear2.second_residual_identity
+#print axioms AxiomGeo.Linear2.unique_solution
+#print axioms AxiomGeo.Linear2.first_error_bound
+#print axioms AxiomGeo.Linear2.second_error_bound
+
+#print axioms AxiomGeo.ConvolutionReference.real_correspondence
+#print axioms AxiomGeo.ConvolutionReference.rational_delta
+#print axioms AxiomGeo.ConvolutionReference.empty_input
+#print axioms AxiomGeo.ConvolutionReference.two_tap_first_fixture
+#print axioms AxiomGeo.ConvolutionReference.two_tap_second_fixture
+
+#print axioms AxiomGeo.QuadratureReference.reject_reversed
+#print axioms AxiomGeo.QuadratureReference.reject_negative_bound
+#print axioms AxiomGeo.QuadratureReference.valid_estimate
+#print axioms AxiomGeo.QuadratureReference.accepted_inputs
+#print axioms AxiomGeo.QuadratureReference.accepted_values
+#print axioms AxiomGeo.QuadratureReference.nonnegative_error
+#print axioms AxiomGeo.QuadratureReference.midpoint_correspondence
+#print axioms AxiomGeo.QuadratureReference.integral_certificate
+#print axioms AxiomGeo.QuadratureReference.zero_width_fixture
+
+#print axioms AxiomGeo.Linear2Reference.singular_rejected
+#print axioms AxiomGeo.Linear2Reference.nonsingular_result
+#print axioms AxiomGeo.Linear2Reference.accepted_nonsingular
+#print axioms AxiomGeo.Linear2Reference.solve_sound
+#print axioms AxiomGeo.Linear2Reference.solve_complete
+#print axioms AxiomGeo.Linear2Reference.real_correspondence
+#print axioms AxiomGeo.Linear2Reference.real_nonsingular
+#print axioms AxiomGeo.Linear2Reference.real_error_certificate
+#print axioms AxiomGeo.Linear2Reference.exact_fixture
+#print axioms AxiomGeo.Linear2Reference.singular_fixture
