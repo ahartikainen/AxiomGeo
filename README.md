@@ -8,6 +8,19 @@ equivalence and partial identifiability, and small reference models for DC,
 gravity, magnetics, GPR, seismic refraction and radiometric decay/count means.
 The models are idealized, not field-ready solvers.
 
+## Project direction and local agent development
+
+- [Product, architecture and release goals](docs/PRODUCT.md)
+- [Repository instructions for local agents](AGENTS.md)
+- [Prioritized work queue](docs/agents/WORK-QUEUE.md) ·
+  [Implementation and verification workflow](docs/agents/WORKFLOW.md) ·
+  [Task handoff template](docs/agents/HANDOFF.md)
+
+Start with `AGENTS.md` when assigning work to a local coding agent. The
+current priority is the offline L2 completion campaign, not native or UI
+development. Work packages are planning entry points; the proof manifests
+and audited snapshot remain the authority for verification status.
+
 ## Full-library verification map
 
 ![AxiomGeo verification progress: one circle per scoped work item](docs/progress/progress.svg)
